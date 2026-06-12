@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/feature-grid",
+  "title": "Feature Grid",
+  "category": "rudraksh-silver-art",
+  "description": "Icon + heading + text feature cards in a responsive grid.",
+  "icon": "grid-view",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "sectionTitle":    { "type": "string", "default": "Why Our Silver Stands Apart" },
+    "sectionSubtitle": { "type": "string", "default": "" },
+    "columns":         { "type": "number", "default": 3 },
+    "features": { "type": "array", "default": [
+      { "icon": "shield", "title": "925 Sterling Silver", "description": "We use only certified 925 sterling silver in all our creations." },
+      { "icon": "award",  "title": "Master Artisans",     "description": "Each piece is hand-crafted by artisans with 20+ years of experience." },
+      { "icon": "rotate", "title": "Custom Orders",        "description": "From design to delivery, we customise every piece to your vision." }
+    ]},
+    "bgColor":         { "type": "string", "default": "" },
+    "paddingTop":      { "type": "string", "default": "80px" },
+    "paddingBottom":   { "type": "string", "default": "80px" }
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

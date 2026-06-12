@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/statistics-counter",
+  "title": "Statistics Counter",
+  "category": "rudraksh-silver-art",
+  "description": "Animated counter stats section.",
+  "icon": "chart-bar",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "sectionTitle":  { "type": "string",  "default": "Our Legacy in Numbers" },
+    "bgColor":       { "type": "string",  "default": "#1A1A2E" },
+    "textColor":     { "type": "string",  "default": "#FFFFFF" },
+    "paddingTop":    { "type": "string",  "default": "80px" },
+    "paddingBottom": { "type": "string",  "default": "80px" },
+    "stats": { "type": "array", "default": [
+      { "number": "38", "suffix": "+", "label": "Years of Craftsmanship", "icon": "award" },
+      { "number": "5000", "suffix": "+", "label": "Happy Clients", "icon": "heart" },
+      { "number": "10000", "suffix": "+", "label": "Pieces Crafted", "icon": "star" },
+      { "number": "50", "suffix": "+", "label": "Cities Served", "icon": "map" }
+    ]}
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

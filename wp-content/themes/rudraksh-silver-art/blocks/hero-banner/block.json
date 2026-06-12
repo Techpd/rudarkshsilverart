@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/hero-banner",
+  "version": "1.0.0",
+  "title": "Hero Banner",
+  "category": "rudraksh-silver-art",
+  "description": "Full-screen hero section with background image, headline, subheadline, and CTA buttons.",
+  "keywords": ["hero", "banner", "header", "slider"],
+  "textdomain": "rudraksh-silver-art",
+  "icon": "cover-image",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "backgroundImage":  { "type": "object",  "default": {} },
+    "backgroundVideo":  { "type": "string",  "default": "" },
+    "overlayColor":     { "type": "string",  "default": "rgba(26,26,46,0.55)" },
+    "badge":            { "type": "string",  "default": "Premium Silver Craftsmanship Since 1985" },
+    "heading":          { "type": "string",  "default": "Exquisite Silver Art, Crafted for Eternity" },
+    "subheading":       { "type": "string",  "default": "Handcrafted silver idols, religious artifacts, and bespoke silver gifts — made by master artisans in Jaipur." },
+    "primaryBtnText":   { "type": "string",  "default": "Explore Collection" },
+    "primaryBtnUrl":    { "type": "string",  "default": "/products" },
+    "secondaryBtnText": { "type": "string",  "default": "Request Catalogue" },
+    "secondaryBtnUrl":  { "type": "string",  "default": "#contact" },
+    "showWhatsapp":     { "type": "boolean", "default": true },
+    "whatsappText":     { "type": "string",  "default": "Chat on WhatsApp" },
+    "minHeight":        { "type": "string",  "default": "100vh" },
+    "contentAlign":     { "type": "string",  "default": "center" },
+    "textColor":        { "type": "string",  "default": "#FFFFFF" },
+    "showScrollIndicator": { "type": "boolean", "default": true },
+    "animationStyle":   { "type": "string",  "default": "fade-up" },
+    "stats": { "type": "array", "default": [
+      { "number": "38+", "label": "Years of Craft" },
+      { "number": "5000+", "label": "Happy Clients" },
+      { "number": "10000+", "label": "Pieces Created" }
+    ]}
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

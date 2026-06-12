@@ -1,0 +1,153 @@
+// ============================================================
+// HERO BANNER BLOCK
+// ============================================================
+
+.rsa-hero-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  &__bg { @include fill; z-index: 0; }
+  &__img { @include fill; @include img-cover; z-index: 0; }
+  &__video { @include fill; @include img-cover; z-index: 0; }
+  &__overlay { @include fill; z-index: 1; }
+
+  &__container {
+    position: relative;
+    z-index: 2;
+    padding-top: clamp(100px, 12vh, 160px);
+    padding-bottom: clamp(80px, 10vh, 120px);
+  }
+
+  &__content { max-width: 800px; }
+  &.text-center &__content { margin: 0 auto; }
+  &.text-end   &__content { margin-left: auto; }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    background: rgba($color-gold, 0.15);
+    border: 1px solid rgba($color-gold, 0.4);
+    color: $color-gold-light;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    letter-spacing: $ls-wider;
+    text-transform: uppercase;
+    padding: $space-2 $space-5;
+    border-radius: $border-radius-full;
+    margin-bottom: $space-5;
+
+    &::before { content: '✦'; font-size: 8px; }
+  }
+
+  &__heading {
+    font-family: $font-heading;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: $fw-semibold;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: inherit;
+    margin-bottom: $space-6;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+
+    em {
+      @include gold-text;
+      font-style: normal;
+      display: block;
+    }
+  }
+
+  &__subheading {
+    font-size: clamp($fs-lg, 2vw, $fs-xl);
+    line-height: $lh-relaxed;
+    color: rgba($color-white, 0.85);
+    margin-bottom: $space-8;
+    max-width: 600px;
+  }
+  &.text-center &__subheading { margin-left: auto; margin-right: auto; }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-4;
+    margin-bottom: $space-10;
+  }
+  &.text-center &__actions { justify-content: center; }
+
+  // Stats bar
+  &__stats {
+    display: flex;
+    gap: $space-8;
+    padding-top: $space-8;
+    border-top: 1px solid rgba($color-white, 0.15);
+    flex-wrap: wrap;
+  }
+  &.text-center &__stats { justify-content: center; }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  &.text-center &__stat { align-items: center; }
+
+  &__stat-number {
+    font-family: $font-heading;
+    font-size: clamp($fs-3xl, 4vw, $fs-5xl);
+    font-weight: $fw-bold;
+    color: $color-gold;
+    line-height: 1;
+    margin-bottom: $space-1;
+  }
+
+  &__stat-label {
+    font-size: $fs-sm;
+    color: rgba($color-white, 0.7);
+    letter-spacing: $ls-wide;
+    text-transform: uppercase;
+  }
+
+  // Scroll indicator
+  &__scroll {
+    position: absolute;
+    bottom: $space-8;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-2;
+    color: rgba($color-white, 0.6);
+    z-index: 3;
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+
+  &__scroll-line {
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, $color-gold, transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  &__scroll-text {
+    font-size: 10px;
+    letter-spacing: $ls-widest;
+    text-transform: uppercase;
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/whatsapp-cta",
+  "title": "WhatsApp CTA",
+  "category": "rudraksh-silver-art",
+  "description": "Prominent WhatsApp call-to-action strip.",
+  "icon": "format-chat",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "text":           { "type": "string", "default": "Have a question? Chat with us instantly on WhatsApp!" },
+    "btnText":        { "type": "string", "default": "Chat Now" },
+    "message":        { "type": "string", "default": "" },
+    "bgColor":        { "type": "string", "default": "#25D366" },
+    "textColor":      { "type": "string", "default": "#FFFFFF" },
+    "paddingTop":     { "type": "string", "default": "30px" },
+    "paddingBottom":  { "type": "string", "default": "30px" }
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

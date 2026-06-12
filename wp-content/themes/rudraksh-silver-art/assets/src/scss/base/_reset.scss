@@ -1,0 +1,81 @@
+// ============================================================
+// RESET & BASE STYLES
+// ============================================================
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rsa-primary:      #{$color-gold};
+  --rsa-secondary:    #{$color-navy};
+  --rsa-accent:       #{$color-gold-deep};
+  --rsa-light:        #{$color-ivory};
+  --rsa-dark:         #{$color-charcoal};
+  --rsa-font-heading: 'Cormorant Garamond';
+  --rsa-font-body:    'Nunito Sans';
+  --rsa-radius:       #{$border-radius};
+  --rsa-container:    #{$container-max};
+  scroll-behavior: smooth;
+}
+
+html {
+  font-size: $fs-base;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: $font-body;
+  font-size: $fs-md;
+  font-weight: $fw-regular;
+  line-height: $lh-normal;
+  color: $color-text;
+  background-color: $color-ivory;
+  overflow-x: hidden;
+}
+
+img, video, svg { max-width: 100%; display: block; }
+
+a {
+  color: $color-gold;
+  text-decoration: none;
+  transition: $transition-fast;
+  &:hover { color: $color-gold-light; }
+  @include focus-ring;
+}
+
+ul, ol { list-style: none; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  font-weight: $fw-semibold;
+  line-height: $lh-tight;
+  letter-spacing: $ls-tight;
+  color: $color-navy;
+}
+
+p { line-height: $lh-relaxed; }
+
+button { cursor: pointer; border: none; background: none; font: inherit; }
+
+input, textarea, select {
+  font: inherit;
+  &:focus { outline: none; }
+}
+
+address { font-style: normal; }
+
+// Custom scrollbar
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: $color-cream; }
+::-webkit-scrollbar-thumb { background: $color-gold; border-radius: $border-radius-full; }
+
+// Selection
+::selection { background: $color-gold; color: $color-navy; }
+
+// Skip to content
+.skip-link {
+  @include visually-hidden;
+  &:focus { position: fixed; top: $space-4; left: $space-4; z-index: $z-loader; clip: auto; padding: $space-3 $space-6; background: $color-gold; color: $color-navy; border-radius: $border-radius; }
+}

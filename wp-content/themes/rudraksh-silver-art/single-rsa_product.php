@@ -1,0 +1,1 @@
+templates/single-rsa_product.php

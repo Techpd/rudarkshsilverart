@@ -1,0 +1,158 @@
+// ============================================================
+// DESIGN TOKENS — Rudraksh Silver Art
+// Warm ivory & gold palette (from index-example.html)
+// ============================================================
+
+// Brand Colours (overridden at runtime via ACF CSS vars)
+$color-gold:         #d4a843;   // --gold2: mid gold (primary interactive)
+$color-gold-deep:    #b8860b;   // --gold:  rich dark gold (accents, borders)
+$color-gold-light:   #f0d080;   // --gold3: light gold (highlights)
+$color-navy:         #2b2118;   // --dark:  very dark warm brown-black (replaces navy)
+$color-navy-mid:     #3d2e1f;   // warm dark mid
+$color-navy-light:   #4e3a27;   // warm dark light
+$color-ivory:        #fdfaf5;   // --bg:    warm ivory
+$color-cream:        #f9f4ec;   // --bg2:   cream
+$color-cream-deep:   #f3ece0;   // --bg3:   warm cream
+$color-silver:       #8c8c9a;   // --silver
+$color-silver-dark:  #6e6e7a;
+$color-charcoal:     #5a4a38;   // --mid:   warm mid brown (text colour)
+$color-rose:         #c4788a;   // --rose:  accent rose
+$color-rose-light:   #f7eaed;   // --rose2: light rose bg
+$color-muted:        #9a8870;   // --muted: warm muted text
+$color-white:        #FFFFFF;
+$color-black:        #000000;
+$color-wa-green:     #25D366;
+
+// Dark Mode Surfaces
+$color-dark-bg:      #0a0806;
+$color-dark-surface: #110e08;
+$color-dark-card:    #1a1510;
+$color-dark-raised:  #211a12;
+
+// Semantic
+$color-primary:      var(--rsa-primary,   #{$color-gold});
+$color-secondary:    var(--rsa-secondary, #{$color-navy});
+$color-accent:       var(--rsa-accent,    #{$color-gold-deep});
+$color-light:        var(--rsa-light,     #{$color-ivory});
+$color-dark:         var(--rsa-dark,      #{$color-charcoal});
+
+// Text
+$color-text:         $color-charcoal;
+$color-text-light:   $color-muted;
+$color-text-muted:   #9a8870;
+$color-text-inverse: $color-white;
+
+// Gradients
+$gradient-gold:      linear-gradient(135deg, #{$color-gold-deep} 0%, #{$color-gold} 50%, #{$color-gold-light} 100%);
+$gradient-dark:      linear-gradient(135deg, #{$color-navy} 0%, #{$color-navy-mid} 100%);
+$gradient-overlay:   linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+
+// Typography
+$font-heading:   var(--rsa-font-heading, 'Cormorant Garamond'), Georgia, serif;
+$font-display:   var(--rsa-font-display, 'Cinzel'), serif;
+$font-body:      var(--rsa-font-body, 'Nunito Sans'), system-ui, sans-serif;
+$font-mono:      'Courier New', Courier, monospace;
+
+$fs-base:    16px;
+$fs-xs:      0.75rem;    // 12px
+$fs-sm:      0.875rem;   // 14px
+$fs-md:      1rem;       // 16px
+$fs-lg:      1.125rem;   // 18px
+$fs-xl:      1.25rem;    // 20px
+$fs-2xl:     1.5rem;     // 24px
+$fs-3xl:     1.875rem;   // 30px
+$fs-4xl:     2.25rem;    // 36px
+$fs-5xl:     3rem;       // 48px
+$fs-6xl:     3.75rem;    // 60px
+$fs-7xl:     4.5rem;     // 72px
+
+$fw-light:   300;
+$fw-regular: 400;
+$fw-medium:  500;
+$fw-semibold:600;
+$fw-bold:    700;
+
+$lh-tight:   1.2;
+$lh-snug:    1.4;
+$lh-normal:  1.6;
+$lh-relaxed: 1.8;
+
+$ls-tight:  -0.02em;
+$ls-normal:  0;
+$ls-wide:    0.05em;
+$ls-wider:   0.1em;
+$ls-widest:  0.2em;
+
+// Spacing
+$space-1:   0.25rem;
+$space-2:   0.5rem;
+$space-3:   0.75rem;
+$space-4:   1rem;
+$space-5:   1.25rem;
+$space-6:   1.5rem;
+$space-8:   2rem;
+$space-10:  2.5rem;
+$space-12:  3rem;
+$space-16:  4rem;
+$space-20:  5rem;
+$space-24:  6rem;
+$space-32:  8rem;
+
+// Container
+$container-max:   1280px;
+$container-fluid: 100%;
+
+// Border
+$border-radius-sm:  2px;
+$border-radius:     4px;
+$border-radius-md:  8px;
+$border-radius-lg:  12px;
+$border-radius-xl:  20px;
+$border-radius-full:9999px;
+
+$border-color:      rgba(184,134,11,0.18);
+$border-gold:       rgba(184,134,11,0.30);
+
+// Shadows
+$shadow-sm:    0 1px 3px rgba(0,0,0,0.08);
+$shadow:       0 4px 16px rgba(0,0,0,0.10);
+$shadow-md:    0 8px 32px rgba(0,0,0,0.12);
+$shadow-lg:    0 16px 48px rgba(0,0,0,0.15);
+$shadow-xl:    0 24px 64px rgba(0,0,0,0.18);
+$shadow-gold:  0 8px 32px rgba(184,134,11,0.15);
+$shadow-inset: inset 0 2px 8px rgba(0,0,0,0.08);
+
+// Transitions
+$transition-fast:    all 0.15s ease;
+$transition:         all 0.3s ease;
+$transition-slow:    all 0.5s ease;
+$transition-spring:  all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+// Z-index
+$z-loader:    9999;
+$z-modal:     1050;
+$z-overlay:   1040;
+$z-dropdown:  1030;
+$z-sticky:    1020;
+$z-header:    1010;
+$z-float:     1000;
+$z-above:     10;
+$z-default:   1;
+$z-below:    -1;
+
+// Breakpoints (match Bootstrap 5)
+$bp-xs:  0;
+$bp-sm:  576px;
+$bp-md:  768px;
+$bp-lg:  992px;
+$bp-xl:  1200px;
+$bp-xxl: 1400px;
+
+// Section defaults
+$section-padding-y:   80px;
+$section-padding-y-sm: 50px;
+
+// Header
+$header-height:       80px;
+$header-height-scrolled: 64px;
+$topbar-height:       40px;

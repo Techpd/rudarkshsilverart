@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/cta-banner",
+  "title": "CTA Banner",
+  "category": "rudraksh-silver-art",
+  "description": "Full-width call-to-action banner with heading, text, and multiple CTA options.",
+  "icon": "megaphone",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "bgImage":      { "type": "object",  "default": {} },
+    "bgColor":      { "type": "string",  "default": "#1A1A2E" },
+    "overlayColor": { "type": "string",  "default": "rgba(26,26,46,0.85)" },
+    "badge":        { "type": "string",  "default": "" },
+    "heading":      { "type": "string",  "default": "Ready to Create Something Extraordinary?" },
+    "subheading":   { "type": "string",  "default": "Get in touch with our artisans and let us craft your vision in silver." },
+    "btn1Text":     { "type": "string",  "default": "Get a Free Consultation" },
+    "btn1Url":      { "type": "string",  "default": "#contact" },
+    "btn2Text":     { "type": "string",  "default": "WhatsApp Us" },
+    "btn2Type":     { "type": "string",  "default": "whatsapp" },
+    "textColor":    { "type": "string",  "default": "#FFFFFF" },
+    "paddingTop":   { "type": "string",  "default": "80px" },
+    "paddingBottom":{ "type": "string",  "default": "80px" }
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

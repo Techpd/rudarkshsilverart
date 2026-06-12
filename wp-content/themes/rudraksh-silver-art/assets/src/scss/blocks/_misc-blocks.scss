@@ -1,0 +1,470 @@
+// ============================================================
+// MISC BLOCKS — Stats, Why Us, FAQ, Gallery, Trust, WhatsApp CTA
+// ============================================================
+
+// --- Stats Section ---
+.rsa-stat-card {
+  &__number {
+    display: block;
+    font-family: $font-heading;
+    font-size: clamp($fs-4xl, 5vw, 5rem);
+    font-weight: $fw-bold;
+    color: $color-gold;
+    line-height: 1;
+  }
+  &__suffix { font-family: $font-heading; font-size: $fs-3xl; color: $color-gold; }
+  &__label { font-size: $fs-sm; letter-spacing: $ls-wider; text-transform: uppercase; margin-top: $space-2; opacity: 0.7; }
+}
+
+// --- Why Choose Us ---
+.rsa-why-card {
+  padding: $space-6 $space-6 $space-8;
+  border: 1px solid rgba($color-gold, 0.15);
+  border-radius: $border-radius-lg;
+  position: relative;
+  overflow: hidden;
+  transition: $transition;
+
+  &:hover {
+    border-color: rgba($color-gold, 0.4);
+    background: rgba($color-gold, 0.04);
+    transform: translateY(-4px);
+  }
+
+  &__number {
+    display: block;
+    font-family: $font-heading;
+    font-size: 4rem;
+    font-weight: $fw-bold;
+    color: rgba($color-gold, 0.12);
+    line-height: 1;
+    position: absolute;
+    top: $space-4; right: $space-4;
+    pointer-events: none;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: $fs-xl;
+    color: $color-gold;
+    margin-bottom: $space-3;
+  }
+
+  &__desc { font-size: $fs-sm; color: $color-muted; line-height: $lh-relaxed; }
+}
+
+// --- FAQ Accordion ---
+.rsa-faq-item {
+  border: 1px solid rgba($color-gold, 0.15);
+  border-radius: $border-radius-md !important;
+  overflow: hidden;
+  margin-bottom: $space-3 !important;
+  background: $color-white;
+  transition: $transition;
+
+  &:hover, &:has(.accordion-button:not(.collapsed)) {
+    border-color: rgba($color-gold, 0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+}
+
+.rsa-faq-btn {
+  font-family: $font-body;
+  font-size: $fs-md;
+  font-weight: $fw-semibold;
+  color: $color-navy;
+  background: $color-white;
+  padding: $space-5 $space-6;
+  border: none;
+  text-align: left;
+  width: 100%;
+
+  &:not(.collapsed) {
+    background: rgba($color-gold, 0.08);
+    color: $color-gold;
+    box-shadow: none;
+  }
+
+  &::after {
+    flex-shrink: 0;
+    margin-left: auto;
+    content: '+';
+    font-size: $fs-xl;
+    color: $color-gold;
+    transition: $transition;
+    background-image: none !important;
+  }
+  &:not(.collapsed)::after { content: '−'; transform: none !important; }
+}
+
+.rsa-faq-answer {
+  padding: $space-2 $space-6 $space-5;
+  color: $color-text-light;
+  line-height: $lh-relaxed;
+}
+
+// --- Gallery Masonry ---
+.rsa-gallery-masonry {
+  columns: 2;
+  column-gap: $space-4;
+  @include respond-to(md) { columns: 3; }
+  @include respond-to(xl) { columns: 4; }
+
+  &__item {
+    break-inside: avoid;
+    margin-bottom: $space-4;
+    border-radius: $border-radius-md;
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__img { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+  &__overlay {
+    @include fill;
+    background: rgba($color-navy, 0.5);
+    opacity: 0;
+    transition: $transition;
+    @include flex-center;
+  }
+  &__zoom { font-size: $fs-4xl; color: $color-white; font-weight: $fw-light; }
+  &__item:hover &__img { transform: scale(1.05); }
+  &__item:hover &__overlay { opacity: 1; }
+}
+
+.rsa-gallery-link { display: block; text-decoration: none; }
+
+// --- Trust Indicators ---
+.rsa-trust__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-6;
+  justify-content: center;
+  align-items: center;
+
+  @include respond-to(lg) { justify-content: space-between; }
+}
+
+.rsa-trust__item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  white-space: nowrap;
+}
+
+.rsa-trust__icon { font-size: $fs-xl; }
+.rsa-trust__text { font-size: $fs-sm; font-weight: $fw-medium; letter-spacing: $ls-wide; }
+
+// --- WhatsApp CTA ---
+.rsa-whatsapp-cta {
+  &__text { font-size: $fs-lg; font-weight: $fw-medium; }
+}
+
+// --- Feature Cards ---
+.rsa-feature-card {
+  padding: $space-8;
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba($color-gold, 0.1);
+  transition: $transition;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    border-color: rgba($color-gold, 0.3);
+    transform: translateY(-4px);
+  }
+
+  &__icon {
+    font-size: 2.5rem;
+    margin-bottom: $space-5;
+    display: flex;
+    justify-content: center;
+    svg { color: $color-gold; }
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: $fs-xl;
+    color: $color-navy;
+    margin-bottom: $space-3;
+  }
+
+  &__desc { font-size: $fs-sm; color: $color-text-light; line-height: $lh-relaxed; }
+}
+
+// --- CTA Banner ---
+.rsa-cta-banner {
+  &__heading {
+    font-family: $font-heading;
+    font-size: clamp($fs-3xl, 5vw, $fs-5xl);
+    font-weight: $fw-semibold;
+    line-height: $lh-tight;
+    margin-bottom: $space-4;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  &__subheading { font-size: $fs-lg; opacity: 0.85; max-width: 600px; margin: 0 auto $space-8; line-height: $lh-relaxed; }
+  &__actions { display: flex; gap: $space-4; justify-content: center; flex-wrap: wrap; }
+}
+
+// --- About Section ---
+.rsa-about {
+  &__images { position: relative; }
+  &__image-primary { border-radius: $border-radius-lg; overflow: hidden; }
+  &__img { @include img-cover; border-radius: $border-radius-lg; }
+  &__image-secondary {
+    position: absolute; bottom: -$space-8; left: -$space-8;
+    width: 55%; border-radius: $border-radius-lg;
+    overflow: hidden; box-shadow: $shadow-xl;
+    border: 6px solid $color-white;
+    @include respond-below(md) { display: none; }
+  }
+  &__badge-float {
+    position: absolute; top: $space-6; right: -$space-6;
+    background: $gradient-gold;
+    color: $color-navy;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    @include flex-center;
+    flex-direction: column;
+    text-align: center;
+    box-shadow: $shadow-gold;
+    @include respond-below(lg) { display: none; }
+  }
+  &__years { font-family: $font-heading; font-size: 2rem; font-weight: $fw-bold; line-height: 1; sup { font-size: 60%; } }
+  &__years-label { font-size: 10px; letter-spacing: $ls-widest; text-transform: uppercase; line-height: 1.3; }
+  &__heading { font-family: $font-heading; font-size: clamp($fs-3xl, 4vw, $fs-5xl); color: $color-navy; margin-bottom: $space-5; }
+  &__description { color: $color-text-light; line-height: $lh-relaxed; margin-bottom: $space-6; }
+  &__features { list-style: none; padding: 0; margin-bottom: $space-6; }
+  &__feature-item { display: flex; align-items: flex-start; gap: $space-3; padding: $space-2 0; border-bottom: 1px solid $border-color; font-size: $fs-md; }
+  &__feature-icon { color: $color-gold; font-size: 10px; flex-shrink: 0; margin-top: 5px; }
+  &__actions { display: flex; gap: $space-4; flex-wrap: wrap; }
+}
+
+// --- Timeline ---
+.rsa-timeline {
+  position: relative;
+  padding: $space-6 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 2px;
+    background: $gradient-gold;
+    transform: translateX(-50%);
+    @include respond-below(md) { left: $space-8; }
+  }
+
+  &__item {
+    display: flex;
+    width: 50%;
+    padding-bottom: $space-10;
+
+    @include respond-below(md) { width: 100%; padding-left: $space-12; }
+
+    &--left { justify-content: flex-end; padding-right: $space-10; }
+    &--right { justify-content: flex-start; padding-left: $space-10; align-self: flex-end; margin-left: auto; }
+  }
+
+  &__content {
+    background: $color-white;
+    border-radius: $border-radius-md;
+    padding: $space-6;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    max-width: 360px;
+    border-left: 3px solid $color-gold;
+    position: relative;
+  }
+
+  &__step {
+    display: block;
+    font-family: $font-heading;
+    font-size: $fs-4xl;
+    font-weight: $fw-bold;
+    color: rgba($color-gold, 0.12);
+    line-height: 1;
+    margin-bottom: $space-3;
+  }
+  &__title { font-size: $fs-xl; color: $color-navy; margin-bottom: $space-2; }
+  &__desc  { font-size: $fs-sm; color: $color-text-light; line-height: $lh-relaxed; }
+}
+
+// --- Award Cards ---
+.rsa-award-card {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  padding: $space-8;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba($color-gold, 0.12);
+  transition: $transition;
+  &:hover { box-shadow: $shadow-gold; border-color: rgba($color-gold, 0.3); transform: translateY(-4px); }
+  &__icon { font-size: 3rem; margin-bottom: $space-4; }
+  &__title { font-family: $font-heading; font-size: $fs-xl; color: $color-navy; margin-bottom: $space-2; }
+  &__year { display: inline-block; background: $color-gold; color: $color-navy; font-size: $fs-sm; font-weight: $fw-bold; padding: $space-1 $space-3; border-radius: $border-radius-full; margin-bottom: $space-3; }
+  &__issuer { font-size: $fs-sm; color: $color-text-light; }
+}
+
+// --- Collection cards ---
+.rsa-collection-card {
+  display: block; text-decoration: none;
+  border-radius: $border-radius-lg; overflow: hidden;
+  position: relative; aspect-ratio: 4/3;
+  transition: $transition;
+  &:hover .rsa-collection-card__img { transform: scale(1.05); }
+  &:hover .rsa-collection-card__overlay { opacity: 1; }
+  &__image { @include fill; overflow: hidden; }
+  &__img { @include fill; @include img-cover; transition: transform 0.5s ease; }
+  &__overlay { @include fill; background: rgba($color-navy, 0.65); opacity: 0.5; transition: $transition; }
+  &__body { position: absolute; bottom: 0; left: 0; right: 0; padding: $space-6; z-index: 2; color: $color-white; }
+  &__title { font-family: $font-heading; font-size: $fs-2xl; font-weight: $fw-semibold; margin-bottom: $space-2; color: $color-white; }
+  &__highlight { font-size: $fs-sm; color: rgba($color-white, 0.8); margin-bottom: $space-3; }
+  &__link { font-size: $fs-sm; font-weight: $fw-bold; color: $color-gold; letter-spacing: $ls-wide; }
+}
+
+// --- Category Cards ---
+.rsa-cat-card {
+  display: block; text-decoration: none;
+  border-radius: $border-radius-lg; overflow: hidden;
+  background: $color-white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba($color-gold, 0.1);
+  transition: $transition;
+  &:hover { box-shadow: $shadow-gold; border-color: rgba($color-gold, 0.3); transform: translateY(-4px); }
+  &__image { aspect-ratio: 1; overflow: hidden; background: $color-cream; @include flex-center; }
+  img { @include img-cover; transition: transform 0.5s ease; }
+  &:hover img { transform: scale(1.05); }
+  &__placeholder { font-size: 3rem; color: $color-gold; }
+  &__body { padding: $space-4; text-align: center; }
+  &__name { font-family: $font-heading; font-size: $fs-lg; color: $color-navy; margin-bottom: $space-1; }
+  &__count { font-size: $fs-sm; color: $color-text-muted; }
+}
+
+// --- Team Cards ---
+.rsa-team-card {
+  background: $color-white; border-radius: $border-radius-lg;
+  overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  border: 1px solid rgba($color-gold, 0.1);
+  transition: $transition;
+  &:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); border-color: rgba($color-gold, 0.35); transform: translateY(-4px); }
+  &__image { aspect-ratio: 1; overflow: hidden; }
+  &__img { @include img-cover; }
+  &__body { padding: $space-5; text-align: center; }
+  &__name { font-family: $font-heading; font-size: $fs-xl; color: $color-navy; margin-bottom: $space-1; }
+  &__role { font-size: $fs-sm; color: $color-gold; font-weight: $fw-semibold; margin-bottom: $space-2; }
+  &__exp { display: inline-block; font-size: 11px; background: rgba($color-gold,0.12); color: $color-gold; padding: $space-1 $space-3; border-radius: $border-radius-full; margin-bottom: $space-2; }
+  &__spec { font-size: $fs-sm; color: $color-text-light; }
+  &__social { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: $color-cream; color: $color-gold; border-radius: 50%; font-size: $fs-sm; font-weight: $fw-bold; margin-top: $space-3; text-decoration: none; border: 1px solid rgba($color-gold,0.2); &:hover { background: $color-gold; color: $color-navy; } }
+}
+
+// --- Certifications ---
+.rsa-certifications {
+  &__logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-6;
+    justify-content: center;
+    align-items: center;
+    margin-top: $space-6;
+  }
+  &__logo { height: 60px; width: auto; filter: grayscale(1); opacity: 0.6; transition: $transition; &:hover { filter: none; opacity: 1; } }
+  &__badge {
+    padding: $space-3 $space-6;
+    background: $color-white;
+    border: 1.5px solid rgba($color-gold, 0.2);
+    border-radius: $border-radius-full;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $color-text-light;
+    transition: $transition;
+    &:hover { border-color: $color-gold; color: $color-gold; }
+  }
+}
+
+// --- Sticky Mobile CTA ---
+.rsa-sticky-mobile-cta {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: $z-sticky;
+  display: flex;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+
+  &__btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    padding: $space-3 $space-4;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    letter-spacing: $ls-wide;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: $transition-fast;
+
+    &--wa  { background: $color-wa-green; color: $color-white; }
+    &--call{ background: $color-navy; color: $color-white; }
+    &--enquire { background: $gradient-gold; color: $color-navy; }
+  }
+}
+
+// --- WhatsApp Float ---
+.rsa-wa-float {
+  position: fixed;
+  right: $space-6; bottom: 90px;
+  z-index: $z-float;
+  width: 58px; height: 58px;
+  background: $color-wa-green;
+  color: $color-white;
+  border-radius: 50%;
+  @include flex-center;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+  text-decoration: none;
+  transition: $transition;
+
+  @include respond-below(lg) { bottom: 80px; }
+
+  &:hover { transform: scale(1.08); box-shadow: 0 12px 35px rgba(37,211,102,0.6); color: $color-white; }
+
+  &__pulse {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: rgba(37,211,102,0.2);
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0; }
+}
+
+// --- Page Loader ---
+.rsa-loader {
+  position: fixed; inset: 0; z-index: $z-loader;
+  background: $color-ivory;
+  @include flex-center;
+  flex-direction: column;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+
+  &.hidden { opacity: 0; visibility: hidden; }
+
+  &__inner { text-align: center; }
+  &__logo { width: 80px; margin: 0 auto $space-6; }
+  &__spinner {
+    width: 48px; height: 48px;
+    border: 3px solid rgba($color-gold, 0.2);
+    border-top-color: $color-gold;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto $space-6;
+  }
+  &__bar { width: 200px; height: 2px; background: rgba($color-navy, 0.1); border-radius: $border-radius-full; overflow: hidden; }
+  &__progress { height: 100%; background: $gradient-gold; width: 0; animation: loadProgress 1.5s ease forwards; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes loadProgress { to { width: 100%; } }

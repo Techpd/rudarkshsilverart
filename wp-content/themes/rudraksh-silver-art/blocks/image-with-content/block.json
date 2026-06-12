@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/image-with-content",
+  "title": "Image With Content",
+  "category": "rudraksh-silver-art",
+  "description": "Custom block for image-with-content.",
+  "icon": "admin-generic",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "sectionTitle":    { "type": "string",  "default": "" },
+    "sectionSubtitle": { "type": "string",  "default": "" },
+    "bgColor":         { "type": "string",  "default": "" },
+    "paddingTop":      { "type": "string",  "default": "80px" },
+    "paddingBottom":   { "type": "string",  "default": "80px" }
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

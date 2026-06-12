@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/faq-accordion",
+  "title": "FAQ Accordion",
+  "category": "rudraksh-silver-art",
+  "description": "FAQ accordion with schema markup, pulled from FAQ CPT.",
+  "icon": "editor-help",
+  "supports": { "align": ["wide"], "html": false, "anchor": true },
+  "attributes": {
+    "sectionTitle":    { "type": "string",  "default": "Frequently Asked Questions" },
+    "sectionSubtitle": { "type": "string",  "default": "Everything you need to know about our silver art and ordering process." },
+    "category":        { "type": "string",  "default": "" },
+    "postsPerPage":    { "type": "number",  "default": 15 },
+    "openFirst":       { "type": "boolean", "default": true },
+    "showSchema":      { "type": "boolean", "default": true },
+    "bgColor":         { "type": "string",  "default": "" },
+    "paddingTop":      { "type": "string",  "default": "80px" },
+    "paddingBottom":   { "type": "string",  "default": "80px" }
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

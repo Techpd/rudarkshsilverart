@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/about-section",
+  "title": "About Section",
+  "category": "rudraksh-silver-art",
+  "description": "Split layout with image(s), heading, rich text, features list, and dual CTA.",
+  "icon": "admin-home",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "image":          { "type": "object",  "default": {} },
+    "secondaryImage": { "type": "object",  "default": {} },
+    "badge":          { "type": "string",  "default": "About Us" },
+    "heading":        { "type": "string",  "default": "Crafting Silver Masterpieces Since 1985" },
+    "description":    { "type": "string",  "default": "" },
+    "features":       { "type": "array",   "default": [] },
+    "primaryBtnText": { "type": "string",  "default": "Our Story" },
+    "primaryBtnUrl":  { "type": "string",  "default": "/about" },
+    "secondaryBtnText":{ "type": "string", "default": "View Products" },
+    "secondaryBtnUrl": { "type": "string", "default": "/products" },
+    "imagePosition":  { "type": "string",  "default": "left" },
+    "bgColor":        { "type": "string",  "default": "" },
+    "paddingTop":     { "type": "string",  "default": "80px" },
+    "paddingBottom":  { "type": "string",  "default": "80px" }
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

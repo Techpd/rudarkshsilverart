@@ -1,0 +1,108 @@
+// ============================================================
+// BUTTON SYSTEM
+// ============================================================
+
+// Base
+.rsa-btn {
+  @include btn-base;
+  padding: 14px 32px;
+  border-radius: var(--rsa-radius, #{$border-radius-md});
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: $transition;
+    pointer-events: none;
+  }
+  &:hover::after { background: rgba(255,255,255,0.08); }
+
+  // Sizes
+  &--sm  { padding: 10px 24px; font-size: $fs-sm; }
+  &--lg  { padding: 18px 42px; font-size: $fs-lg; letter-spacing: $ls-wider; }
+
+  // Variants
+  &--primary {
+    background: $gradient-gold;
+    color: $color-white;
+    border-color: transparent;
+    box-shadow: $shadow-gold;
+    &:hover { box-shadow: 0 12px 40px rgba($color-gold, 0.4); transform: translateY(-2px); color: $color-white; }
+    &:active { transform: translateY(0); }
+  }
+
+  &--secondary {
+    background: $color-navy;
+    color: $color-white;
+    border-color: $color-navy;
+    &:hover { background: $color-navy-light; color: $color-white; }
+  }
+
+  &--outline {
+    background: transparent;
+    color: $color-gold;
+    border-color: $color-gold;
+    &:hover { background: $color-gold; color: $color-white; }
+  }
+
+  &--outline-dark {
+    background: transparent;
+    color: $color-charcoal;
+    border-color: $color-charcoal;
+    &:hover { background: $color-charcoal; color: $color-white; }
+  }
+
+  &--outline-light {
+    background: transparent;
+    color: $color-white;
+    border-color: $color-white;
+    &:hover { background: $color-white; color: $color-navy; }
+  }
+
+  &--whatsapp {
+    background: $color-wa-green;
+    color: $color-white;
+    border-color: transparent;
+    gap: $space-2;
+    &:hover { background: darken($color-wa-green, 8%); color: $color-white; }
+  }
+
+  &--white {
+    background: $color-white;
+    color: $color-gold;
+    border-color: $color-white;
+    font-weight: $fw-bold;
+    &:hover { background: $color-ivory; color: $color-gold-deep; }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $color-gold;
+    border-color: transparent;
+    padding-left: 0; padding-right: 0;
+    &:hover { color: $color-gold-deep; }
+  }
+
+  // Arrow animation
+  .rsa-btn__arrow {
+    display: inline-block;
+    transition: transform $transition;
+  }
+  &:hover .rsa-btn__arrow { transform: translateX(4px); }
+
+  // Loading state
+  .rsa-btn__loading { display: flex; align-items: center; gap: $space-2; }
+}
+
+// Pill variant
+.rsa-btn.btn-pill, [data-btn-style="pill"] .rsa-btn {
+  border-radius: $border-radius-full;
+}
+
+// Sharp variant
+[data-btn-style="sharp"] .rsa-btn {
+  border-radius: 0;
+}

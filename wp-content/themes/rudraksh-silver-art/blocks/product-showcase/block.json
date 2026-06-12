@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/product-showcase",
+  "version": "1.0.0",
+  "title": "Product Showcase",
+  "category": "rudraksh-silver-art",
+  "description": "Display products from the Products CPT with filters, grid/list layout, and inquiry CTAs.",
+  "icon": "products",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "sectionTitle":    { "type": "string",  "default": "Our Silver Creations" },
+    "sectionSubtitle": { "type": "string",  "default": "Each piece tells a story of devotion, skill, and timeless beauty." },
+    "category":        { "type": "string",  "default": "" },
+    "postsPerPage":    { "type": "number",  "default": 9 },
+    "columns":         { "type": "number",  "default": 3 },
+    "showFilter":      { "type": "boolean", "default": true },
+    "showBadge":       { "type": "boolean", "default": true },
+    "showFeatures":    { "type": "boolean", "default": false },
+    "ctaType":         { "type": "string",  "default": "whatsapp" },
+    "ctaText":         { "type": "string",  "default": "Enquire Now" },
+    "showViewAll":     { "type": "boolean", "default": true },
+    "viewAllText":     { "type": "string",  "default": "View All Products" },
+    "viewAllUrl":      { "type": "string",  "default": "/products" },
+    "bgColor":         { "type": "string",  "default": "" },
+    "paddingTop":      { "type": "string",  "default": "80px" },
+    "paddingBottom":   { "type": "string",  "default": "80px" }
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

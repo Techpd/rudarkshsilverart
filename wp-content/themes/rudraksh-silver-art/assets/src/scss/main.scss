@@ -1,0 +1,54 @@
+// ============================================================
+// RUDRAKSH SILVER ART — Main SCSS Entry
+// All @import — Bootstrap requires this; @use/@import cannot be mixed
+// ============================================================
+
+// 1. Abstracts
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+// 2. Bootstrap 5.3 (selective)
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/images';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';
+@import 'bootstrap/scss/accordion';
+@import 'bootstrap/scss/dropdown';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/forms';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/spinners';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/modal';
+
+// 3. Base
+@import 'base/reset';
+@import 'base/typography';
+
+// 4. Components
+@import 'components/buttons';
+@import 'components/forms';
+
+// 5. Layout
+@import 'layout/header';
+@import 'layout/footer';
+
+// 6. Blocks
+@import 'blocks/hero-banner';
+@import 'blocks/products';
+@import 'blocks/testimonials';
+@import 'blocks/misc-blocks';
+
+// 7. Pages
+@import 'pages/global';

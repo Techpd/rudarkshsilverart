@@ -1,0 +1,269 @@
+// ============================================================
+// GLOBAL PAGE UTILITIES & OVERRIDES
+// ============================================================
+
+// Main content offset for sticky header
+#main { scroll-margin-top: $header-height; }
+.rsa-main { min-height: 60vh; }
+
+// ── Section Header (reused across all blocks) ─────────────
+.rsa-section-header { @include section-header; }
+
+.rsa-section-badge {
+  display: inline-block;
+  font-family: $font-display;
+  font-size: $fs-xs;
+  font-weight: $fw-medium;
+  letter-spacing: $ls-wider;
+  text-transform: uppercase;
+  color: $color-gold-deep;
+  background: rgba($color-gold, 0.08);
+  border: 1px solid rgba($color-gold-deep, 0.25);
+  padding: $space-2 $space-4;
+  border-radius: $border-radius-full;
+  margin-bottom: $space-4;
+}
+
+.rsa-section-title {
+  font-family: $font-heading;
+  font-size: clamp($fs-3xl, 4vw, $fs-5xl);
+  font-weight: $fw-semibold;
+  line-height: $lh-tight;
+  color: $color-navy;
+  margin-bottom: $space-4;
+}
+
+.rsa-section-subtitle {
+  font-size: $fs-lg;
+  color: $color-text-light;
+  max-width: 640px;
+  margin: 0 auto $space-4;
+  line-height: $lh-relaxed;
+}
+
+.rsa-section-divider {
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: $gradient-gold;
+  border-radius: $border-radius-full;
+  margin: 0 auto $space-6;
+}
+
+// ── Inquiry / Contact form section ───────────────────────
+.rsa-inquiry-section {
+  padding: 80px 0;
+}
+
+.rsa-contact-info-card {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  padding: $space-8;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  border: 1px solid rgba($color-gold, 0.14);
+  height: 100%;
+
+  &__title {
+    font-family: $font-heading;
+    font-size: $fs-2xl;
+    color: $color-navy;
+    margin-bottom: $space-6;
+    padding-bottom: $space-4;
+    border-bottom: 2px solid rgba($color-gold, 0.2);
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-4;
+    margin-bottom: $space-5;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  &__icon { font-size: $fs-xl; flex-shrink: 0; margin-top: 2px; }
+
+  &__label {
+    display: block;
+    font-size: $fs-xs;
+    font-weight: $fw-bold;
+    letter-spacing: $ls-wider;
+    text-transform: uppercase;
+    color: $color-gold;
+    margin-bottom: $space-1;
+  }
+
+  &__value {
+    font-size: $fs-md;
+    color: $color-text-light;
+    line-height: $lh-relaxed;
+
+    a { color: $color-text-light; &:hover { color: $color-gold; } }
+  }
+}
+
+.rsa-inquiry-form-wrapper {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  padding: $space-8;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  border: 1px solid rgba($color-gold, 0.14);
+}
+
+.rsa-inquiry-form-title {
+  font-family: $font-heading;
+  font-size: $fs-2xl;
+  color: $color-navy;
+  margin-bottom: $space-6;
+  padding-bottom: $space-4;
+  border-bottom: 2px solid rgba($color-gold, 0.2);
+}
+
+.rsa-form-response {
+  padding: $space-4;
+  border-radius: $border-radius;
+  margin-bottom: $space-4;
+  font-size: $fs-md;
+  font-weight: $fw-medium;
+  display: none;
+
+  &.success { display: block; background: rgba(74,222,128,0.08); color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+  &.error   { display: block; background: rgba(248,113,113,0.08); color: #f87171; border: 1px solid rgba(248,113,113,0.25); }
+}
+
+// ── Stats section ─────────────────────────────────────────
+.rsa-stats-section {
+  padding: 80px 0;
+
+  &__title {
+    font-family: $font-heading;
+    font-size: clamp($fs-3xl, 4vw, $fs-5xl);
+    color: $color-gold;
+    margin-bottom: $space-12;
+  }
+}
+
+// Container overrides
+.container {
+  max-width: var(--rsa-container, #{$container-max});
+  padding-left: clamp($space-4, 4vw, $space-8);
+  padding-right: clamp($space-4, 4vw, $space-8);
+}
+
+// Breadcrumbs
+.rsa-breadcrumb {
+  background: $color-cream;
+  padding: $space-4 0;
+  font-size: $fs-sm;
+  border-bottom: 1px solid $border-color;
+
+  &__nav { display: flex; align-items: center; gap: $space-2; }
+  a { color: $color-text-light; text-decoration: none; &:hover { color: $color-gold; } }
+  &__separator { color: rgba($color-gold, 0.4); }
+  &__current { color: $color-gold; font-weight: $fw-semibold; }
+}
+
+// Post meta
+.rsa-post-card {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba($color-gold, 0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: $transition;
+
+  &:hover { box-shadow: $shadow-gold; border-color: rgba($color-gold, 0.25); transform: translateY(-3px); }
+
+  &__thumb-wrap { display: block; overflow: hidden; aspect-ratio: 4/3; }
+  &__thumb { @include img-cover; transition: transform 0.5s ease; }
+  &:hover &__thumb { transform: scale(1.04); }
+
+  &__body { padding: $space-5 $space-6 $space-6; flex: 1; display: flex; flex-direction: column; }
+  &__meta { font-size: $fs-sm; color: $color-text-muted; margin-bottom: $space-3; }
+  &__title {
+    font-family: $font-heading;
+    font-size: $fs-xl;
+    line-height: $lh-snug;
+    margin-bottom: $space-3;
+    flex: 1;
+    a { color: $color-navy; &:hover { color: $color-gold; } }
+  }
+  &__excerpt { font-size: $fs-sm; color: $color-text-light; line-height: $lh-relaxed; margin-bottom: $space-4; }
+}
+
+// Pagination
+.rsa-pagination {
+  .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+  }
+  a, span {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    border: 1.5px solid $border-color;
+    border-radius: $border-radius;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $color-text-light;
+    text-decoration: none;
+    transition: $transition-fast;
+  }
+  .current, a:hover { background: $color-gold; border-color: $color-gold; color: $color-navy; }
+  .prev, .next { width: auto; padding: 0 $space-4; letter-spacing: $ls-wide; }
+  .dots { border: none; }
+}
+
+// Single article
+.rsa-single-post {
+  padding: $space-16 0;
+
+  &__header { margin-bottom: $space-8; }
+  &__category {
+    display: inline-block;
+    font-size: $fs-sm; font-weight: $fw-bold;
+    letter-spacing: $ls-widest; text-transform: uppercase;
+    color: $color-gold; margin-bottom: $space-3;
+  }
+  &__title { font-family: $font-heading; font-size: clamp($fs-3xl, 5vw, $fs-6xl); color: $color-navy; margin-bottom: $space-4; }
+  &__meta { font-size: $fs-sm; color: $color-text-muted; }
+  &__featured-img { border-radius: $border-radius-lg; overflow: hidden; margin-bottom: $space-8; }
+  &__content { max-width: 720px; }
+}
+
+// Error/404 page
+.rsa-error-page {
+  min-height: 70vh;
+  @include flex-center;
+  flex-direction: column;
+  text-align: center;
+  padding: $space-16;
+
+  &__code {
+    font-family: $font-heading;
+    font-size: clamp(80px, 15vw, 160px);
+    font-weight: $fw-bold;
+    @include gold-text;
+    line-height: 1;
+    margin-bottom: $space-4;
+  }
+
+  &__title { font-family: $font-heading; font-size: $fs-4xl; color: $color-navy; margin-bottom: $space-4; }
+  &__msg { font-size: $fs-lg; color: $color-text-light; max-width: 480px; margin-bottom: $space-8; }
+}
+
+// Animations
+[data-animation] { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+[data-animation="fade-down"] { transform: translateY(-20px); }
+[data-animation="fade-left"] { transform: translateX(30px); }
+[data-animation="fade-right"] { transform: translateX(-30px); }
+[data-animation="zoom-in"]   { transform: scale(0.96); }
+[data-animation].is-visible  { opacity: 1; transform: none; }
+
+@for $i from 1 through 12 {
+  [data-delay="#{$i * 100}"] { transition-delay: #{$i * 0.1}s; }
+}

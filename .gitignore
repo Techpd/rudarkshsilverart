@@ -1,0 +1,49 @@
+# ===========================
+# WordPress Core (don't track)
+# ===========================
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/license.txt
+/readme.html
+/xmlrpc.php
+
+# ===========================
+# Uploads & Generated Files
+# ===========================
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backup-db/
+/wp-content/advanced-cache.php
+/wp-content/wp-cache-config.php
+
+# ===========================
+# Environment / Secrets
+# ===========================
+wp-config.php
+.env
+*.log
+
+# ===========================
+# OS / Editor Files
+# ===========================
+.DS_Store
+Thumbs.db
+.aider*
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# ===========================
+# Apache vhost conf (machine-specific)
+# ===========================
+*.conf
+
+# ===========================
+# Database backups
+# ===========================
+*.sql
+*.sql.gz

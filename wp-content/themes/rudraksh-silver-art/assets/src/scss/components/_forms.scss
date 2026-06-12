@@ -1,0 +1,115 @@
+// ============================================================
+// FORM COMPONENTS
+// ============================================================
+
+.rsa-input,
+.form-control.rsa-input,
+.form-select.rsa-input {
+  width: 100%;
+  padding: 14px 18px;
+  font-family: $font-body;
+  font-size: $fs-md;
+  color: $color-text;
+  background: $color-white;
+  border: 1.5px solid rgba($color-gold, 0.3);
+  border-radius: var(--rsa-radius, #{$border-radius-md});
+  transition: $transition;
+  appearance: none;
+
+  &::placeholder { color: rgba($color-charcoal, 0.35); }
+
+  &:focus {
+    border-color: $color-gold;
+    box-shadow: 0 0 0 3px rgba($color-gold, 0.12);
+    outline: none;
+    background: $color-cream;
+  }
+
+  &.is-invalid { border-color: #f87171; }
+  &.is-valid   { border-color: #4ade80; }
+}
+
+textarea.rsa-input { resize: vertical; min-height: 120px; }
+
+.form-label {
+  font-size: $fs-sm;
+  font-weight: $fw-semibold;
+  color: $color-charcoal;
+  margin-bottom: $space-2;
+  letter-spacing: $ls-wide;
+
+  span[aria-hidden] { color: #f87171; margin-left: 2px; }
+}
+
+// Honeypot
+.rsa-hp { display: none !important; position: absolute; left: -9999px; }
+
+// Response messages
+.rsa-form-response {
+  border-radius: $border-radius-md;
+  padding: $space-4;
+  font-weight: $fw-medium;
+
+  &.success { background: rgba(74, 222, 128, 0.08); color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+  &.error   { background: rgba(248, 113, 113, 0.08); color: #f87171; border: 1px solid rgba(248,113,113,0.25); }
+}
+
+// Contact info card
+.rsa-contact-info-card {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  padding: $space-8;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba($color-gold, 0.14);
+
+  &__title {
+    font-family: $font-heading;
+    font-size: $fs-2xl;
+    color: $color-navy;
+    margin-bottom: $space-6;
+    padding-bottom: $space-4;
+    border-bottom: 2px solid rgba($color-gold, 0.2);
+  }
+
+  &__item {
+    display: flex;
+    gap: $space-4;
+    align-items: flex-start;
+    margin-bottom: $space-5;
+
+    &:last-of-type { margin-bottom: $space-6; }
+  }
+
+  &__icon { font-size: $fs-xl; flex-shrink: 0; margin-top: 2px; }
+
+  strong {
+    display: block;
+    font-size: $fs-sm;
+    letter-spacing: $ls-wider;
+    text-transform: uppercase;
+    color: $color-gold;
+    margin-bottom: $space-1;
+  }
+
+  &__link {
+    color: $color-text;
+    &:hover { color: $color-gold; }
+  }
+
+  &__address { font-style: normal; color: $color-text-light; line-height: $lh-relaxed; }
+}
+
+.rsa-inquiry-form-wrap {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  padding: $space-8;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba($color-gold, 0.14);
+
+  &__title {
+    font-family: $font-heading;
+    font-size: $fs-2xl;
+    color: $color-navy;
+    margin-bottom: $space-6;
+  }
+}

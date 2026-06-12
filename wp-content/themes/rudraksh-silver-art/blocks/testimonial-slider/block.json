@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/testimonial-slider",
+  "title": "Testimonial Slider",
+  "category": "rudraksh-silver-art",
+  "description": "Auto-rotating testimonial carousel pulled from the Testimonials CPT.",
+  "icon": "format-quote",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "sectionTitle":    { "type": "string",  "default": "What Our Clients Say" },
+    "sectionSubtitle": { "type": "string",  "default": "Trusted by thousands of families across India and beyond." },
+    "postsPerPage":    { "type": "number",  "default": 10 },
+    "autoplay":        { "type": "boolean", "default": true },
+    "autoplayDelay":   { "type": "number",  "default": 4000 },
+    "showRating":      { "type": "boolean", "default": true },
+    "bgColor":         { "type": "string",  "default": "#FAF8F3" },
+    "paddingTop":      { "type": "string",  "default": "80px" },
+    "paddingBottom":   { "type": "string",  "default": "80px" }
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}

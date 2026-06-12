@@ -1,0 +1,57 @@
+{
+  "../../node_modules/lightgallery/lightgallery.es5.js": {
+    "file": "js/lightgallery.es5.SpeDC0cY.js",
+    "name": "lightgallery.es5",
+    "src": "../../node_modules/lightgallery/lightgallery.es5.js",
+    "isDynamicEntry": true
+  },
+  "../../node_modules/lightgallery/plugins/zoom/lg-zoom.es5.js": {
+    "file": "js/lg-zoom.es5.Bjxs86yy.js",
+    "name": "lg-zoom.es5",
+    "src": "../../node_modules/lightgallery/plugins/zoom/lg-zoom.es5.js",
+    "isDynamicEntry": true
+  },
+  "../../node_modules/swiper/modules/navigation.css": {
+    "file": "css/navigation.DQzmXbEx.css",
+    "src": "../../node_modules/swiper/modules/navigation.css"
+  },
+  "../../node_modules/swiper/modules/pagination.css": {
+    "file": "css/pagination.DnJ5xLaK.css",
+    "src": "../../node_modules/swiper/modules/pagination.css"
+  },
+  "../../node_modules/swiper/swiper.css": {
+    "file": "css/swiper.DHBATib1.css",
+    "src": "../../node_modules/swiper/swiper.css"
+  },
+  "../../node_modules/swiper/swiper.mjs": {
+    "file": "js/swiper.B0puENuN.js",
+    "name": "swiper",
+    "src": "../../node_modules/swiper/swiper.mjs",
+    "isDynamicEntry": true
+  },
+  "js/blocks.js": {
+    "file": "js/blocks.DzYRHvCv.js",
+    "name": "blocks",
+    "src": "js/blocks.js",
+    "isEntry": true
+  },
+  "js/main.js": {
+    "file": "js/main.D1lhb1yk.js",
+    "name": "main",
+    "src": "js/main.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "../../node_modules/lightgallery/lightgallery.es5.js",
+      "../../node_modules/lightgallery/plugins/zoom/lg-zoom.es5.js",
+      "../../node_modules/swiper/swiper.mjs"
+    ],
+    "css": [
+      "css/main.DWAr2-rM.css"
+    ]
+  },
+  "scss/editor.scss": {
+    "file": "css/editor.CIJq6xxl.css",
+    "src": "scss/editor.scss",
+    "isEntry": true
+  }
+}

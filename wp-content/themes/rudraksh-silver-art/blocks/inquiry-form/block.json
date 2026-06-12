@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rudraksh/inquiry-form",
+  "title": "Inquiry Form Section",
+  "category": "rudraksh-silver-art",
+  "description": "Lead capture form with contact details sidebar.",
+  "icon": "email-alt",
+  "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
+  "attributes": {
+    "sectionTitle":    { "type": "string", "default": "Get in Touch" },
+    "sectionSubtitle": { "type": "string", "default": "Fill the form below and our team will reach you within 24 hours." },
+    "formType":        { "type": "string", "default": "general" },
+    "bgColor":         { "type": "string", "default": "#FAF8F3" },
+    "paddingTop":      { "type": "string", "default": "80px" },
+    "paddingBottom":   { "type": "string", "default": "80px" }
+  },
+  "render": "file:render.php",
+  "style": "file:style.css"
+}
