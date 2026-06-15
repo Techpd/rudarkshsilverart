@@ -21,11 +21,11 @@ function rsa_option( string $key, $fallback = '' ) {
  */
 function rsa_colors(): array {
     return [
-        'primary'   => rsa_option( 'rsa_primary_color',   '#C9A84C' ),
-        'secondary' => rsa_option( 'rsa_secondary_color', '#1A1A2E' ),
-        'accent'    => rsa_option( 'rsa_accent_color',    '#8B6914' ),
-        'light'     => rsa_option( 'rsa_light_color',     '#FAF8F3' ),
-        'dark'      => rsa_option( 'rsa_dark_color',      '#2D2D2D' ),
+        'primary'   => rsa_option( 'rsa_primary_color',   '#d4a843' ),
+        'secondary' => rsa_option( 'rsa_secondary_color', '#2b2118' ),
+        'accent'    => rsa_option( 'rsa_accent_color',    '#b8860b' ),
+        'light'     => rsa_option( 'rsa_light_color',     '#fdfaf5' ),
+        'dark'      => rsa_option( 'rsa_dark_color',      '#5a4a38' ),
     ];
 }
 

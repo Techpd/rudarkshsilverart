@@ -10,8 +10,8 @@ export function initForms() {
 async function handleFormSubmit( e ) {
   e.preventDefault();
   const form     = e.currentTarget;
-  const btn      = form.querySelector( '.rsa-inquiry-submit' );
-  const response = form.querySelector( '.rsa-form-response' );
+  const btn      = form.querySelector( '.rsa-inquiry-submit, #rsa-inquiry-submit' );
+  const response = form.querySelector( '.rsa-form-response, .rsa-form-message' );
 
   if ( ! validateForm( form ) ) return;
 
@@ -80,7 +80,7 @@ function setLoading( btn, loading ) {
 
 function showMessage( el, msg, type ) {
   if ( ! el ) return;
-  el.textContent  = msg;
-  el.className    = 'rsa-form-response ' + type;
+  el.textContent = msg;
+  el.className   = ( el.classList.contains( 'rsa-form-message' ) ? 'rsa-form-message' : 'rsa-form-response' ) + ' ' + type;
   el.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
 }

@@ -13,7 +13,7 @@ $features      = $attributes['features']       ?? [
 $btn1_text     = $attributes['primaryBtnText']  ?? 'Our Products';
 $btn1_url      = $attributes['primaryBtnUrl']   ?? '/products';
 $btn2_text     = $attributes['secondaryBtnText'] ?? 'Contact Us';
-$btn2_url      = $attributes['secondaryBtnUrl']  ?? '/contact';
+$btn2_url      = $attributes['secondaryBtnUrl']  ?? '#contact';
 $img_position  = $attributes['imagePosition']  ?? 'left';
 $bg_color      = $attributes['bgColor']        ?? '';
 $pt            = $attributes['paddingTop']      ?? '80px';
@@ -79,12 +79,12 @@ $row_reverse   = $img_position === 'right' ? 'flex-row-reverse' : '';
 
                 <div class="rsa-about__actions">
                     <?php if ( $btn1_text ) : ?>
-                        <a href="<?php echo esc_url( $btn1_url ); ?>" class="rsa-btn rsa-btn--primary">
+                        <a href="<?php echo esc_url( rsa_page_url( $btn1_url ) ); ?>" class="rsa-btn rsa-btn--primary">
                             <?php echo esc_html( $btn1_text ); ?>
                         </a>
                     <?php endif; ?>
                     <?php if ( $btn2_text ) : ?>
-                        <a href="<?php echo esc_url( $btn2_url ); ?>" class="rsa-btn rsa-btn--outline">
+                        <a href="<?php echo esc_url( rsa_page_url( $btn2_url ) ); ?>" class="rsa-btn rsa-btn--outline">
                             <?php echo esc_html( $btn2_text ); ?>
                         </a>
                     <?php endif; ?>

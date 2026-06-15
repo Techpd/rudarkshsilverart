@@ -12,8 +12,25 @@
   --rsa-dark:         #{$color-charcoal};
   --rsa-font-heading: 'Cormorant Garamond';
   --rsa-font-body:    'Nunito Sans';
+  --rsa-font-display: 'Cinzel';
   --rsa-radius:       #{$border-radius};
   --rsa-container:    #{$container-max};
+  --bg:               #{$color-ivory};
+  --bg2:              #{$color-cream};
+  --bg3:              #{$color-cream-deep};
+  --gold:             #{$color-gold-deep};
+  --gold2:            #{$color-gold};
+  --gold3:            #{$color-gold-light};
+  --rose:             #{$color-rose};
+  --rose2:            #{$color-rose-light};
+  --silver:           #{$color-silver};
+  --dark:             #{$color-navy};
+  --mid:              #{$color-charcoal};
+  --muted:            #{$color-muted};
+  --border:           #{$border-color};
+  --border2:          rgba(184, 134, 11, 0.08);
+  --shadow:           0 4px 32px rgba(90, 60, 20, 0.08);
+  --shadow2:          0 12px 48px rgba(90, 60, 20, 0.13);
   scroll-behavior: smooth;
 }
 
@@ -28,9 +45,9 @@ html {
 body {
   font-family: $font-body;
   font-size: $fs-md;
-  font-weight: $fw-regular;
-  line-height: $lh-normal;
-  color: $color-text;
+  font-weight: $fw-light;
+  line-height: $lh-relaxed;
+  color: $color-charcoal;
   background-color: $color-ivory;
   overflow-x: hidden;
 }
@@ -38,10 +55,9 @@ body {
 img, video, svg { max-width: 100%; display: block; }
 
 a {
-  color: $color-gold;
+  color: inherit;
   text-decoration: none;
   transition: $transition-fast;
-  &:hover { color: $color-gold-light; }
   @include focus-ring;
 }
 
@@ -67,9 +83,9 @@ input, textarea, select {
 address { font-style: normal; }
 
 // Custom scrollbar
-::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: $color-cream; }
-::-webkit-scrollbar-thumb { background: $color-gold; border-radius: $border-radius-full; }
+::-webkit-scrollbar-thumb { background: $color-gold; border-radius: 2px; }
 
 // Selection
 ::selection { background: $color-gold; color: $color-navy; }

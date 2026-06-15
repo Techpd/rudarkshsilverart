@@ -231,16 +231,16 @@ function rsa_install_demo_content(): string {
 
     /* ── ACF Options placeholders ────────────────────────────────── */
     update_field( 'rsa_site_tagline',    'Crafted in Silver, Blessed in Gold',    'option' );
-    update_field( 'rsa_phone_number',    '+91 98765 43210',                       'option' );
-    update_field( 'rsa_whatsapp_number', '919876543210',                          'option' );
+    update_field( 'rsa_phone_number',    '+91 94576 25911',                       'option' );
+    update_field( 'rsa_whatsapp_number', '919457625911',                          'option' );
     update_field( 'rsa_email_address',   'info@rudrakshsilverart.com',            'option' );
     update_field( 'rsa_city',            'Jaipur',                               'option' );
     update_field( 'rsa_state',           'Rajasthan',                            'option' );
-    update_field( 'rsa_office_address',  "Johari Bazaar, Silver Street\nJaipur, Rajasthan 302003", 'option' );
+    update_field( 'rsa_office_address',  'Krishna puram near Birla Mandir, Vrindhavan Road, Mathura 281003', 'option' );
     update_field( 'rsa_business_hours',  "Monday – Saturday: 10:00 AM – 7:00 PM\nSunday: Closed", 'option' );
     update_field( 'rsa_enable_loader',   1, 'option' );
-    update_field( 'rsa_primary_color',   '#C9A84C', 'option' );
-    update_field( 'rsa_secondary_color', '#1A1A2E', 'option' );
+    update_field( 'rsa_primary_color',   '#d4a843', 'option' );
+    update_field( 'rsa_secondary_color', '#2b2118', 'option' );
     update_field( 'rsa_heading_font',    'Cormorant Garamond', 'option' );
     update_field( 'rsa_body_font',       'Jost', 'option' );
 
@@ -253,7 +253,7 @@ function rsa_install_demo_content(): string {
             [ 'Products', home_url('/products') ],
             [ 'Gallery', home_url('/gallery') ],
             [ 'Testimonials', home_url('/testimonials') ],
-            [ 'Contact', home_url('/contact') ],
+            [ 'Contact', home_url('/#contact') ],
         ];
         foreach ( $menu_items as [ $title, $url ] ) {
             wp_update_nav_menu_item( $menu_id, 0, [ 'menu-item-title' => $title, 'menu-item-url' => $url, 'menu-item-status' => 'publish' ] );

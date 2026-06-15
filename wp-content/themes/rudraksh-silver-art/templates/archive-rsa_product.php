@@ -3,9 +3,9 @@
 <main class="rsa-main" role="main">
 
     <!-- Page Header -->
-    <div class="rsa-page-hero" style="background: #1A1A2E; padding: 80px 0; color: #fff; text-align: center;">
+    <div class="rsa-page-hero" style="background: #2b2118; padding: 80px 0; color: #fff; text-align: center;">
         <div class="container">
-            <span class="rsa-section-badge" style="border-color: rgba(201,168,76,0.4); color: #C9A84C;"><?php esc_html_e( 'Handcrafted in Silver', 'rudraksh-silver-art' ); ?></span>
+            <span class="rsa-section-badge"><?php esc_html_e( 'Handcrafted in Silver', 'rudraksh-silver-art' ); ?></span>
             <h1 class="rsa-section-title" style="color: #fff; margin-top: 12px;"><?php esc_html_e( 'Our Silver Products', 'rudraksh-silver-art' ); ?></h1>
             <p class="rsa-section-subtitle"><?php esc_html_e( 'Browse our complete range of handcrafted silver creations.', 'rudraksh-silver-art' ); ?></p>
         </div>
@@ -45,6 +45,8 @@
                                     <a href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
                                         <?php the_post_thumbnail( 'rsa-product', [ 'class' => 'rsa-product-card__image', 'loading' => 'lazy' ] ); ?>
                                     </a>
+                                <?php else : ?>
+                                    <?php echo rsa_product_placeholder_html( get_the_title() ); ?>
                                 <?php endif; ?>
                                 <?php if ( $badge ) : ?>
                                     <span class="rsa-product-card__badge"><?php echo esc_html( $badge ); ?></span>

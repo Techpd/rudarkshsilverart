@@ -1,7 +1,7 @@
 <?php
 $section_title    = $attributes['sectionTitle']    ?? 'Meet the Artisans';
 $section_subtitle = $attributes['sectionSubtitle'] ?? 'The master craftsmen behind every creation.';
-$bg_color         = $attributes['bgColor']         ?? '#FAF8F3';
+$bg_color         = $attributes['bgColor']         ?? '#fdfaf5';
 $pt               = $attributes['paddingTop']       ?? '80px';
 $pb               = $attributes['paddingBottom']    ?? '80px';
 

@@ -26,11 +26,20 @@
 
   // Variants
   &--primary {
-    background: $gradient-gold;
-    color: $color-white;
+    background: $color-navy;
+    color: #e8d9b0;
     border-color: transparent;
-    box-shadow: $shadow-gold;
-    &:hover { box-shadow: 0 12px 40px rgba($color-gold, 0.4); transform: translateY(-2px); color: $color-white; }
+    box-shadow: var(--shadow);
+    font-family: $font-display;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+
+    &:hover {
+      background: $color-gold-deep;
+      color: $color-navy;
+      box-shadow: var(--shadow2);
+      transform: translateY(-1px);
+    }
     &:active { transform: translateY(0); }
   }
 
@@ -58,16 +67,33 @@
   &--outline-light {
     background: transparent;
     color: $color-white;
-    border-color: $color-white;
+    border-color: rgba($color-white, 0.65);
     &:hover { background: $color-white; color: $color-navy; }
   }
 
-  &--whatsapp {
-    background: $color-wa-green;
-    color: $color-white;
-    border-color: transparent;
+  &--whatsapp,
+  &--wa-link {
+    background: transparent;
+    color: $color-charcoal;
+    border: 1px solid $border-color;
     gap: $space-2;
-    &:hover { background: darken($color-wa-green, 8%); color: $color-white; }
+    font-family: $font-display;
+    font-size: $fs-sm;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    &:hover {
+      background: $color-navy;
+      border-color: $color-navy;
+      color: #e8d9b0;
+    }
+  }
+
+  .rsa-hero-banner--image &--whatsapp,
+  .rsa-hero-banner--image &--wa-link {
+    color: rgba($color-white, 0.9);
+    border-color: rgba($color-white, 0.35);
+    &:hover { background: rgba($color-white, 0.12); border-color: $color-gold-light; color: $color-gold-light; }
   }
 
   &--white {

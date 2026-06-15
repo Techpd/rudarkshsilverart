@@ -1,6 +1,6 @@
 <?php
 $section_title = $attributes['sectionTitle'] ?? '';
-$bg_color      = $attributes['bgColor']      ?? '#1A1A2E';
+$bg_color      = $attributes['bgColor']      ?? '#2b2118';
 $text_color    = $attributes['textColor']    ?? '#fff';
 $pt            = $attributes['paddingTop']   ?? '80px';
 $pb            = $attributes['paddingBottom'] ?? '80px';

@@ -14,7 +14,7 @@
     "autoplay":        { "type": "boolean", "default": true },
     "autoplayDelay":   { "type": "number",  "default": 4000 },
     "showRating":      { "type": "boolean", "default": true },
-    "bgColor":         { "type": "string",  "default": "#FAF8F3" },
+    "bgColor":         { "type": "string",  "default": "#fdfaf5" },
     "paddingTop":      { "type": "string",  "default": "80px" },
     "paddingBottom":   { "type": "string",  "default": "80px" }
   },

@@ -11,7 +11,7 @@
     "sectionTitle":    { "type": "string", "default": "Get in Touch" },
     "sectionSubtitle": { "type": "string", "default": "Fill the form below and our team will reach you within 24 hours." },
     "formType":        { "type": "string", "default": "general" },
-    "bgColor":         { "type": "string", "default": "#FAF8F3" },
+    "bgColor":         { "type": "string", "default": "#fdfaf5" },
     "paddingTop":      { "type": "string", "default": "80px" },
     "paddingBottom":   { "type": "string", "default": "80px" }
   },

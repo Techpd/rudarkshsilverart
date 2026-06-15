@@ -28,10 +28,10 @@ function rsa_setup() {
 
     /* Editor color palette using ACF-managed brand colours */
     add_theme_support( 'editor-color-palette', [
-        [ 'name' => 'Gold',       'slug' => 'gold',       'color' => '#C9A84C' ],
-        [ 'name' => 'Deep Navy',  'slug' => 'deep-navy',  'color' => '#1A1A2E' ],
-        [ 'name' => 'Ivory',      'slug' => 'ivory',      'color' => '#FAF8F3' ],
-        [ 'name' => 'Charcoal',   'slug' => 'charcoal',   'color' => '#2D2D2D' ],
+        [ 'name' => 'Gold',       'slug' => 'gold',       'color' => '#d4a843' ],
+        [ 'name' => 'Deep Navy',  'slug' => 'deep-navy',  'color' => '#2b2118' ],
+        [ 'name' => 'Ivory',      'slug' => 'ivory',      'color' => '#fdfaf5' ],
+        [ 'name' => 'Charcoal',   'slug' => 'charcoal',   'color' => '#5a4a38' ],
         [ 'name' => 'Silver',     'slug' => 'silver',     'color' => '#C0C0C0' ],
         [ 'name' => 'White',      'slug' => 'white',      'color' => '#FFFFFF' ],
     ] );

@@ -91,6 +91,8 @@ $categories = get_terms( [ 'taxonomy' => 'rsa_product_cat', 'hide_empty' => true
                                 <a href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
                                     <?php the_post_thumbnail( 'rsa-product', [ 'class' => 'rsa-product-card__image', 'loading' => 'lazy' ] ); ?>
                                 </a>
+                            <?php else : ?>
+                                <?php echo rsa_product_placeholder_html( get_the_title() ); ?>
                             <?php endif; ?>
                             <?php if ( $show_badge && $badge ) : ?>
                                 <span class="rsa-product-card__badge"><?php echo esc_html( $badge ); ?></span>

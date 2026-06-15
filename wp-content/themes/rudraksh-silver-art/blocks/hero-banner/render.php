@@ -14,9 +14,9 @@ $badge       = $attributes['badge']           ?? '';
 $heading     = $attributes['heading']         ?? '';
 $subheading  = $attributes['subheading']      ?? '';
 $btn1_text   = $attributes['primaryBtnText']  ?? '';
-$btn1_url    = $attributes['primaryBtnUrl']   ?? '#';
+$btn1_url    = $attributes['primaryBtnUrl']   ?? '#contact';
 $btn2_text   = $attributes['secondaryBtnText'] ?? '';
-$btn2_url    = $attributes['secondaryBtnUrl']  ?? '#';
+$btn2_url    = $attributes['secondaryBtnUrl']  ?? '/products/';
 $min_height  = $attributes['minHeight']       ?? '100vh';
 $content_align = $attributes['contentAlign']  ?? 'center';
 $text_color  = $attributes['textColor']       ?? '#fff';
@@ -85,15 +85,15 @@ $bg_style = $bg_url ? '' : 'background:linear-gradient(135deg,#2b2118 0%,#3d2e1f
             <?php endif; ?>
 
             <div class="rsa-hero__actions" data-animation="fade-up" data-delay="300">
-                <?php if ( $btn1_text && $btn1_url ) : ?>
-                    <a href="<?php echo esc_url( $btn1_url ); ?>" class="rsa-btn rsa-btn--primary rsa-btn--lg">
+                <?php if ( $btn1_text ) : ?>
+                    <a href="<?php echo esc_url( rsa_page_url( $btn1_url ) ); ?>" class="rsa-btn rsa-btn--primary rsa-btn--lg">
                         <?php echo esc_html( $btn1_text ); ?>
                         <span class="rsa-btn__arrow" aria-hidden="true">→</span>
                     </a>
                 <?php endif; ?>
 
-                <?php if ( $btn2_text && $btn2_url ) : ?>
-                    <a href="<?php echo esc_url( $btn2_url ); ?>" class="rsa-btn rsa-btn--outline rsa-btn--lg">
+                <?php if ( $btn2_text ) : ?>
+                    <a href="<?php echo esc_url( rsa_page_url( $btn2_url ) ); ?>" class="rsa-btn rsa-btn--outline rsa-btn--lg">
                         <?php echo esc_html( $btn2_text ); ?>
                     </a>
                 <?php endif; ?>

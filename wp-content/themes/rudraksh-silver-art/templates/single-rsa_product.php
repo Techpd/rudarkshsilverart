@@ -57,6 +57,8 @@
                                      alt="<?php the_title_attribute(); ?>"
                                      class="img-fluid" loading="eager" fetchpriority="high"
                                      style="transition: opacity 0.2s ease; border-radius: 12px;">
+                            <?php else : ?>
+                                <?php echo rsa_product_placeholder_html( get_the_title(), 'rsa-single-product__placeholder' ); ?>
                             <?php endif; ?>
                         </div>
 
@@ -176,13 +178,15 @@
                     ?>
                     <div class="col-6 col-md-4 col-lg-3">
                         <article class="rsa-product-card">
-                            <?php if ( has_post_thumbnail() ) : ?>
-                                <div class="rsa-product-card__image-wrap">
+                            <div class="rsa-product-card__image-wrap">
+                                <?php if ( has_post_thumbnail() ) : ?>
                                     <a href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
                                         <?php the_post_thumbnail( 'rsa-thumb', [ 'class' => 'rsa-product-card__image', 'loading' => 'lazy' ] ); ?>
                                     </a>
-                                </div>
-                            <?php endif; ?>
+                                <?php else : ?>
+                                    <?php echo rsa_product_placeholder_html( get_the_title() ); ?>
+                                <?php endif; ?>
+                            </div>
                             <div class="rsa-product-card__body">
                                 <h3 class="rsa-product-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
                                 <a href="<?php echo esc_url( rsa_whatsapp_url( 'Interested in: ' . get_the_title() ) ); ?>" target="_blank" rel="noopener" class="rsa-btn rsa-btn--primary rsa-btn--sm"><?php esc_html_e( 'Enquire', 'rudraksh-silver-art' ); ?></a>

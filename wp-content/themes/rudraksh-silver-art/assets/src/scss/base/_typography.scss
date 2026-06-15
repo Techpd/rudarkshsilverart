@@ -5,14 +5,14 @@
 // Section title / subtitle system
 .rsa-section-title {
   font-family: $font-heading;
-  font-size: clamp($fs-3xl, 4vw, $fs-5xl);
-  font-weight: $fw-semibold;
-  line-height: $lh-tight;
+  font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  font-weight: $fw-regular;
+  line-height: 1.15;
   letter-spacing: $ls-tight;
   color: $color-navy;
   margin-bottom: $space-4;
 
-  em { @include gold-text; font-style: normal; }
+  em { font-style: italic; color: $color-gold-deep; }
 }
 
 .rsa-section-subtitle {
@@ -31,26 +31,27 @@
 }
 
 .rsa-section-badge {
-  display: inline-block;
-  font-family: $font-body;
-  font-size: $fs-sm;
-  font-weight: $fw-semibold;
-  letter-spacing: $ls-widest;
+  display: block;
+  font-family: $font-display;
+  font-size: 0.62rem;
+  font-weight: $fw-medium;
+  letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: $color-gold;
-  border: 1px solid rgba($color-gold, 0.35);
-  padding: $space-1 $space-4;
-  border-radius: $border-radius-full;
-  margin-bottom: $space-4;
+  color: $color-rose;
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: $space-3;
 }
 
 .rsa-section-divider {
   display: block;
-  width: 60px;
-  height: 3px;
-  background: $gradient-gold;
-  margin: 0 auto $space-2;
-  border-radius: $border-radius-full;
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, $color-gold-deep, transparent);
+  margin: $space-4 auto $space-2;
+  border-radius: 0;
 }
 
 // Heading scale

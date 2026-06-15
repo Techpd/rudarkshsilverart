@@ -34,6 +34,11 @@ function rsa_enqueue_assets(): void {
         }
     }
 
+    // Fixes: text visibility & placeholder improvements (loaded after main)
+    if ( file_exists( RSA_DIST_DIR . '/css/theme-overrides.css' ) ) {
+        wp_enqueue_style( 'rsa-theme-overrides', RSA_DIST_URI . '/css/theme-overrides.css', [ 'rsa-main' ], RSA_VERSION );
+    }
+
     wp_enqueue_script(
         'rsa-main',
         RSA_DIST_URI . '/' . $js_file,
@@ -65,16 +70,63 @@ add_action( 'enqueue_block_editor_assets', 'rsa_enqueue_editor_assets' );
 function rsa_enqueue_editor_assets(): void {
     $manifest = rsa_vite_manifest();
 
-    /* Editor CSS */
+    /* Google Fonts — same as frontend so block previews use correct typography */
+    wp_enqueue_style(
+        'rsa-google-fonts-editor',
+        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=Nunito+Sans:wght@300;400;500;600;700&display=swap',
+        [],
+        null
+    );
+
+    /* Full main CSS — loads ALL block styles so SSR previews match the frontend */
+    $js_entry  = $manifest['js/main.js'] ?? [];
+    $css_files = $js_entry['css'] ?? [];
+    foreach ( $css_files as $i => $css_file ) {
+        if ( file_exists( RSA_DIST_DIR . '/' . $css_file ) ) {
+            wp_enqueue_style(
+                'rsa-main-editor' . ( $i > 0 ? "-{$i}" : '' ),
+                RSA_DIST_URI . '/' . $css_file,
+                [ 'wp-edit-blocks' ],
+                RSA_VERSION
+            );
+        }
+    }
+    // Fallback
+    if ( empty( $css_files ) && file_exists( RSA_DIST_DIR . '/css/main.css' ) ) {
+        wp_enqueue_style( 'rsa-main-editor', RSA_DIST_URI . '/css/main.css', [ 'wp-edit-blocks' ], RSA_VERSION );
+    }
+
+    /* Fixes CSS in editor too */
+    if ( file_exists( RSA_DIST_DIR . '/css/theme-overrides.css' ) ) {
+        wp_enqueue_style( 'rsa-theme-overrides-editor', RSA_DIST_URI . '/css/theme-overrides.css', [ 'rsa-main-editor' ], RSA_VERSION );
+    }
+
+    /* Editor-specific CSS (typography overrides for editor chrome) */
     $editor_css = $manifest['scss/editor.scss']['file'] ?? 'css/editor.css';
     if ( file_exists( RSA_DIST_DIR . '/' . $editor_css ) ) {
         wp_enqueue_style(
             'rsa-editor',
             RSA_DIST_URI . '/' . $editor_css,
-            [ 'wp-edit-blocks' ],
+            [ 'rsa-main-editor' ],
             RSA_VERSION
         );
     }
+
+    /* Editor wrapper styles — scope fixed/sticky elements so they don't break editor UI */
+    wp_add_inline_style( 'rsa-editor', '
+        .editor-styles-wrapper .rsa-loader,
+        .editor-styles-wrapper .rsa-wa-float,
+        .editor-styles-wrapper .rsa-sticky-mobile-cta { display: none !important; }
+        .editor-styles-wrapper .rsa-hero-banner { min-height: 500px !important; }
+        .editor-styles-wrapper { background: #fdfaf5; }
+        .block-editor-block-list__block[data-type^="rudraksh/"] { margin-bottom: 0 !important; }
+        .block-editor-block-list__block[data-type^="rudraksh/"] > .block-editor-block-list__block-edit { padding: 0 !important; }
+        .wp-block-rudraksh-hero-banner,
+        .wp-block-rudraksh-statistics-counter,
+        .wp-block-rudraksh-cta-banner,
+        .wp-block-rudraksh-trust-indicators,
+        .wp-block-rudraksh-whatsapp-cta { width: 100% !important; }
+    ' );
 
     /* Block registration JS */
     $blocks_js = $manifest['js/blocks.js']['file'] ?? 'js/blocks.js';

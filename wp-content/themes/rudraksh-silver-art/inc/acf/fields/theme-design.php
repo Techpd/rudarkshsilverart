@@ -9,15 +9,15 @@ function rsa_acf_theme_design_fields(): void {
         'fields' => [
             /* Colors */
             [ 'key' => 'field_rsa_colors_tab',       'label' => 'Brand Colors',      'name' => '',                     'type' => 'tab' ],
-            [ 'key' => 'field_rsa_primary_color',    'label' => 'Primary Color',     'name' => 'rsa_primary_color',    'type' => 'color_picker', 'default_value' => '#C9A84C' ],
-            [ 'key' => 'field_rsa_secondary_color',  'label' => 'Secondary Color',   'name' => 'rsa_secondary_color',  'type' => 'color_picker', 'default_value' => '#1A1A2E' ],
-            [ 'key' => 'field_rsa_accent_color',     'label' => 'Accent Color',      'name' => 'rsa_accent_color',     'type' => 'color_picker', 'default_value' => '#8B6914' ],
-            [ 'key' => 'field_rsa_light_color',      'label' => 'Light/BG Color',    'name' => 'rsa_light_color',      'type' => 'color_picker', 'default_value' => '#FAF8F3' ],
-            [ 'key' => 'field_rsa_dark_color',       'label' => 'Dark/Text Color',   'name' => 'rsa_dark_color',       'type' => 'color_picker', 'default_value' => '#2D2D2D' ],
+            [ 'key' => 'field_rsa_primary_color',    'label' => 'Primary Color',     'name' => 'rsa_primary_color',    'type' => 'color_picker', 'default_value' => '#d4a843' ],
+            [ 'key' => 'field_rsa_secondary_color',  'label' => 'Secondary Color',   'name' => 'rsa_secondary_color',  'type' => 'color_picker', 'default_value' => '#2b2118' ],
+            [ 'key' => 'field_rsa_accent_color',     'label' => 'Accent Color',      'name' => 'rsa_accent_color',     'type' => 'color_picker', 'default_value' => '#b8860b' ],
+            [ 'key' => 'field_rsa_light_color',      'label' => 'Light/BG Color',    'name' => 'rsa_light_color',      'type' => 'color_picker', 'default_value' => '#fdfaf5' ],
+            [ 'key' => 'field_rsa_dark_color',       'label' => 'Dark/Text Color',   'name' => 'rsa_dark_color',       'type' => 'color_picker', 'default_value' => '#5a4a38' ],
             /* Typography */
             [ 'key' => 'field_rsa_typography_tab',   'label' => 'Typography',        'name' => '',                     'type' => 'tab' ],
             [ 'key' => 'field_rsa_heading_font',     'label' => 'Heading Font',      'name' => 'rsa_heading_font',     'type' => 'select', 'choices' => [ 'Cormorant Garamond' => 'Cormorant Garamond', 'Playfair Display' => 'Playfair Display', 'EB Garamond' => 'EB Garamond', 'Libre Baskerville' => 'Libre Baskerville', 'Cinzel' => 'Cinzel' ], 'default_value' => 'Cormorant Garamond' ],
-            [ 'key' => 'field_rsa_body_font',        'label' => 'Body Font',         'name' => 'rsa_body_font',        'type' => 'select', 'choices' => [ 'Jost' => 'Jost', 'Inter' => 'Inter', 'DM Sans' => 'DM Sans', 'Nunito' => 'Nunito', 'Poppins' => 'Poppins' ], 'default_value' => 'Jost' ],
+            [ 'key' => 'field_rsa_body_font',        'label' => 'Body Font',         'name' => 'rsa_body_font',        'type' => 'select', 'choices' => [ 'Jost' => 'Jost', 'Inter' => 'Inter', 'DM Sans' => 'DM Sans', 'Nunito Sans' => 'Nunito Sans', 'Poppins' => 'Poppins' ], 'default_value' => 'Nunito Sans' ],
             [ 'key' => 'field_rsa_base_font_size',   'label' => 'Base Font Size (px)', 'name' => 'rsa_base_font_size', 'type' => 'number', 'default_value' => 16, 'min' => 12, 'max' => 24 ],
             /* Layout */
             [ 'key' => 'field_rsa_layout_tab',       'label' => 'Layout',            'name' => '',                     'type' => 'tab' ],

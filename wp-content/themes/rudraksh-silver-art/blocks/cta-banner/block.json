@@ -9,7 +9,7 @@
   "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
   "attributes": {
     "bgImage":      { "type": "object",  "default": {} },
-    "bgColor":      { "type": "string",  "default": "#1A1A2E" },
+    "bgColor":      { "type": "string",  "default": "#2b2118" },
     "overlayColor": { "type": "string",  "default": "rgba(26,26,46,0.85)" },
     "badge":        { "type": "string",  "default": "" },
     "heading":      { "type": "string",  "default": "Ready to Create Something Extraordinary?" },

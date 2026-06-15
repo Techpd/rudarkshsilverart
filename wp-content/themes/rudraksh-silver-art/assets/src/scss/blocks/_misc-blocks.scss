@@ -18,56 +18,248 @@
 
 // --- Why Choose Us ---
 .rsa-why-card {
-  padding: $space-6 $space-6 $space-8;
-  border: 1px solid rgba($color-gold, 0.15);
-  border-radius: $border-radius-lg;
+  padding: 28px 22px;
+  background: $color-white;
+  border: 1px solid rgba(184, 134, 11, 0.08);
+  border-radius: 0;
+  box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
+  text-align: center;
   transition: $transition;
 
   &:hover {
-    border-color: rgba($color-gold, 0.4);
-    background: rgba($color-gold, 0.04);
-    transform: translateY(-4px);
+    border-color: $border-color;
+    box-shadow: var(--shadow2);
+    transform: translateY(-3px);
+    background: $color-white;
   }
+
+  &__icon { font-size: 2rem; margin-bottom: $space-4; }
 
   &__number {
     display: block;
     font-family: $font-heading;
-    font-size: 4rem;
-    font-weight: $fw-bold;
-    color: rgba($color-gold, 0.12);
+    font-size: 3rem;
+    font-weight: $fw-light;
+    color: $color-cream-deep;
     line-height: 1;
-    position: absolute;
-    top: $space-4; right: $space-4;
-    pointer-events: none;
+    position: static;
+    margin-bottom: $space-2;
   }
 
   &__title {
     font-family: $font-heading;
-    font-size: $fs-xl;
-    color: $color-gold;
-    margin-bottom: $space-3;
+    font-size: 1.1rem;
+    font-weight: $fw-medium;
+    color: $color-navy;
+    margin-bottom: $space-2;
   }
 
-  &__desc { font-size: $fs-sm; color: $color-muted; line-height: $lh-relaxed; }
+  &__desc { font-size: 0.78rem; color: $color-muted; line-height: 1.7; }
 }
 
-// --- FAQ Accordion ---
+// --- FAQ Accordion (homepage) ---
+.rsa-faq {
+  padding: 80px 0;
+  background: $color-ivory;
+}
+
+.rsa-container--narrow {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.rsa-faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
 .rsa-faq-item {
-  border: 1px solid rgba($color-gold, 0.15);
-  border-radius: $border-radius-md !important;
-  overflow: hidden;
-  margin-bottom: $space-3 !important;
   background: $color-white;
+  border: 1px solid rgba(184, 134, 11, 0.08);
+  box-shadow: var(--shadow);
+  overflow: hidden;
   transition: $transition;
 
-  &:hover, &:has(.accordion-button:not(.collapsed)) {
-    border-color: rgba($color-gold, 0.3);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  &:hover,
+  &--open {
+    border-color: $border-color;
+    box-shadow: var(--shadow2);
   }
 }
 
+.rsa-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  width: 100%;
+  padding: $space-5 $space-6;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: $font-heading;
+  font-size: $fs-lg;
+  font-weight: $fw-medium;
+  color: $color-navy;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    color: $color-gold-deep;
+    background: rgba(184, 134, 11, 0.04);
+  }
+}
+
+.rsa-faq-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid $border-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-display;
+  font-size: $fs-lg;
+  color: $color-gold-deep;
+  line-height: 1;
+  transition: $transition-fast;
+
+  .rsa-faq-item--open & {
+    background: $color-navy;
+    border-color: $color-navy;
+    color: #e8d9b0;
+  }
+}
+
+.rsa-faq-item--open .rsa-faq-icon::before { content: '−'; }
+.rsa-faq-item:not(.rsa-faq-item--open) .rsa-faq-icon::before { content: '+'; }
+
+.rsa-faq-answer {
+  padding: 0 $space-6 $space-5;
+  color: $color-muted;
+  line-height: $lh-relaxed;
+  font-size: $fs-md;
+
+  &[hidden] { display: none; }
+}
+
+// --- Inquiry form section ---
+.rsa-inquiry {
+  padding: 80px 0;
+  background: $color-cream;
+}
+
+.rsa-inquiry-form {
+  background: $color-white;
+  border: 1px solid $border-color;
+  box-shadow: var(--shadow2);
+  padding: clamp($space-6, 4vw, $space-10);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, $color-gold-deep, transparent);
+  }
+}
+
+.rsa-form-group {
+  margin-bottom: 0;
+
+  label {
+    display: block;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    letter-spacing: $ls-wide;
+    color: $color-navy;
+    margin-bottom: $space-2;
+  }
+}
+
+.rsa-form-control {
+  width: 100%;
+  padding: 13px 16px;
+  font-family: $font-body;
+  font-size: $fs-md;
+  color: $color-navy;
+  background: $color-ivory;
+  border: 1px solid $border-color;
+  border-radius: 0;
+  transition: $transition-fast;
+
+  &::placeholder { color: $color-muted; }
+
+  &:focus {
+    outline: none;
+    border-color: $color-gold-deep;
+    background: $color-white;
+    box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+  }
+
+  &.is-invalid { border-color: #c0392b; }
+}
+
+textarea.rsa-form-control { resize: vertical; min-height: 140px; }
+
+.rsa-form-message,
+.rsa-form-response {
+  margin-top: $space-4;
+  padding: $space-3 $space-4;
+  font-size: $fs-sm;
+  border-radius: 0;
+  display: none;
+
+  &.success {
+    display: block;
+    background: rgba(184, 134, 11, 0.08);
+    color: $color-gold-deep;
+    border: 1px solid $border-color;
+  }
+
+  &.error {
+    display: block;
+    background: rgba(192, 57, 43, 0.06);
+    color: #c0392b;
+    border: 1px solid rgba(192, 57, 43, 0.2);
+  }
+}
+
+// --- WhatsApp strip (theme colors, no bright green) ---
+.rsa-whatsapp-strip {
+  background: linear-gradient(135deg, $color-navy 0%, #3a2814 100%);
+  padding: 40px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  &__text {
+    color: rgba(232, 217, 176, 0.85);
+    font-size: $fs-lg;
+    font-weight: $fw-regular;
+    margin: 0 0 $space-4;
+    font-family: $font-heading;
+  }
+
+  .rsa-btn--white {
+    background: transparent;
+    color: #e8d9b0;
+    border: 1px solid rgba(232, 217, 176, 0.35);
+
+    &:hover {
+      background: $color-gold-deep;
+      border-color: $color-gold-deep;
+      color: $color-navy;
+    }
+  }
+}
+
+// Legacy bootstrap FAQ (blocks)
 .rsa-faq-btn {
   font-family: $font-body;
   font-size: $fs-md;
@@ -133,7 +325,85 @@
 
 .rsa-gallery-link { display: block; text-decoration: none; }
 
-// --- Trust Indicators ---
+// --- Trust marquee bar ---
+.rsa-trust-bar {
+  background: $color-navy;
+  padding: 14px 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+  &__inner {
+    display: flex;
+    white-space: nowrap;
+    animation: rsa-marquee 22s linear infinite;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 28px;
+    font-family: $font-display;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(232, 217, 176, 0.7);
+    font-weight: $fw-regular;
+  }
+}
+
+@keyframes rsa-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+// --- Statistics craft strip ---
+.rsa-statistics {
+  background: linear-gradient(135deg, $color-navy 0%, #3a2814 100%);
+  padding: 64px 0;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: 'ॐ';
+    position: absolute;
+    font-size: 30rem;
+    color: rgba(255, 255, 255, 0.015);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: $font-display;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .rsa-section-title {
+    color: #f5e8c8;
+    position: relative;
+    z-index: 1;
+  }
+
+  .rsa-stat-card__number,
+  .rsa-stat-card__suffix {
+    color: $color-gold-light;
+    font-weight: $fw-light;
+  }
+
+  .rsa-stat-card__label {
+    color: rgba(245, 232, 200, 0.5);
+    font-family: $font-display;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    opacity: 1;
+  }
+}
+
+.rsa-why-choose {
+  padding: 64px 0;
+  background: $color-cream;
+}
+
+// --- Trust Indicators (block) ---
 .rsa-trust__bar {
   display: flex;
   flex-wrap: wrap;
@@ -192,24 +462,57 @@
   &__desc { font-size: $fs-sm; color: $color-text-light; line-height: $lh-relaxed; }
 }
 
+.rsa-section-badge--light {
+  color: $color-gold-light !important;
+}
+
 // --- CTA Banner ---
 .rsa-cta-banner {
+  padding: 80px 0;
+  position: relative;
+  background: linear-gradient(135deg, $color-navy 0%, #3a2814 100%);
+  background-size: cover;
+  background-position: center;
+  color: $color-white;
+
+  &__overlay {
+    @include fill;
+    background: rgba(26, 15, 5, 0.75);
+    z-index: 0;
+  }
+
+  .container { position: relative; z-index: 1; }
+
   &__heading {
     font-family: $font-heading;
     font-size: clamp($fs-3xl, 5vw, $fs-5xl);
-    font-weight: $fw-semibold;
+    font-weight: $fw-regular;
     line-height: $lh-tight;
+    color: #f5e8c8;
     margin-bottom: $space-4;
-    text-shadow: 0 2px 20px rgba(0,0,0,0.2);
   }
-  &__subheading { font-size: $fs-lg; opacity: 0.85; max-width: 600px; margin: 0 auto $space-8; line-height: $lh-relaxed; }
-  &__actions { display: flex; gap: $space-4; justify-content: center; flex-wrap: wrap; }
+
+  &__subheading {
+    font-size: $fs-lg;
+    color: rgba(245, 232, 200, 0.75);
+    max-width: 600px;
+    margin: 0 auto $space-8;
+    line-height: $lh-relaxed;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space-4;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }
 
 // --- About Section ---
 .rsa-about {
   &__images { position: relative; }
-  &__image-primary { border-radius: $border-radius-lg; overflow: hidden; }
+  &__image-primary,
+  &__img-primary { border-radius: $border-radius-lg; overflow: hidden; }
   &__img { @include img-cover; border-radius: $border-radius-lg; }
   &__image-secondary {
     position: absolute; bottom: -$space-8; left: -$space-8;
@@ -240,42 +543,101 @@
   &__actions { display: flex; gap: $space-4; flex-wrap: wrap; }
 }
 
-// --- Timeline ---
+// --- Timeline (homepage process) ---
 .rsa-timeline {
   position: relative;
   padding: $space-6 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
 
   &::before {
     content: '';
     position: absolute;
-    left: 50%; top: 0; bottom: 0;
+    left: 20px;
+    top: 0;
+    bottom: 0;
     width: 2px;
     background: $gradient-gold;
-    transform: translateX(-50%);
-    @include respond-below(md) { left: $space-8; }
+
+    @include respond-to(md) {
+      left: 50%;
+      transform: translateX(-50%);
+    }
   }
 
   &__item {
     display: flex;
-    width: 50%;
-    padding-bottom: $space-10;
+    align-items: flex-start;
+    gap: $space-4;
+    position: relative;
+    padding-left: 52px;
 
-    @include respond-below(md) { width: 100%; padding-left: $space-12; }
+    @include respond-to(md) {
+      width: 50%;
+      padding-left: 0;
 
-    &--left { justify-content: flex-end; padding-right: $space-10; }
-    &--right { justify-content: flex-start; padding-left: $space-10; align-self: flex-end; margin-left: auto; }
+      &:nth-child(odd) {
+        align-self: flex-start;
+        padding-right: calc(50% + 32px);
+        text-align: right;
+        flex-direction: row-reverse;
+      }
+
+      &:nth-child(even) {
+        align-self: flex-end;
+        padding-left: calc(50% + 32px);
+      }
+    }
+  }
+
+  &__number {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $gradient-gold;
+    color: $color-navy;
+    font-family: $font-heading;
+    font-size: $fs-lg;
+    font-weight: $fw-bold;
+    @include flex-center;
+    flex-shrink: 0;
+    z-index: 1;
+
+    @include respond-to(md) {
+      left: 50%;
+      transform: translateX(-50%);
+    }
   }
 
   &__content {
     background: $color-white;
     border-radius: $border-radius-md;
-    padding: $space-6;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
-    max-width: 360px;
+    padding: $space-5 $space-6;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     border-left: 3px solid $color-gold;
-    position: relative;
+    flex: 1;
+
+    @include respond-to(md) {
+      max-width: 420px;
+    }
   }
 
+  &__title {
+    font-family: $font-heading;
+    font-size: $fs-xl;
+    color: $color-navy;
+    margin-bottom: $space-2;
+  }
+
+  &__desc {
+    font-size: $fs-sm;
+    color: $color-text-light;
+    line-height: $lh-relaxed;
+  }
   &__step {
     display: block;
     font-family: $font-heading;
@@ -285,8 +647,6 @@
     line-height: 1;
     margin-bottom: $space-3;
   }
-  &__title { font-size: $fs-xl; color: $color-navy; margin-bottom: $space-2; }
-  &__desc  { font-size: $fs-sm; color: $color-text-light; line-height: $lh-relaxed; }
 }
 
 // --- Award Cards ---
@@ -317,7 +677,16 @@
   &__overlay { @include fill; background: rgba($color-navy, 0.65); opacity: 0.5; transition: $transition; }
   &__body { position: absolute; bottom: 0; left: 0; right: 0; padding: $space-6; z-index: 2; color: $color-white; }
   &__title { font-family: $font-heading; font-size: $fs-2xl; font-weight: $fw-semibold; margin-bottom: $space-2; color: $color-white; }
-  &__highlight { font-size: $fs-sm; color: rgba($color-white, 0.8); margin-bottom: $space-3; }
+  &__highlight {
+    font-size: $fs-sm;
+    color: rgba($color-white, 0.85);
+    margin-bottom: $space-3;
+    line-height: $lh-relaxed;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   &__link { font-size: $fs-sm; font-weight: $fw-bold; color: $color-gold; letter-spacing: $ls-wide; }
 }
 
@@ -404,29 +773,38 @@
     text-transform: uppercase;
     transition: $transition-fast;
 
-    &--wa  { background: $color-wa-green; color: $color-white; }
-    &--call{ background: $color-navy; color: $color-white; }
-    &--enquire { background: $gradient-gold; color: $color-navy; }
+    &--wa  { background: $color-navy; color: #e8d9b0; }
+    &--call{ background: $color-navy-mid; color: #e8d9b0; }
+    &--enquire { background: $color-gold-deep; color: $color-navy; }
   }
 }
 
 // --- WhatsApp Float ---
 .rsa-wa-float {
   position: fixed;
-  right: $space-6; bottom: 90px;
+  right: $space-6;
+  bottom: 90px;
   z-index: $z-float;
-  width: 58px; height: 58px;
-  background: $color-wa-green;
-  color: $color-white;
+  width: 56px;
+  height: 56px;
+  background: $color-navy;
+  color: #e8d9b0;
+  border: 1px solid rgba(184, 134, 11, 0.45);
   border-radius: 50%;
   @include flex-center;
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+  box-shadow: 0 8px 28px rgba(43, 33, 24, 0.35);
   text-decoration: none;
   transition: $transition;
 
   @include respond-below(lg) { bottom: 80px; }
 
-  &:hover { transform: scale(1.08); box-shadow: 0 12px 35px rgba(37,211,102,0.6); color: $color-white; }
+  &:hover {
+    transform: scale(1.06);
+    background: $color-gold-deep;
+    border-color: $color-gold-deep;
+    color: $color-navy;
+    box-shadow: 0 12px 36px rgba(184, 134, 11, 0.3);
+  }
 
   &__pulse {
     position: absolute;

@@ -5,7 +5,7 @@ $posts_per_page   = absint( $attributes['postsPerPage'] ?? 10 );
 $autoplay         = $attributes['autoplay']         ?? true;
 $autoplay_delay   = absint( $attributes['autoplayDelay'] ?? 4000 );
 $show_rating      = $attributes['showRating']       ?? true;
-$bg_color         = $attributes['bgColor']          ?? '#FAF8F3';
+$bg_color         = $attributes['bgColor']          ?? '#fdfaf5';
 $pt               = $attributes['paddingTop']        ?? '80px';
 $pb               = $attributes['paddingBottom']     ?? '80px';
 

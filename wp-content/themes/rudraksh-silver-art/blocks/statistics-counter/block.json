@@ -9,7 +9,7 @@
   "supports": { "align": ["wide", "full"], "html": false, "anchor": true },
   "attributes": {
     "sectionTitle":  { "type": "string",  "default": "Our Legacy in Numbers" },
-    "bgColor":       { "type": "string",  "default": "#1A1A2E" },
+    "bgColor":       { "type": "string",  "default": "#2b2118" },
     "textColor":     { "type": "string",  "default": "#FFFFFF" },
     "paddingTop":    { "type": "string",  "default": "80px" },
     "paddingBottom": { "type": "string",  "default": "80px" },

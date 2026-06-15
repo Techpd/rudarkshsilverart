@@ -11,6 +11,8 @@ export default defineConfig( {
     manifest:     true,
     minify:       'esbuild',
     target:       'es2020',
+    cssCodeSplit: true,
+    assetsInlineLimit: 0,
 
     rollupOptions: {
       input: {
@@ -51,6 +53,7 @@ export default defineConfig( {
     viteStaticCopy( {
       targets: [
         { src: resolve( __dirname, 'assets/src/images/**' ), dest: 'images' },
+        { src: resolve( __dirname, 'assets/src/css/theme-overrides.css' ), dest: 'css' },
       ],
     } ),
   ],

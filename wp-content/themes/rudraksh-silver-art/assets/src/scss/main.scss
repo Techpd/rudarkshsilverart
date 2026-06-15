@@ -39,6 +39,13 @@
 // 4. Components
 @import 'components/buttons';
 @import 'components/forms';
+@import 'components/gravity-forms';
+
+// Swiper (bundled here — avoids broken Vite dynamic CSS paths on WordPress)
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+@import 'swiper/css/effect-fade';
 
 // 5. Layout
 @import 'layout/header';
@@ -52,3 +59,4 @@
 
 // 7. Pages
 @import 'pages/global';
+@import 'pages/responsive';

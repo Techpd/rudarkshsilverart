@@ -17,6 +17,7 @@ import { initProductFilter } from './modules/product-filter.js';
 import { initLightbox }      from './modules/lightbox.js';
 import { initSwipers }       from './modules/swipers.js';
 import { initProductGallery }from './modules/product-gallery.js';
+import { initFaq }           from './modules/faq.js';
 
 document.addEventListener( 'DOMContentLoaded', () => {
   initLoader();
@@ -24,6 +25,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
   initAnimations();
   initCounters();
   initForms();
+  initFaq();
   initProductFilter();
   initSwipers();
   initProductGallery();

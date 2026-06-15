@@ -1,0 +1,420 @@
+// ============================================================
+// GRAVITY FORMS — matches legacy rsa-inquiry-form custom UI
+// ============================================================
+
+// Legacy GF wrapper reset (plugin still injects minimal structure)
+.gform_legacy_markup_wrapper,
+.gform_wrapper.gform_legacy_markup_wrapper {
+  margin: 0 !important;
+  max-width: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+// Outer card (same as .rsa-inquiry-form-wrap)
+.rsa-gform-wrap {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba($color-gold, 0.14);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  padding: clamp($space-6, 4vw, $space-8);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, $color-gold-deep, transparent);
+    pointer-events: none;
+  }
+
+  // Reset GF wrapper inside our card
+  .gform_wrapper {
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    &::before {
+      display: none !important;
+    }
+  }
+
+  // Kill orbital / theme framework inline variable overrides
+  .gform_wrapper.gform-theme,
+  .gform_wrapper.gform-theme--orbital,
+  .gform_wrapper.gform-theme--foundation {
+    --gf-color-primary: #{$color-gold-deep} !important;
+    --gf-color-in-ctrl-primary: #{$color-gold-deep} !important;
+    --gf-ctrl-border-color: #{$border-color} !important;
+    --gf-ctrl-label-color-primary: #{$color-navy} !important;
+    --gf-radius: 0 !important;
+  }
+
+  // Hide inline theme style blocks when legacy fails
+  style[data-form-index] {
+    display: none !important;
+  }
+
+  // Nested inside .rsa-inquiry-form-wrap — avoid double card chrome
+  &--embedded {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// Unified inquiry card (title + GF form)
+.rsa-inquiry-form-wrap {
+  .rsa-gform-wrap--embedded {
+    margin-top: 0;
+  }
+}
+
+.rsa-gform-notice {
+  padding: $space-4 $space-5;
+  background: rgba(184, 134, 11, 0.08);
+  border: 1px solid $border-color;
+  border-radius: $border-radius-md;
+  color: $color-charcoal;
+  font-size: $fs-sm;
+  line-height: $lh-relaxed;
+}
+
+// Form title above wrap (inquiry block)
+.rsa-inquiry-form-wrap__title {
+  font-family: $font-heading;
+  font-size: $fs-2xl;
+  color: $color-navy;
+  margin-bottom: $space-5;
+  padding-bottom: $space-4;
+  border-bottom: 2px solid rgba($color-gold, 0.2);
+}
+
+// Core form — legacy + orbital markup
+.rsa-gform-wrap .gform_wrapper,
+.gform_wrapper.rsa-gform,
+.gform_wrapper.rsa-gform--inquiry,
+form.rsa-gform--inquiry {
+  .gform_heading {
+    margin-bottom: $space-6;
+
+    .gform_title {
+      font-family: $font-heading;
+      font-size: $fs-2xl;
+      color: $color-navy;
+      margin-bottom: $space-2;
+    }
+
+    .gform_description {
+      color: $color-muted;
+      font-size: $fs-md;
+      line-height: $lh-relaxed;
+    }
+  }
+
+  .gform-body,
+  .gform_body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  // Field grid — matches old Bootstrap row g-3 two-column layout
+  ul.gform_fields,
+  .gform_fields {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-4 $space-4;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+
+    @include respond-below(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  li.gfield,
+  .gfield {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    min-width: 0;
+    display: block;
+
+    &.rsa-gform__col--half,
+    &.gfield--width-half {
+      grid-column: span 1;
+    }
+
+    &.rsa-gform__col--full,
+    &.gfield--type-textarea,
+    &.gfield--type-html,
+    &.gfield--type-section,
+    &.gfield--width-full {
+      grid-column: 1 / -1;
+    }
+
+    @include respond-below(md) {
+      grid-column: 1 / -1 !important;
+    }
+  }
+
+  .gfield_label,
+  .gform-field-label {
+    display: block;
+    font-family: $font-body;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    letter-spacing: $ls-wide;
+    color: $color-charcoal;
+    margin-bottom: $space-2;
+
+    .gfield_required,
+    .gfield_required_text {
+      color: #f87171;
+      font-weight: $fw-regular;
+      font-size: $fs-xs;
+    }
+  }
+
+  .gfield_description,
+  .gfield_validation_message,
+  .validation_message {
+    font-size: $fs-sm;
+    color: $color-muted;
+    margin-top: $space-2;
+    line-height: $lh-normal;
+  }
+
+  .gfield_validation_message,
+  .validation_message {
+    color: #c0392b;
+  }
+
+  .ginput_container {
+    margin: 0 !important;
+  }
+
+  // Inputs — match .rsa-input / .form-control.rsa-input
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  input[type='url'],
+  input[type='number'],
+  input[type='password'],
+  select,
+  textarea,
+  .medium,
+  .large,
+  .small {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 14px 18px !important;
+    font-family: $font-body !important;
+    font-size: $fs-md !important;
+    font-weight: $fw-regular !important;
+    line-height: $lh-normal !important;
+    color: $color-charcoal !important;
+    background: $color-white !important;
+    border: 1.5px solid rgba($color-gold, 0.3) !important;
+    border-radius: var(--rsa-radius, #{$border-radius-md}) !important;
+    box-shadow: none !important;
+    min-height: auto !important;
+    transition: $transition;
+
+    &::placeholder {
+      color: rgba($color-charcoal, 0.35) !important;
+    }
+
+    &:focus {
+      outline: none !important;
+      border-color: $color-gold !important;
+      background: $color-cream !important;
+      box-shadow: 0 0 0 3px rgba($color-gold, 0.12) !important;
+    }
+  }
+
+  textarea,
+  textarea.medium,
+  textarea.large {
+    min-height: 140px !important;
+    resize: vertical !important;
+  }
+
+  select {
+    appearance: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235a4a38' d='M6 8 0 0h12z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 16px center !important;
+    padding-right: 40px !important;
+    cursor: pointer;
+  }
+
+  .gform_footer,
+  .gform-footer,
+  .gform_page_footer {
+    margin: $space-6 0 0 !important;
+    padding: 0 !important;
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+    border: none !important;
+  }
+
+  .gform_button,
+  .gform_next_button,
+  .gform_previous_button,
+  .rsa-gform-submit {
+    @include btn-base;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 18px 42px !important;
+    font-family: $font-display !important;
+    font-size: $fs-lg !important;
+    letter-spacing: $ls-wider !important;
+    text-transform: uppercase !important;
+    background: $color-navy !important;
+    color: #e8d9b0 !important;
+    border: 2px solid transparent !important;
+    border-radius: var(--rsa-radius, #{$border-radius-md}) !important;
+    box-shadow: var(--shadow) !important;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover,
+    &:focus {
+      background: $color-gold-deep !important;
+      color: $color-navy !important;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow2) !important;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  .gform_previous_button {
+    background: transparent !important;
+    color: $color-navy !important;
+    border-color: $color-gold !important;
+    margin-bottom: $space-3 !important;
+
+    &:hover {
+      background: rgba($color-gold, 0.08) !important;
+    }
+  }
+
+  .gform_ajax_spinner,
+  .gform-loader {
+    margin-left: $space-3;
+    vertical-align: middle;
+  }
+
+  .gform_confirmation_message,
+  .gform_confirmation_wrapper .gform_confirmation_message {
+    padding: $space-5 $space-6;
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: $border-radius-md;
+    color: #15803d;
+    font-size: $fs-md;
+    font-weight: $fw-medium;
+    text-align: center;
+    line-height: $lh-relaxed;
+  }
+
+  .gform_validation_errors {
+    background: rgba(248, 113, 113, 0.08) !important;
+    border: 1px solid rgba(248, 113, 113, 0.25) !important;
+    border-radius: $border-radius-md !important;
+    padding: $space-4 $space-5 !important;
+    margin-bottom: $space-5 !important;
+
+    > h2,
+    .gform_submission_error {
+      font-family: $font-body !important;
+      font-size: $fs-md !important;
+      font-weight: $fw-semibold !important;
+      color: #c0392b !important;
+      margin: 0 !important;
+    }
+  }
+
+  .gfield_error {
+    input,
+    select,
+    textarea {
+      border-color: #f87171 !important;
+      background: rgba(248, 113, 113, 0.04) !important;
+    }
+  }
+}
+
+// Homepage inquiry section layout
+.rsa-inquiry {
+  background: $color-cream;
+
+  &__grid {
+    align-items: stretch;
+  }
+
+  &__contact {
+    height: 100%;
+  }
+}
+
+// Honeypot / hidden
+.gform_wrapper .gform_validation_container,
+.gform_wrapper .gfield_visibility_hidden,
+.gform_wrapper .gf_invisible,
+.gform_wrapper .gfield--type-honeypot {
+  display: none !important;
+  position: absolute !important;
+  left: -9999px !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+// Responsive — small phones
+@include respond-xxs {
+  .rsa-gform-wrap {
+    padding: $space-5;
+  }
+
+  .rsa-gform-wrap .gform_wrapper {
+    input[type='text'],
+    input[type='email'],
+    input[type='tel'],
+    select,
+    textarea {
+      padding: 12px 14px !important;
+      font-size: $fs-sm !important;
+    }
+
+    .gform_button,
+    .rsa-gform-submit {
+      padding: 14px 24px !important;
+      font-size: $fs-md !important;
+    }
+  }
+}

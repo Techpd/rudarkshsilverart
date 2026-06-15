@@ -1,139 +1,458 @@
 // ============================================================
-// HERO BANNER BLOCK
+// HERO — premium full-screen swiper (homepage)
 // ============================================================
 
-.rsa-hero-banner {
+.rsa-hero-swiper-wrap {
+  position: relative;
+  background: $color-dark-bg;
+}
+
+.rsa-hero-swiper {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: $color-white;
+
+  .swiper-slide {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+.rsa-hero-slide {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   overflow: hidden;
 
-  &__bg { @include fill; z-index: 0; }
-  &__img { @include fill; @include img-cover; z-index: 0; }
-  &__video { @include fill; @include img-cover; z-index: 0; }
-  &__overlay { @include fill; z-index: 1; }
+  &__bg {
+    @include fill;
+    z-index: 0;
+
+    img,
+    .rsa-hero-slide__bg-img {
+      @include img-cover;
+      filter: saturate(0.85) brightness(0.55);
+    }
+  }
+
+  &__overlay {
+    @include fill;
+    z-index: 1;
+    background:
+      linear-gradient(115deg, rgba(10, 8, 6, 0.92) 0%, rgba(10, 8, 6, 0.72) 42%, rgba(10, 8, 6, 0.35) 68%, rgba(10, 8, 6, 0.55) 100%),
+      radial-gradient(circle at 78% 42%, rgba(184, 134, 11, 0.14) 0%, transparent 55%);
+  }
 
   &__container {
     position: relative;
     z-index: 2;
-    padding-top: clamp(100px, 12vh, 160px);
-    padding-bottom: clamp(80px, 10vh, 120px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding-top: clamp(96px, 12vh, 120px);
+    padding-bottom: clamp(88px, 10vh, 110px);
   }
 
-  &__content { max-width: 800px; }
-  &.text-center &__content { margin: 0 auto; }
-  &.text-end   &__content { margin-left: auto; }
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+    width: 100%;
+
+    @include respond-below(lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__content {
+    max-width: 620px;
+  }
 
   &__badge {
     display: inline-flex;
     align-items: center;
-    gap: $space-2;
-    background: rgba($color-gold, 0.15);
-    border: 1px solid rgba($color-gold, 0.4);
-    color: $color-gold-light;
-    font-size: $fs-sm;
-    font-weight: $fw-semibold;
-    letter-spacing: $ls-wider;
-    text-transform: uppercase;
-    padding: $space-2 $space-5;
-    border-radius: $border-radius-full;
+    gap: 10px;
     margin-bottom: $space-5;
+    padding: 8px 18px;
+    border: 1px solid rgba($color-gold-light, 0.35);
+    background: rgba($color-gold, 0.08);
+    font-family: $font-display;
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: $color-gold-light;
+  }
 
-    &::before { content: '✦'; font-size: 8px; }
+  &__badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $color-gold-light;
+    animation: heroPulse 1.4s ease infinite;
+  }
+
+  &__eyebrow {
+    font-family: $font-display;
+    font-size: 0.65rem;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: $color-rose;
+    margin-bottom: $space-4;
   }
 
   &__heading {
     font-family: $font-heading;
-    font-size: clamp(2.5rem, 6vw, 5.5rem);
-    font-weight: $fw-semibold;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: inherit;
-    margin-bottom: $space-6;
-    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    font-size: clamp(2.6rem, 5vw, 5rem);
+    font-weight: $fw-regular;
+    line-height: 1.02;
+    margin-bottom: $space-5;
+    color: $color-white;
+  }
 
-    em {
-      @include gold-text;
-      font-style: normal;
-      display: block;
-    }
+  &__heading-line {
+    display: block;
+  }
+
+  &__heading-em {
+    display: block;
+    font-style: italic;
+    @include gold-text;
+    margin-top: 0.08em;
+  }
+
+  &__divider {
+    display: block;
+    width: 72px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba($color-gold-light, 0.9), rgba($color-gold-light, 0.15));
+    margin-bottom: $space-5;
   }
 
   &__subheading {
-    font-size: clamp($fs-lg, 2vw, $fs-xl);
+    font-size: clamp($fs-md, 1.55vw, $fs-lg);
     line-height: $lh-relaxed;
-    color: rgba($color-white, 0.85);
+    color: rgba($color-white, 0.78);
+    max-width: 520px;
     margin-bottom: $space-8;
-    max-width: 600px;
   }
-  &.text-center &__subheading { margin-left: auto; margin-right: auto; }
 
-  &__actions {
+  &__visual {
+    position: relative;
+    min-height: clamp(320px, 42vh, 520px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include respond-below(lg) {
+      min-height: 280px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+
+  &__shape {
+    position: absolute;
+    inset: 8% 4% 8% 12%;
+    background: linear-gradient(145deg, rgba(212, 168, 67, 0.28) 0%, rgba(184, 134, 11, 0.12) 100%);
+    border-radius: 58% 42% 55% 45% / 48% 52% 48% 52%;
+    filter: blur(0.5px);
+    transform: rotate(-8deg);
+    z-index: 1;
+  }
+
+  &__rings {
+    position: absolute;
+    width: min(88%, 460px);
+    aspect-ratio: 1;
+    border: 1px dashed rgba($color-gold-light, 0.18);
+    border-radius: 50%;
+    z-index: 0;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      border: 1px dashed rgba($color-gold-light, 0.12);
+      border-radius: 50%;
+      inset: 12%;
+    }
+
+    &::after { inset: 24%; }
+  }
+
+  &__product {
+    position: relative;
+    z-index: 2;
+    width: min(92%, 420px);
+    max-height: min(52vh, 480px);
+    object-fit: contain;
+    filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.45));
+    transform: rotate(-6deg);
+    animation: heroProductFloat 6s ease-in-out infinite;
+  }
+
+  .rsa-hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: $space-4;
-    margin-bottom: $space-10;
-  }
-  &.text-center &__actions { justify-content: center; }
-
-  // Stats bar
-  &__stats {
-    display: flex;
-    gap: $space-8;
-    padding-top: $space-8;
-    border-top: 1px solid rgba($color-white, 0.15);
-    flex-wrap: wrap;
-  }
-  &.text-center &__stats { justify-content: center; }
-
-  &__stat {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  &.text-center &__stat { align-items: center; }
-
-  &__stat-number {
-    font-family: $font-heading;
-    font-size: clamp($fs-3xl, 4vw, $fs-5xl);
-    font-weight: $fw-bold;
-    color: $color-gold;
-    line-height: 1;
-    margin-bottom: $space-1;
+    align-items: center;
+    gap: clamp(10px, 2vw, 16px);
+    margin-bottom: $space-6;
   }
 
-  &__stat-label {
-    font-size: $fs-sm;
-    color: rgba($color-white, 0.7);
-    letter-spacing: $ls-wide;
+  .rsa-hero__wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    min-height: 56px;
+    white-space: nowrap;
+    border-color: rgba($color-white, 0.4);
+    color: rgba($color-white, 0.92);
+    background: rgba($color-white, 0.05);
+    font-family: $font-display;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+
+    svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: #25d366;
+      color: $color-white;
+    }
   }
 
-  // Scroll indicator
+  .rsa-hero__stats {
+    border-top-color: rgba($color-white, 0.12);
+    padding-top: $space-5;
+    margin-top: $space-2;
+  }
+
+  .rsa-hero__stat-number {
+    color: $color-gold;
+  }
+
+  .rsa-hero__stat-label {
+    color: rgba($color-white, 0.62);
+  }
+}
+
+.rsa-hero-swiper {
+  .rsa-btn--primary {
+    background: transparent;
+    border: 1px solid rgba($color-gold-light, 0.85);
+    color: $color-gold-light;
+
+    &:hover {
+      background: rgba($color-gold, 0.12);
+      color: $color-white;
+      border-color: $color-gold-light;
+    }
+  }
+
+  .rsa-btn--outline {
+    border-color: rgba($color-white, 0.35);
+    color: rgba($color-white, 0.88);
+
+    &:hover {
+      border-color: $color-gold-light;
+      color: $color-gold-light;
+      background: rgba($color-white, 0.04);
+    }
+  }
+
+  .rsa-btn--ghost {
+    color: rgba($color-white, 0.75);
+    border-color: rgba($color-white, 0.15);
+
+    &:hover {
+      color: $color-gold-light;
+      border-color: rgba($color-gold-light, 0.45);
+    }
+  }
+
+  .rsa-btn--outline-light.rsa-btn--wa-link,
+  .rsa-hero__wa-btn {
+    border-color: rgba($color-white, 0.4);
+    color: rgba($color-white, 0.92);
+    background: rgba($color-white, 0.05);
+
+    &:hover {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: #25d366;
+      color: $color-white;
+    }
+  }
+}
+
+.rsa-hero-swiper__footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(20px, 4vh, 40px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2vw, 24px);
+  padding: 0 clamp(16px, 4vw, 32px);
+  pointer-events: none;
+}
+
+.rsa-hero-swiper__fraction {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: $font-display;
+  font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+  letter-spacing: 0.18em;
+  color: rgba($color-white, 0.55);
+  pointer-events: none;
+
+  &-current {
+    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    color: $color-gold-light;
+    font-family: $font-heading;
+    font-weight: $fw-medium;
+    min-width: 1.6em;
+    text-align: center;
+  }
+
+  &-sep { opacity: 0.45; }
+  &-total { opacity: 0.65; }
+}
+
+.rsa-hero-swiper__pagination {
+  position: static !important;
+  width: auto !important;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+
+  .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    margin: 0 !important;
+    opacity: 1;
+    background: transparent;
+    border: 1px solid rgba($color-white, 0.35);
+    transition: $transition-fast;
+
+    &-active {
+      width: 42px;
+      border-radius: 999px;
+      background: rgba($color-gold-light, 0.18);
+      border-color: $color-gold-light;
+    }
+  }
+}
+
+.rsa-hero-swiper__nav {
+  display: flex;
+  gap: $space-2;
+  pointer-events: auto;
+
+  @include respond-below(md) { display: none; }
+}
+
+.rsa-hero-swiper__arrow {
+  position: static !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 !important;
+  border: 1px solid rgba($color-white, 0.18);
+  border-radius: 50%;
+  background: rgba($color-white, 0.04);
+  color: rgba($color-white, 0.85);
+  transition: $transition-fast;
+
+  &::after {
+    font-size: 14px !important;
+    font-weight: 700;
+  }
+
+  &:hover {
+    border-color: $color-gold-light;
+    color: $color-gold-light;
+    background: rgba($color-gold, 0.08);
+  }
+}
+
+.rsa-hero-swiper .rsa-hero__scroll {
+  position: absolute;
+  bottom: clamp(24px, 4vh, 40px);
+  right: clamp(20px, 4vw, 48px);
+  left: auto;
+  transform: none;
+  color: rgba($color-white, 0.45);
+  z-index: 4;
+
+  @include respond-below(md) { display: none; }
+}
+
+.rsa-hero-swiper .rsa-hero__scroll-line {
+  background: linear-gradient(to bottom, rgba($color-gold-light, 0.8), transparent);
+}
+
+// Legacy hero block variant (Gutenberg / inner pages)
+.rsa-hero-banner {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: min(88vh, 900px);
+
+  &--split {
+    background: linear-gradient(135deg, #fdf6e8 0%, #faf0f3 50%, #f3ece0 100%);
+    color: $color-navy;
+  }
+
+  &--image {
+    min-height: 100vh;
+    color: $color-white;
+    background-size: cover;
+    background-position: center;
+    align-items: center;
+  }
+
+  &__heading {
+    font-family: $font-heading;
+    font-size: clamp(2.4rem, 4.5vw, 4.5rem);
+    line-height: 1.08;
+  }
+
   &__scroll {
     position: absolute;
-    bottom: $space-8;
+    bottom: $space-6;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: $space-2;
-    color: rgba($color-white, 0.6);
-    z-index: 3;
     animation: scrollBounce 2s ease-in-out infinite;
   }
 
   &__scroll-line {
     display: block;
     width: 1px;
-    height: 40px;
-    background: linear-gradient(to bottom, $color-gold, transparent);
-    animation: scrollLine 2s ease-in-out infinite;
+    height: 36px;
+    background: linear-gradient(to bottom, $color-gold-deep, transparent);
   }
 
   &__scroll-text {
-    font-size: 10px;
+    font-family: $font-display;
+    font-size: 9px;
     letter-spacing: $ls-widest;
     text-transform: uppercase;
     writing-mode: vertical-lr;
@@ -141,13 +460,174 @@
   }
 }
 
-@keyframes scrollBounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(8px); }
+// Transparent header over homepage hero
+.rsa-has-hero-swiper {
+  .rsa-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: $z-header;
+    background: transparent;
+    border-bottom-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    &.scrolled {
+      background: rgba($color-navy, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 4px 32px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  &.admin-bar .rsa-header {
+    top: var(--rsa-admin-bar-height, 32px);
+  }
+
+  &.admin-bar .rsa-hero-slide__container {
+    padding-top: calc(clamp(96px, 12vh, 120px) + var(--rsa-admin-bar-height, 32px));
+  }
+
+  #main-content,
+  .rsa-main {
+    padding-top: 0;
+  }
 }
 
-@keyframes scrollLine {
-  0% { transform: scaleY(0); transform-origin: top; }
-  50% { transform: scaleY(1); transform-origin: top; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+@keyframes heroPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.65); }
+}
+
+@keyframes heroProductFloat {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(-6deg) translateY(-12px); }
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+// ── Hero responsive: 320px → 4K ─────────────────────────────
+@include respond-below(md) {
+  .rsa-hero-slide {
+    &__container {
+      padding-top: clamp(88px, 14vh, 108px);
+      padding-bottom: clamp(100px, 14vh, 120px);
+    }
+
+    &__grid {
+      gap: clamp(20px, 5vw, 32px);
+    }
+
+    &__heading {
+      font-size: clamp(2rem, 9vw, 2.75rem);
+    }
+
+    &__subheading {
+      font-size: $fs-md;
+      max-width: none;
+      margin-bottom: $space-6;
+    }
+
+    &__visual {
+      min-height: clamp(220px, 38vw, 300px);
+      order: -1;
+    }
+
+    &__product {
+      width: min(78%, 300px);
+      max-height: min(38vh, 280px);
+      transform: rotate(-4deg);
+    }
+
+    &__shape { inset: 12% 8% 12% 8%; }
+
+    .rsa-hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+
+      .rsa-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .rsa-hero__stats {
+      gap: $space-4;
+      justify-content: space-between;
+    }
+
+    .rsa-hero__stat {
+      min-width: calc(50% - #{$space-2});
+    }
+  }
+
+  .rsa-hero-swiper__nav { display: none; }
+  .rsa-hero-swiper__fraction { order: -1; }
+}
+
+body.admin-bar.rsa-has-hero-swiper {
+  @include respond-below(md) {
+    .rsa-hero-slide__container {
+      padding-top: calc(clamp(88px, 14vh, 108px) + var(--rsa-admin-bar-height, 46px));
+    }
+  }
+}
+
+@include respond-below(sm) {
+  .rsa-hero-slide {
+    &__badge,
+    &__eyebrow {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+    }
+
+    &__divider { width: 56px; }
+
+    &__rings { width: min(92%, 320px); }
+  }
+}
+
+@media (max-width: 374.98px) {
+  .rsa-hero-slide__container {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .rsa-hero-slide__heading {
+    font-size: clamp(1.75rem, 8.5vw, 2.2rem);
+  }
+
+  .rsa-hero-swiper__pagination .swiper-pagination-bullet-active {
+    width: 28px;
+  }
+}
+
+@include respond-to(xxl) {
+  .rsa-hero-slide {
+    &__container { max-width: 1600px; margin: 0 auto; }
+    &__content { max-width: 680px; }
+    &__heading { font-size: clamp(4rem, 4.2vw, 5.5rem); }
+    &__product { width: min(92%, 480px); max-height: 520px; }
+  }
+}
+
+@media (min-width: 1920px) {
+  .rsa-hero-slide__container {
+    max-width: min(1680px, 88vw);
+  }
+}
+
+@media (min-width: 2560px) {
+  .rsa-hero-slide {
+    &__heading { font-size: 5.75rem; }
+    &__subheading { font-size: 1.35rem; max-width: 620px; }
+    &__product { max-height: 560px; }
+  }
 }

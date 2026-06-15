@@ -33,6 +33,33 @@
     transition: transform 0.6s ease;
   }
 
+  &__placeholder {
+    @include fill;
+    @include flex-center;
+    flex-direction: column;
+    gap: $space-3;
+    background:
+      linear-gradient(145deg, rgba($color-cream-deep, 0.95) 0%, rgba($color-cream, 0.98) 100%),
+      radial-gradient(circle at 30% 20%, rgba($color-gold, 0.12) 0%, transparent 55%);
+
+    &__icon {
+      font-size: 2rem;
+      color: rgba($color-gold-deep, 0.45);
+      line-height: 1;
+    }
+
+    &__label {
+      font-family: $font-display;
+      font-size: 0.58rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba($color-charcoal, 0.45);
+      text-align: center;
+      padding: 0 $space-4;
+      max-width: 90%;
+    }
+  }
+
   &__badge {
     position: absolute;
     top: $space-4; left: $space-4;
@@ -149,7 +176,41 @@
     top: calc(#{$header-height} + #{$space-8});
   }
 
-  &__main-img { border-radius: $border-radius-lg; overflow: hidden; margin-bottom: $space-4; }
+  &__main-img {
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    margin-bottom: $space-4;
+    min-height: 420px;
+    aspect-ratio: 4/5;
+    background: $color-cream;
+  }
+
+  &__placeholder {
+    @include fill;
+    @include flex-center;
+    flex-direction: column;
+    gap: $space-4;
+    background:
+      linear-gradient(145deg, rgba($color-cream-deep, 0.95) 0%, rgba($color-cream, 0.98) 100%),
+      radial-gradient(circle at 30% 20%, rgba($color-gold, 0.12) 0%, transparent 55%);
+
+    .rsa-product-card__placeholder__icon,
+    &__icon {
+      font-size: 3rem;
+      color: rgba($color-gold-deep, 0.45);
+    }
+
+    .rsa-product-card__placeholder__label,
+    &__label {
+      font-family: $font-display;
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba($color-charcoal, 0.45);
+      text-align: center;
+      padding: 0 $space-6;
+    }
+  }
 
   &__thumbnails { display: flex; gap: $space-3; flex-wrap: wrap; }
   &__thumb {

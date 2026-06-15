@@ -11,24 +11,6 @@
     "src": "../../node_modules/lightgallery/plugins/zoom/lg-zoom.es5.js",
     "isDynamicEntry": true
   },
-  "../../node_modules/swiper/modules/navigation.css": {
-    "file": "css/navigation.DQzmXbEx.css",
-    "src": "../../node_modules/swiper/modules/navigation.css"
-  },
-  "../../node_modules/swiper/modules/pagination.css": {
-    "file": "css/pagination.DnJ5xLaK.css",
-    "src": "../../node_modules/swiper/modules/pagination.css"
-  },
-  "../../node_modules/swiper/swiper.css": {
-    "file": "css/swiper.DHBATib1.css",
-    "src": "../../node_modules/swiper/swiper.css"
-  },
-  "../../node_modules/swiper/swiper.mjs": {
-    "file": "js/swiper.B0puENuN.js",
-    "name": "swiper",
-    "src": "../../node_modules/swiper/swiper.mjs",
-    "isDynamicEntry": true
-  },
   "js/blocks.js": {
     "file": "js/blocks.DzYRHvCv.js",
     "name": "blocks",
@@ -36,21 +18,20 @@
     "isEntry": true
   },
   "js/main.js": {
-    "file": "js/main.D1lhb1yk.js",
+    "file": "js/main.BHAYLLER.js",
     "name": "main",
     "src": "js/main.js",
     "isEntry": true,
     "dynamicImports": [
       "../../node_modules/lightgallery/lightgallery.es5.js",
-      "../../node_modules/lightgallery/plugins/zoom/lg-zoom.es5.js",
-      "../../node_modules/swiper/swiper.mjs"
+      "../../node_modules/lightgallery/plugins/zoom/lg-zoom.es5.js"
     ],
     "css": [
-      "css/main.DWAr2-rM.css"
+      "css/main.Cc2cJ70R.css"
     ]
   },
   "scss/editor.scss": {
-    "file": "css/editor.CIJq6xxl.css",
+    "file": "css/editor.DGj814fe.css",
     "src": "scss/editor.scss",
     "isEntry": true
   }

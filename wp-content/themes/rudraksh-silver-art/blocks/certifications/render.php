@@ -1,7 +1,7 @@
 <?php
 $section_title    = $attributes['sectionTitle']    ?? 'Certifications & Memberships';
 $section_subtitle = $attributes['sectionSubtitle'] ?? '';
-$bg_color         = $attributes['bgColor']         ?? '#FAF8F3';
+$bg_color         = $attributes['bgColor']         ?? '#fdfaf5';
 $pt               = $attributes['paddingTop']       ?? '60px';
 $pb               = $attributes['paddingBottom']    ?? '60px';
 $certs            = $attributes['certifications']  ?? [

@@ -4,7 +4,7 @@ $badge       = $attributes['badge']          ?? '';
 $heading     = $attributes['heading']        ?? '';
 $description = $attributes['description']    ?? '';
 $btn_text    = $attributes['primaryBtnText'] ?? '';
-$btn_url     = $attributes['primaryBtnUrl']  ?? '#';
+$btn_url     = $attributes['primaryBtnUrl']  ?? '#contact';
 $img_pos     = $attributes['imagePosition']  ?? 'left';
 $bg_color    = $attributes['bgColor']        ?? '';
 $pt          = $attributes['paddingTop']     ?? '80px';
@@ -25,7 +25,7 @@ $row_class   = $img_pos === 'right' ? 'flex-row-reverse' : '';
                 <?php if ( $heading ) : ?><h2 class="rsa-image-content__heading"><?php echo wp_kses_post( $heading ); ?></h2><?php endif; ?>
                 <?php if ( $description ) : ?><div class="rsa-image-content__desc"><?php echo wp_kses_post( $description ); ?></div><?php endif; ?>
                 <?php if ( $btn_text ) : ?>
-                    <a href="<?php echo esc_url( $btn_url ); ?>" class="rsa-btn rsa-btn--primary mt-3"><?php echo esc_html( $btn_text ); ?></a>
+                    <a href="<?php echo esc_url( rsa_page_url( $btn_url ) ); ?>" class="rsa-btn rsa-btn--primary mt-3"><?php echo esc_html( $btn_text ); ?></a>
                 <?php endif; ?>
             </div>
         </div>

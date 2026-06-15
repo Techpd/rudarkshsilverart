@@ -1,7 +1,7 @@
 <?php
 $section_title    = $attributes['sectionTitle']    ?? 'Why Choose Rudraksh Silver Art';
 $section_subtitle = $attributes['sectionSubtitle'] ?? '';
-$bg_color         = $attributes['bgColor']         ?? '#1A1A2E';
+$bg_color         = $attributes['bgColor']         ?? '#2b2118';
 $pt               = $attributes['paddingTop']       ?? '80px';
 $pb               = $attributes['paddingBottom']    ?? '80px';
 $reasons          = $attributes['reasons']         ?? [
@@ -17,7 +17,7 @@ $reasons          = $attributes['reasons']         ?? [
     style="background-color:<?php echo esc_attr( $bg_color ); ?>;color:#fff;padding-top:<?php echo esc_attr( $pt ); ?>;padding-bottom:<?php echo esc_attr( $pb ); ?>;">
     <div class="container">
         <div class="rsa-section-header text-center" data-animation="fade-up">
-            <h2 class="rsa-section-title" style="color:#C9A84C"><?php echo wp_kses_post( $section_title ); ?></h2>
+            <h2 class="rsa-section-title"><?php echo wp_kses_post( $section_title ); ?></h2>
             <?php if ( $section_subtitle ) : ?><p class="rsa-section-subtitle"><?php echo esc_html( $section_subtitle ); ?></p><?php endif; ?>
             <span class="rsa-section-divider"></span>
         </div>
