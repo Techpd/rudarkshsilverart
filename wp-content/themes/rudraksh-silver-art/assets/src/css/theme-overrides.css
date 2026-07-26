@@ -211,12 +211,6 @@ section[class*="dark"] .rsa-stat-card__label {
   border: 1px solid rgba(184, 134, 11, 0.45);
 }
 
-.rsa-btn--whatsapp,
-.rsa-btn--wa-link {
-  background: transparent !important;
-  color: inherit;
-}
-
 .rsa-whatsapp-strip {
   background: linear-gradient(135deg, var(--dark) 0%, #3a2814 100%) !important;
 }

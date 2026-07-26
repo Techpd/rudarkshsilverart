@@ -4,6 +4,7 @@
  */
 
 /* ── Process Timeline ────────────────────────────────────────── */
+if ( rsa_section_enabled( 'process' ) ) :
 $badge = rsa_get( 'rsa_process_badge', 'Our Process' );
 $title = rsa_get( 'rsa_process_title', 'How We Create Your Silver Masterpiece' );
 $steps = [];
@@ -11,12 +12,15 @@ for ( $i = 1; $i <= 5; $i++ ) {
     $t = rsa_get( "rsa_step{$i}_title", '' );
     if ( $t ) $steps[] = [ 'title' => $t, 'desc' => rsa_get( "rsa_step{$i}_desc", '' ) ];
 }
+if ( $steps ) :
+$process_bg = rsa_section_image( 'rsa_process_bg_image' );
 ?>
-<section class="rsa-process">
+<section class="rsa-process<?php echo $process_bg ? ' rsa-process--has-bg' : ''; ?>">
+    <?php if ( $process_bg ) : ?>
     <div class="rsa-process__bg" aria-hidden="true">
         <?php
         rsa_responsive_img( [
-            'src'     => rsa_section_image( 'rsa_process_bg_image', 'process-bg' ),
+            'src'     => $process_bg,
             'alt'     => '',
             'class'   => 'rsa-process__bg-img',
             'loading' => 'lazy',
@@ -24,6 +28,7 @@ for ( $i = 1; $i <= 5; $i++ ) {
         ] );
         ?>
     </div>
+    <?php endif; ?>
     <div class="container">
         <?php rsa_section_header( $badge, $title ); ?>
         <div class="rsa-timeline">
@@ -39,6 +44,7 @@ for ( $i = 1; $i <= 5; $i++ ) {
         </div>
     </div>
 </section>
+<?php endif; endif; ?>
 
 <?php
 /* ── Testimonials ────────────────────────────────────────────── */
@@ -52,21 +58,28 @@ if ( $testimonials->have_posts() ) :
 ?>
 <section class="rsa-testimonials">
     <div class="container">
-        <?php rsa_section_header( 'Happy Customers', rsa_get( 'rsa_testimonials_title', 'What Our Families Say' ), '', 'center' ); ?>
+        <?php rsa_section_header(
+            rsa_get( 'rsa_testimonials_badge', 'Happy Customers' ),
+            rsa_get( 'rsa_testimonials_title', 'What Our Families Say' ),
+            '',
+            'center'
+        ); ?>
         <div class="swiper rsa-testimonial-slider" data-animation="fade-up">
             <div class="swiper-wrapper">
                 <?php while ( $testimonials->have_posts() ) : $testimonials->the_post();
-                    $rating   = (int) get_post_meta( get_the_ID(), 'rsa_testimonial_rating', true ) ?: 5;
-                    $location = get_post_meta( get_the_ID(), 'rsa_testimonial_location', true );
-                    $product  = get_post_meta( get_the_ID(), 'rsa_testimonial_product',  true );
+                    $pid      = get_the_ID();
+                    $rating   = (int) rsa_field( $pid, 'rsa_testi_rating', 5 ) ?: 5;
+                    $location = rsa_field( $pid, 'rsa_testi_location', '' );
+                    $product  = rsa_field( $pid, 'rsa_testi_product', '' );
+                    $quote    = get_the_content() ?: get_the_excerpt();
                 ?>
                     <div class="swiper-slide">
                         <div class="rsa-testimonial-card">
-                            <div class="rsa-testimonial-card__stars" aria-label="<?php echo $rating; ?> stars">
-                                <?php echo str_repeat( '★', $rating ) . str_repeat( '☆', 5 - $rating ); ?>
+                            <div class="rsa-testimonial-card__stars" aria-label="<?php echo esc_attr( (string) $rating ); ?> stars">
+                                <?php echo esc_html( str_repeat( '★', $rating ) . str_repeat( '☆', 5 - $rating ) ); ?>
                             </div>
                             <blockquote class="rsa-testimonial-card__text">
-                                "<?php echo esc_html( get_the_content() ?: get_the_excerpt() ); ?>"
+                                "<?php echo esc_html( wp_strip_all_tags( $quote ) ); ?>"
                             </blockquote>
                             <div class="rsa-testimonial-card__author">
                                 <?php if ( has_post_thumbnail() ) : ?>
@@ -108,21 +121,27 @@ if ( $collections->have_posts() ) :
 ?>
 <section class="rsa-collections">
     <div class="container">
-        <?php rsa_section_header( 'Collections', 'Explore Our Collections', 'Curated silver collections for every occasion.' ); ?>
+        <?php rsa_section_header(
+            rsa_get( 'rsa_collections_badge', 'Collections' ),
+            rsa_get( 'rsa_collections_title', 'Explore Our Collections' ),
+            rsa_get( 'rsa_collections_subtitle', 'Curated silver collections for every occasion.' )
+        ); ?>
         <div class="row g-4">
             <?php $i = 0; while ( $collections->have_posts() ) : $collections->the_post();
-                $highlight = get_post_meta( get_the_ID(), 'rsa_col_highlight', true );
+                $pid       = get_the_ID();
+                $highlight = rsa_field( $pid, 'rsa_col_highlight', '' );
+                $img_url   = rsa_collection_card_image_url( $pid, $i );
             ?>
                 <div class="col-md-6 col-lg-4" data-animation="fade-up" data-delay="<?php echo ( $i % 3 ) * 100; ?>">
                     <a href="<?php the_permalink(); ?>" class="rsa-collection-card">
-                        <?php if ( rsa_collection_use_stock_image( get_the_ID() ) ) : ?>
-                            <?php echo rsa_collection_image_html( $i, get_the_title(), get_the_ID() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                        <?php else : ?>
-                            <div class="rsa-collection-card__image">
-                                <?php the_post_thumbnail( 'rsa-wide', [ 'class' => 'rsa-collection-card__img', 'loading' => 'lazy' ] ); ?>
-                                <div class="rsa-collection-card__overlay"></div>
-                            </div>
-                        <?php endif; ?>
+                        <div class="rsa-collection-card__image">
+                            <?php if ( $img_url ) : ?>
+                                <img src="<?php echo esc_url( $img_url ); ?>" alt="<?php the_title_attribute(); ?>" class="rsa-collection-card__img" loading="lazy">
+                            <?php else : ?>
+                                <div class="rsa-collection-card__placeholder" aria-hidden="true">✦</div>
+                            <?php endif; ?>
+                            <div class="rsa-collection-card__overlay"></div>
+                        </div>
                         <div class="rsa-collection-card__body">
                             <h3 class="rsa-collection-card__title"><?php the_title(); ?></h3>
                             <?php if ( $highlight ) : ?>

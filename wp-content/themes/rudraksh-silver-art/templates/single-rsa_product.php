@@ -1,23 +1,23 @@
 <?php get_header(); ?>
 
 <?php while ( have_posts() ) : the_post();
-    $product_id     = get_the_ID();
-    $gallery        = get_field( 'rsa_product_gallery', $product_id )   ?: [];
-    $short_desc     = get_field( 'rsa_product_short_desc', $product_id ) ?: '';
-    $features       = get_field( 'rsa_product_features', $product_id )  ?: [];
-    $specs          = get_field( 'rsa_product_specs', $product_id )     ?: [];
-    $cta_text       = get_field( 'rsa_product_cta_text', $product_id )  ?: __( 'Enquire Now', 'rudraksh-silver-art' );
-    $cta_type       = get_field( 'rsa_product_cta_type', $product_id )  ?: 'whatsapp';
-    $badge          = get_field( 'rsa_product_badge', $product_id )     ?: '';
-    $purity         = get_field( 'rsa_product_purity', $product_id )    ?: '';
-    $weight         = get_field( 'rsa_product_weight', $product_id )    ?: '';
-    $customizable   = get_field( 'rsa_product_customizable', $product_id );
-    $related_ids    = get_field( 'rsa_product_related', $product_id )   ?: [];
+    $product_id   = get_the_ID();
+    $gallery      = rsa_get_product_gallery( $product_id );
+    $short_desc   = rsa_field( $product_id, 'rsa_product_short_desc', '' );
+    $features     = rsa_get_product_features( $product_id );
+    $specs        = rsa_get_product_specs( $product_id );
+    $cta_text     = rsa_field( $product_id, 'rsa_product_cta_text', __( 'Enquire Now', 'rudraksh-silver-art' ) );
+    $cta_type     = rsa_field( $product_id, 'rsa_product_cta_type', 'whatsapp' );
+    $badge        = rsa_field( $product_id, 'rsa_product_badge', '' );
+    $purity       = rsa_field( $product_id, 'rsa_product_purity', '' );
+    $weight       = rsa_field( $product_id, 'rsa_product_weight', '' );
+    $customizable = rsa_field( $product_id, 'rsa_product_customizable', false );
+    $related_ids  = rsa_get_related_products( $product_id );
 
     $cta_url = match( $cta_type ) {
         'whatsapp' => rsa_whatsapp_url( __( "Hi! I'm interested in: ", 'rudraksh-silver-art' ) . get_the_title() ),
         'phone'    => rsa_phone_url(),
-        'email'    => 'mailto:' . rsa_option( 'rsa_email_address', '' ),
+        'email'    => 'mailto:' . rsa_get( 'rsa_email', '' ),
         default    => '#inquiry',
     };
 
@@ -25,7 +25,6 @@
 ?>
 <main class="rsa-main" role="main">
 
-    <!-- Breadcrumb -->
     <div class="rsa-breadcrumb">
         <div class="container">
             <nav class="rsa-breadcrumb__nav" aria-label="Breadcrumb">
@@ -42,43 +41,16 @@
         </div>
     </div>
 
-    <!-- Product Detail -->
     <section class="rsa-single-product py-5">
         <div class="container">
             <div class="row g-5 align-items-start">
 
-                <!-- Gallery -->
                 <div class="col-lg-6">
                     <div class="rsa-single-product__gallery" data-animation="fade-right">
-                        <div class="rsa-single-product__main-img">
-                            <?php if ( has_post_thumbnail() ) : ?>
-                                <img id="rsa-main-product-img"
-                                     src="<?php echo esc_url( get_the_post_thumbnail_url( null, 'rsa-product' ) ); ?>"
-                                     alt="<?php the_title_attribute(); ?>"
-                                     class="img-fluid" loading="eager" fetchpriority="high"
-                                     style="transition: opacity 0.2s ease; border-radius: 12px;">
-                            <?php else : ?>
-                                <?php echo rsa_product_placeholder_html( get_the_title(), 'rsa-single-product__placeholder' ); ?>
-                            <?php endif; ?>
-                        </div>
-
-                        <?php if ( ! empty( $gallery ) ) : ?>
-                            <div class="rsa-single-product__thumbnails rsa-product-gallery-lightbox">
-                                <?php foreach ( $gallery as $i => $img ) : ?>
-                                    <a href="<?php echo esc_url( $img['url'] ); ?>"
-                                       class="rsa-single-product__thumb <?php echo $i === 0 ? 'active' : ''; ?>"
-                                       data-lightbox="product-gallery"
-                                       aria-label="<?php echo esc_attr( $img['alt'] ?: get_the_title() . ' image ' . ( $i + 1 ) ); ?>">
-                                        <img src="<?php echo esc_url( $img['sizes']['thumbnail'] ?? $img['url'] ); ?>"
-                                             alt="<?php echo esc_attr( $img['alt'] ?: '' ); ?>" loading="lazy">
-                                    </a>
-                                <?php endforeach; ?>
-                            </div>
-                        <?php endif; ?>
+                        <?php get_template_part( 'template-parts/product/product-gallery-slider', null, [ 'product_id' => $product_id ] ); ?>
                     </div>
                 </div>
 
-                <!-- Details -->
                 <div class="col-lg-6" data-animation="fade-left">
 
                     <?php if ( $badge ) : ?>
@@ -89,8 +61,8 @@
 
                     <h1 class="rsa-single-product__title"><?php the_title(); ?></h1>
 
-                    <?php if ( $purity || $weight ) : ?>
-                        <div class="d-flex gap-3 mb-4">
+                    <?php if ( $purity || $weight || $customizable ) : ?>
+                        <div class="d-flex gap-3 mb-4 flex-wrap">
                             <?php if ( $purity ) : ?>
                                 <span class="badge bg-light text-dark border px-3 py-2 fs-7">🔮 <?php echo esc_html( $purity ); ?></span>
                             <?php endif; ?>
@@ -131,7 +103,7 @@
                     <div class="rsa-single-product__actions">
                         <a href="<?php echo esc_url( $cta_url ); ?>"
                            class="rsa-btn rsa-btn--primary rsa-btn--lg"
-                           <?php echo $cta_type === 'whatsapp' ? 'target="_blank" rel="noopener"' : ''; ?>>
+                           <?php echo 'whatsapp' === $cta_type ? 'target="_blank" rel="noopener"' : ''; ?>>
                             <?php echo esc_html( $cta_text ); ?>
                         </a>
                         <a href="<?php echo esc_url( rsa_whatsapp_url() ); ?>" target="_blank" rel="noopener"
@@ -140,7 +112,6 @@
                         </a>
                     </div>
 
-                    <!-- Trust signals -->
                     <div class="d-flex flex-wrap gap-3 mt-4 pt-4 border-top">
                         <small class="d-flex align-items-center gap-1 text-muted">🛡️ <?php esc_html_e( 'BIS Hallmarked', 'rudraksh-silver-art' ); ?></small>
                         <small class="d-flex align-items-center gap-1 text-muted">🚚 <?php esc_html_e( 'Free Shipping', 'rudraksh-silver-art' ); ?></small>
@@ -150,8 +121,7 @@
                 </div>
             </div>
 
-            <!-- Full Description -->
-            <?php if ( have_posts() && get_the_content() ) : ?>
+            <?php if ( get_the_content() ) : ?>
                 <div class="row mt-5 pt-5 border-top">
                     <div class="col-lg-8">
                         <h2 class="h3 mb-4"><?php esc_html_e( 'Product Description', 'rudraksh-silver-art' ); ?></h2>
@@ -162,30 +132,28 @@
         </div>
     </section>
 
-    <!-- Inquiry Form Anchor -->
     <span id="inquiry" tabindex="-1"></span>
     <?php get_template_part( 'templates/partials/inquiry-form-section' ); ?>
 
-    <!-- Related Products -->
     <?php if ( ! empty( $related_ids ) ) : ?>
         <section class="py-5 bg-light">
             <div class="container">
                 <h2 class="rsa-section-title text-center mb-5"><?php esc_html_e( 'You May Also Like', 'rudraksh-silver-art' ); ?></h2>
                 <div class="row g-4">
                     <?php
-                    $related_query = new WP_Query( [ 'post_type' => 'rsa_product', 'post__in' => $related_ids, 'posts_per_page' => 4, 'post_status' => 'publish' ] );
+                    $related_query = new WP_Query( [
+                        'post_type'      => 'rsa_product',
+                        'post__in'       => $related_ids,
+                        'posts_per_page' => 4,
+                        'post_status'    => 'publish',
+                        'orderby'        => 'post__in',
+                    ] );
                     while ( $related_query->have_posts() ) : $related_query->the_post();
                     ?>
                     <div class="col-6 col-md-4 col-lg-3">
                         <article class="rsa-product-card">
                             <div class="rsa-product-card__image-wrap">
-                                <?php if ( has_post_thumbnail() ) : ?>
-                                    <a href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-                                        <?php the_post_thumbnail( 'rsa-thumb', [ 'class' => 'rsa-product-card__image', 'loading' => 'lazy' ] ); ?>
-                                    </a>
-                                <?php else : ?>
-                                    <?php echo rsa_product_placeholder_html( get_the_title() ); ?>
-                                <?php endif; ?>
+                                <?php rsa_product_card_image( get_the_ID(), get_the_title() ); ?>
                             </div>
                             <div class="rsa-product-card__body">
                                 <h3 class="rsa-product-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>

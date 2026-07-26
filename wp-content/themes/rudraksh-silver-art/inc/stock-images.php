@@ -48,6 +48,8 @@ function rsa_stock_image_map(): array {
         'prod-silver-gifts'          => $base . '/products/silver-gifts.jpg',
         'prod-decorative-silver'     => $base . '/products/decorative-silver.jpg',
         'prod-customised-silver'     => $base . '/products/customised-silver.jpg',
+        'prod-silver-idols-alt'      => $base . '/products/silver-idols-alt.jpg',
+        'col-festival-alt'           => $base . '/collections/collection-festival-alt.jpg',
     ];
 }
 
@@ -62,11 +64,22 @@ function rsa_stock_image( string $key ): string {
 }
 
 /**
- * Section image — Customizer override with stock fallback.
+ * Section image — Customizer / Media Library only (no theme asset fallback).
  */
-function rsa_section_image( string $customizer_key, string $stock_key ): string {
+function rsa_section_image( string $customizer_key, string $stock_key = '' ): string {
+    unset( $stock_key );
+
     $custom = rsa_get( $customizer_key, '' );
-    return $custom ?: rsa_stock_image( $stock_key );
+    if ( function_exists( 'rsa_resolve_image_url' ) ) {
+        $url = rsa_resolve_image_url( $custom );
+        if ( $url ) {
+            return $url;
+        }
+    } elseif ( $custom && is_string( $custom ) ) {
+        return $custom;
+    }
+
+    return '';
 }
 
 /**
@@ -76,8 +89,8 @@ function rsa_section_image( string $customizer_key, string $stock_key ): string 
  */
 function rsa_get_about_images(): array {
     return [
-        'primary'   => rsa_section_image( 'rsa_about_image1', 'about-artisan' ),
-        'secondary' => rsa_section_image( 'rsa_about_image2', 'about-workshop' ),
+        'primary'   => rsa_section_image( 'rsa_about_image1' ),
+        'secondary' => rsa_section_image( 'rsa_about_image2' ),
     ];
 }
 
@@ -101,6 +114,7 @@ function rsa_collection_image_url( int $post_id, int $fallback_index = 0 ): stri
         'corporate-gifting-solutions'    => 'col-corporate',
         'housewarming-pooja-essentials'  => 'col-pooja',
         'festival-limited-editions'      => 'col-festival',
+        'diwali-illuminations-collection' => 'col-festival-alt',
     ];
 
     $slug = get_post_field( 'post_name', $post_id );
@@ -152,27 +166,29 @@ function rsa_is_placeholder_thumbnail( int $post_id ): bool {
 }
 
 /**
- * Render product card image — featured, category stock, or placeholder.
+ * Render product card image — featured image, gallery, or category image from the dashboard.
  */
 function rsa_product_card_image( int $product_id, string $title = '' ): void {
     $permalink = get_permalink( $product_id );
+    $title     = $title ?: get_the_title( $product_id );
+    $image     = rsa_get_product_card_image( $product_id );
 
-    if ( has_post_thumbnail( $product_id ) && ! rsa_is_placeholder_thumbnail( $product_id ) ) {
+    if ( $image['attachment_id'] ) {
         echo '<a href="' . esc_url( $permalink ) . '" tabindex="-1" aria-hidden="true">';
-        echo get_the_post_thumbnail( $product_id, 'rsa-product', [
+        echo wp_get_attachment_image( $image['attachment_id'], 'rsa-product', false, [
             'class'   => 'rsa-product-card__image',
             'loading' => 'lazy',
+            'alt'     => $image['alt'],
         ] );
         echo '</a>';
         return;
     }
 
-    $src = rsa_product_stock_image( $product_id );
-    if ( $src ) {
+    if ( $image['url'] ) {
         echo '<a href="' . esc_url( $permalink ) . '" tabindex="-1" aria-hidden="true">';
         rsa_responsive_img( [
-            'src'     => $src,
-            'alt'     => $title ?: get_the_title( $product_id ),
+            'src'     => $image['url'],
+            'alt'     => $image['alt'] ?: $title,
             'class'   => 'rsa-product-card__image',
             'loading' => 'lazy',
             'sizes'   => '(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw',
@@ -181,14 +197,23 @@ function rsa_product_card_image( int $product_id, string $title = '' ): void {
         return;
     }
 
-    echo rsa_product_placeholder_html( $title ?: get_the_title( $product_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    echo rsa_product_placeholder_html( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 
 /**
  * Whether a collection should use bundled stock photography.
  */
 function rsa_collection_use_stock_image( int $post_id ): bool {
-    return ! has_post_thumbnail( $post_id ) || rsa_is_placeholder_thumbnail( $post_id );
+    if ( has_post_thumbnail( $post_id ) && ! rsa_is_placeholder_thumbnail( $post_id ) ) {
+        return false;
+    }
+
+    if ( function_exists( 'rsa_field' ) && function_exists( 'rsa_resolve_image_url' ) ) {
+        $banner = rsa_resolve_image_url( rsa_field( $post_id, 'rsa_col_banner', '' ), 'rsa-wide' );
+        return '' === $banner;
+    }
+
+    return true;
 }
 
 /**

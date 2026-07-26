@@ -75,9 +75,10 @@ function rsa_register_post_types(): void {
     /* Gallery */
     register_post_type( 'rsa_gallery', [
         'labels'       => rsa_cpt_labels( 'Gallery Item', 'Gallery' ),
-        'public'       => false,
-        'show_ui'      => true,
-        'supports'     => [ 'title', 'thumbnail', 'custom-fields' ],
+        'public'       => true,
+        'has_archive'  => true,
+        'rewrite'      => [ 'slug' => 'gallery' ],
+        'supports'     => [ 'title', 'thumbnail', 'editor', 'custom-fields' ],
         'menu_icon'    => 'dashicons-images-alt2',
         'menu_position'=> 10,
         'show_in_rest' => true,

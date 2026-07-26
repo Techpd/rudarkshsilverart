@@ -18,7 +18,7 @@
     "isEntry": true
   },
   "js/main.js": {
-    "file": "js/main.BHAYLLER.js",
+    "file": "js/main.DstwGHg_.js",
     "name": "main",
     "src": "js/main.js",
     "isEntry": true,
@@ -27,11 +27,11 @@
       "../../node_modules/lightgallery/plugins/zoom/lg-zoom.es5.js"
     ],
     "css": [
-      "css/main.Cc2cJ70R.css"
+      "css/main.DL7zkPk7.css"
     ]
   },
   "scss/editor.scss": {
-    "file": "css/editor.DGj814fe.css",
+    "file": "css/editor.fRgLKKUq.css",
     "src": "scss/editor.scss",
     "isEntry": true
   }

@@ -8,6 +8,9 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+require_once RSA_DIR . '/inc/pages-setup.php';
+require_once RSA_DIR . '/inc/media-seeder.php';
+
 add_action( 'admin_menu', function() {
     add_submenu_page(
         'rsa-theme-settings',
@@ -41,14 +44,14 @@ function rsa_demo_content_page(): void {
         <ul style="list-style:disc;padding-left:20px">
             <li><?php esc_html_e( '6 Product Categories', 'rudraksh-silver-art' ); ?></li>
             <li><?php esc_html_e( '30 Products', 'rudraksh-silver-art' ); ?></li>
-            <li><?php esc_html_e( '5 Collections', 'rudraksh-silver-art' ); ?></li>
+            <li><?php esc_html_e( '6 Collections', 'rudraksh-silver-art' ); ?></li>
             <li><?php esc_html_e( '10 Testimonials', 'rudraksh-silver-art' ); ?></li>
             <li><?php esc_html_e( '15 FAQs', 'rudraksh-silver-art' ); ?></li>
             <li><?php esc_html_e( '4 Team Members', 'rudraksh-silver-art' ); ?></li>
             <li><?php esc_html_e( '4 Blog Posts', 'rudraksh-silver-art' ); ?></li>
             <li><?php esc_html_e( 'Homepage, About, Products, Contact pages', 'rudraksh-silver-art' ); ?></li>
             <li><?php esc_html_e( 'Navigation menus', 'rudraksh-silver-art' ); ?></li>
-            <li><?php esc_html_e( 'ACF options (contact, design, social placeholders)', 'rudraksh-silver-art' ); ?></li>
+            <li><?php esc_html_e( 'Demo images mapped to Customizer, products, collections, and pages', 'rudraksh-silver-art' ); ?></li>
         </ul>
         <form method="post">
             <?php wp_nonce_field( 'rsa_install_demo' ); ?>
@@ -109,6 +112,7 @@ function rsa_install_demo_content(): string {
         [ 'title' => 'Corporate Gifting Solutions',       'excerpt' => 'Premium branded silver gifts for corporate clients.' ],
         [ 'title' => 'Housewarming & Pooja Essentials',  'excerpt' => 'Complete silver sets for your new home blessing.' ],
         [ 'title' => 'Festival Limited Editions',         'excerpt' => 'Exclusive silver pieces crafted for festive seasons.' ],
+        [ 'title' => 'Diwali Illuminations Collection',   'excerpt' => 'Handcrafted silver diyas and lamps to light up your Diwali celebrations.' ],
     ];
     foreach ( $collections as $col ) {
         $id = wp_insert_post( [
@@ -197,29 +201,35 @@ function rsa_install_demo_content(): string {
     }
 
     /* ── Pages ───────────────────────────────────────────────────── */
-    $pages = [
-        [ 'title' => 'Home',        'slug' => '',        'content' => '<!-- wp:rudraksh/hero-banner {"heading":"Exquisite Silver Art, Crafted for Eternity","align":"full"} /-->' ],
-        [ 'title' => 'About Us',    'slug' => 'about',   'content' => '<!-- wp:rudraksh/about-section {"align":"wide"} /-->' ],
-        [ 'title' => 'Products',    'slug' => 'products','content' => '<!-- wp:rudraksh/product-showcase {"postsPerPage":12,"align":"full"} /-->' ],
-        [ 'title' => 'Gallery',     'slug' => 'gallery', 'content' => '<!-- wp:rudraksh/gallery-masonry {"align":"full"} /-->' ],
-        [ 'title' => 'Testimonials','slug' => 'testimonials','content' => '<!-- wp:rudraksh/testimonial-slider {"postsPerPage":20,"align":"full"} /-->' ],
-        [ 'title' => 'FAQ',         'slug' => 'faq',     'content' => '<!-- wp:rudraksh/faq-accordion {"align":"wide"} /-->' ],
-        [ 'title' => 'Contact',     'slug' => 'contact', 'content' => '<!-- wp:rudraksh/inquiry-form {"sectionTitle":"Get In Touch","align":"full"} /-->' ],
-    ];
+    $pages = rsa_default_pages_data();
+    unset( $pages['home']['content'] );
 
     $home_id = null;
-    foreach ( $pages as $page ) {
-        $exists = get_page_by_path( $page['slug'] ?: 'home' );
-        if ( $exists ) continue;
+    foreach ( $pages as $key => $page ) {
+        if ( 'home' === $key ) {
+            $page['content'] = '';
+        }
+        $exists = get_page_by_path( $page['slug'] );
+        if ( $exists ) {
+            if ( 'home' === $key ) {
+                $home_id = $exists->ID;
+            }
+            continue;
+        }
         $id = wp_insert_post( [
             'post_type'    => 'page',
             'post_title'   => $page['title'],
-            'post_name'    => $page['slug'] ?: 'home',
+            'post_name'    => $page['slug'],
             'post_content' => $page['content'],
             'post_status'  => 'publish',
         ] );
         if ( ! is_wp_error( $id ) ) {
-            if ( $page['slug'] === '' ) $home_id = $id;
+            if ( 'home' === $key ) {
+                $home_id = $id;
+            }
+            if ( ! empty( $page['subtitle'] ) ) {
+                update_post_meta( $id, 'rsa_page_subtitle', $page['subtitle'] );
+            }
             $count++;
         }
     }
@@ -266,7 +276,13 @@ function rsa_install_demo_content(): string {
     /* ── Flush rewrite rules ─────────────────────────────────────── */
     flush_rewrite_rules();
 
-    return sprintf( __( 'Demo content installed successfully! Created %d items. Visit the front-end to see your site.', 'rudraksh-silver-art' ), $count );
+    $images = rsa_seed_site_images( true );
+
+    return sprintf(
+        __( 'Demo content installed successfully! Created %1$d items. %2$s', 'rudraksh-silver-art' ),
+        $count,
+        rsa_seed_site_images_message( $images )
+    );
 }
 
 /* ── Demo Data Definitions ───────────────────────────────────────── */

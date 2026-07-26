@@ -22,7 +22,7 @@ function rsa_output_meta_tags(): void {
     $sep       = ' | ';
 
     if ( is_singular( 'rsa_product' ) ) {
-        $short_desc = get_field( 'rsa_product_short_desc', $post->ID );
+        $short_desc = rsa_field( $post->ID, 'rsa_product_short_desc', '' );
         $title      = get_the_title( $post ) . $sep . __( 'Handcrafted Silver', 'rudraksh-silver-art' ) . $sep . $site_name;
         $desc       = $short_desc ?: wp_trim_words( get_the_excerpt( $post ), 30 );
         $image      = get_the_post_thumbnail_url( $post->ID, 'rsa-wide' );

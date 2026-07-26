@@ -87,13 +87,7 @@ $categories = get_terms( [ 'taxonomy' => 'rsa_product_cat', 'hide_empty' => true
                 <div class="<?php echo esc_attr( $col_class ); ?> rsa-product-item <?php echo esc_attr( $cat_classes ); ?>" data-animation="fade-up" data-delay="<?php echo (int) ( ( $products->current_post % $columns ) * 100 ); ?>">
                     <article class="rsa-product-card">
                         <div class="rsa-product-card__image-wrap">
-                            <?php if ( has_post_thumbnail() ) : ?>
-                                <a href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-                                    <?php the_post_thumbnail( 'rsa-product', [ 'class' => 'rsa-product-card__image', 'loading' => 'lazy' ] ); ?>
-                                </a>
-                            <?php else : ?>
-                                <?php echo rsa_product_placeholder_html( get_the_title() ); ?>
-                            <?php endif; ?>
+                            <?php rsa_product_card_image( $product_id, get_the_title() ); ?>
                             <?php if ( $show_badge && $badge ) : ?>
                                 <span class="rsa-product-card__badge"><?php echo esc_html( $badge ); ?></span>
                             <?php endif; ?>

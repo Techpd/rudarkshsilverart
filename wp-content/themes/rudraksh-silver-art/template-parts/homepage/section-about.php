@@ -51,8 +51,8 @@ for ( $i = 1; $i <= 5; $i++ ) {
                         </div>
                     <?php endif; ?>
                     <div class="rsa-about__experience-badge">
-                        <span class="rsa-about__exp-number">38</span>
-                        <span class="rsa-about__exp-text"><?php esc_html_e( 'Years of Mastery', 'rudraksh-silver-art' ); ?></span>
+                        <span class="rsa-about__exp-number"><?php echo esc_html( rsa_get( 'rsa_about_years', '38' ) ); ?></span>
+                        <span class="rsa-about__exp-text"><?php echo esc_html( rsa_get( 'rsa_about_years_label', 'Years of Mastery' ) ); ?></span>
                     </div>
                 </div>
             </div>

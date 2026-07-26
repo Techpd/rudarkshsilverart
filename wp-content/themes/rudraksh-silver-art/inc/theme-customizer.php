@@ -41,6 +41,7 @@ function rsa_customizer_register( WP_Customize_Manager $wp_customize ): void {
                 'textarea' => 'sanitize_textarea_field',
                 'checkbox' => 'rsa_sanitize_checkbox',
                 'html'     => 'wp_kses_post',
+                'media'    => 'absint',
                 default    => 'sanitize_text_field',
             },
             'transport' => 'refresh',
@@ -82,6 +83,21 @@ function rsa_customizer_register( WP_Customize_Manager $wp_customize ): void {
     $add( 'rsa_hero_bg_image',    'Background Image',       'rsa_hero',  'image',    '' );
     $add( 'rsa_hero_overlay',     'Overlay Color',          'rsa_hero',  'color',    '#1a0f05' );
     $add( 'rsa_hero_show_wa',     'Show WhatsApp Button',   'rsa_hero',  'checkbox', '1' );
+    // Hero swiper slides (5)
+    $wp_customize->add_section( 'rsa_hero_slides', [
+        'title' => 'Hero Slider Slides', 'panel' => 'rsa_homepage', 'priority' => 15,
+    ] );
+    $slide_defaults = rsa_get_default_hero_slides();
+    foreach ( range( 1, 5 ) as $n ) {
+        $def = $slide_defaults[ $n - 1 ] ?? [];
+        $add( "rsa_hero_slide{$n}_eyebrow",     "Slide {$n} Eyebrow",     'rsa_hero_slides', 'text',     $def['eyebrow'] ?? '' );
+        $add( "rsa_hero_slide{$n}_heading",      "Slide {$n} Heading",      'rsa_hero_slides', 'text',     $def['heading'] ?? '' );
+        $add( "rsa_hero_slide{$n}_heading_em",   "Slide {$n} Emphasis",     'rsa_hero_slides', 'text',     $def['heading_em'] ?? '' );
+        $add( "rsa_hero_slide{$n}_subheading",   "Slide {$n} Subheading",   'rsa_hero_slides', 'textarea', $def['subheading'] ?? '' );
+        $add( "rsa_hero_slide{$n}_bg",           "Slide {$n} Background",   'rsa_hero_slides', 'media',    '' );
+        $add( "rsa_hero_slide{$n}_product",      "Slide {$n} Product Image",'rsa_hero_slides', 'media',    '' );
+        $add( "rsa_hero_slide{$n}_product_alt",  "Slide {$n} Product Alt",  'rsa_hero_slides', 'text',     $def['product_alt'] ?? '' );
+    }
     // Stats
     foreach ( range(1,4) as $i ) {
         $defaults = [
@@ -94,6 +110,68 @@ function rsa_customizer_register( WP_Customize_Manager $wp_customize ): void {
         $add( "rsa_hero_stat{$i}_label", "Stat {$i} Label",  'rsa_hero', 'text', $defaults[$i][1] );
     }
 
+    /* ── SECTION: Products Showcase ──────────────────────────────────── */
+    $wp_customize->add_section( 'rsa_products_section', [
+        'title' => 'Products Showcase', 'panel' => 'rsa_homepage', 'priority' => 25,
+    ] );
+    $add( 'rsa_products_title',    'Section Title',    'rsa_products_section', 'text',     'Our Finest Creations' );
+    $add( 'rsa_products_subtitle', 'Section Subtitle', 'rsa_products_section', 'textarea', 'Handpicked from our master artisans — each piece a testament to silver craftsmanship.' );
+    $add( 'rsa_products_count',    'Products to Show', 'rsa_products_section', 'text',     '12' );
+
+    /* ── SECTION: Testimonials & Collections headers ─────────────────── */
+    $wp_customize->add_section( 'rsa_testimonials_section', [
+        'title' => 'Testimonials', 'panel' => 'rsa_homepage', 'priority' => 55,
+    ] );
+    $add( 'rsa_testimonials_badge', 'Badge Text',    'rsa_testimonials_section', 'text', 'Happy Customers' );
+    $add( 'rsa_testimonials_title', 'Section Title', 'rsa_testimonials_section', 'text', 'What Our Families Say' );
+
+    $wp_customize->add_section( 'rsa_collections_section', [
+        'title' => 'Collections Showcase', 'panel' => 'rsa_homepage', 'priority' => 56,
+    ] );
+    $add( 'rsa_collections_badge',    'Badge Text',    'rsa_collections_section', 'text',     'Collections' );
+    $add( 'rsa_collections_title',    'Section Title', 'rsa_collections_section', 'text',     'Explore Our Collections' );
+    $add( 'rsa_collections_subtitle', 'Section Subtitle', 'rsa_collections_section', 'textarea', 'Curated silver collections for every occasion.' );
+
+    /* ── SECTION: Trust Bar ──────────────────────────────────────────── */
+    $wp_customize->add_section( 'rsa_trust_bar', [
+        'title' => 'Trust Bar (Marquee)', 'panel' => 'rsa_homepage', 'priority' => 12,
+    ] );
+    $trust_defaults = [
+        '✦ Authentic Rudraksha', '✦ 925 Sterling Silver', '✦ Handcrafted in India', '✦ Certified Purity',
+        '✦ Vedic Energised', '✦ Pan-India Shipping', '✦ Custom Orders', '✦ Secure Payments',
+    ];
+    foreach ( range( 1, 8 ) as $i ) {
+        $add( "rsa_trust_item{$i}", "Trust Item {$i}", 'rsa_trust_bar', 'text', $trust_defaults[ $i - 1 ] ?? '' );
+    }
+
+    /* ── SECTION: FAQ & Inquiry headers ──────────────────────────────── */
+    $wp_customize->add_section( 'rsa_faq_section', [
+        'title' => 'FAQ Section', 'panel' => 'rsa_homepage', 'priority' => 65,
+    ] );
+    $add( 'rsa_faq_badge',    'Badge Text',    'rsa_faq_section', 'text', 'FAQ' );
+    $add( 'rsa_faq_title',    'Section Title', 'rsa_faq_section', 'text', 'Frequently Asked Questions' );
+    $add( 'rsa_inquiry_title',    'Inquiry Form Title',    'rsa_faq_section', 'text', 'Send Us an Inquiry' );
+    $add( 'rsa_inquiry_subtitle', 'Inquiry Form Subtitle', 'rsa_faq_section', 'textarea', 'Tell us about the silver piece you have in mind — our team will respond within 24 hours.' );
+    $add( 'rsa_inquiry_contact_title', 'Contact Card Title', 'rsa_faq_section', 'text', 'Contact Details' );
+    $add( 'rsa_inquiry_wa_btn_text', 'WhatsApp Button Text (Inquiry)', 'rsa_faq_section', 'text', 'Quick WhatsApp Inquiry' );
+    $add( 'rsa_wa_strip_text', 'WhatsApp Strip Text', 'rsa_faq_section', 'textarea', 'Need immediate assistance? Chat with our silver experts on WhatsApp!' );
+    $add( 'rsa_wa_strip_btn_text', 'WhatsApp Strip Button Text', 'rsa_faq_section', 'text', 'Chat on WhatsApp' );
+    $add( 'rsa_cta_wa_btn_text', 'WhatsApp Button Text (CTA Banner)', 'rsa_cta', 'text', 'WhatsApp Now' );
+
+    /* ── SECTION: Inner Page Heroes ──────────────────────────────────── */
+    $wp_customize->add_section( 'rsa_inner_pages', [
+        'title' => 'Archive Page Heroes', 'panel' => 'rsa_homepage', 'priority' => 90,
+    ] );
+    $add( 'rsa_products_archive_badge',    'Products Archive Badge',    'rsa_inner_pages', 'text', 'Handcrafted in Silver' );
+    $add( 'rsa_products_archive_title',    'Products Archive Title',    'rsa_inner_pages', 'text', 'Our Silver Products' );
+    $add( 'rsa_products_archive_subtitle', 'Products Archive Subtitle', 'rsa_inner_pages', 'textarea', 'Browse our complete range of handcrafted silver creations.' );
+    $add( 'rsa_collections_archive_badge',    'Collections Archive Badge',    'rsa_inner_pages', 'text', 'Curated Collections' );
+    $add( 'rsa_collections_archive_title',    'Collections Archive Title',    'rsa_inner_pages', 'text', 'Our Collections' );
+    $add( 'rsa_collections_archive_subtitle', 'Collections Archive Subtitle', 'rsa_inner_pages', 'textarea', 'Silver collections for festivals, weddings, pooja, and corporate gifting.' );
+    $add( 'rsa_gallery_archive_badge',    'Gallery Archive Badge',    'rsa_inner_pages', 'text', 'Our Craftsmanship' );
+    $add( 'rsa_gallery_archive_title',    'Gallery Archive Title',    'rsa_inner_pages', 'text', 'Gallery' );
+    $add( 'rsa_gallery_archive_subtitle', 'Gallery Archive Subtitle', 'rsa_inner_pages', 'textarea', 'A glimpse into our workshop, ceremonies, and finished silver masterpieces.' );
+
     /* ── SECTION: About ──────────────────────────────────────────────── */
     $wp_customize->add_section( 'rsa_about', [
         'title' => 'About Section', 'panel' => 'rsa_homepage', 'priority' => 20,
@@ -103,6 +181,8 @@ function rsa_customizer_register( WP_Customize_Manager $wp_customize ): void {
     $add( 'rsa_about_description', 'Description',       'rsa_about', 'textarea', 'Rudraksh Silver Art has been creating magnificent silver masterpieces for over three decades. From sacred idols to bespoke gifts, every creation embodies devotion, skill, and timeless artistry.' );
     $add( 'rsa_about_image1',      'Main Image',        'rsa_about', 'image',    '' );
     $add( 'rsa_about_image2',      'Secondary Image',   'rsa_about', 'image',    '' );
+    $add( 'rsa_about_years',       'Years Badge Number','rsa_about', 'text',     '38' );
+    $add( 'rsa_about_years_label', 'Years Badge Label', 'rsa_about', 'text',     'Years of Mastery' );
     $add( 'rsa_about_btn1_text',   'Button 1 Text',     'rsa_about', 'text',     'Meet Our Artisans' );
     $add( 'rsa_about_btn1_url',    'Button 1 URL',      'rsa_about', 'url',      '/about/' );
     $add( 'rsa_about_btn2_text',   'Button 2 Text',     'rsa_about', 'text',     'View All Products' );
@@ -123,6 +203,7 @@ function rsa_customizer_register( WP_Customize_Manager $wp_customize ): void {
         'title' => 'Statistics Counter', 'panel' => 'rsa_homepage', 'priority' => 30,
     ] );
     $add( 'rsa_stats_title', 'Section Title', 'rsa_stats', 'text', 'Our Achievements in Numbers' );
+    $add( 'rsa_stats_bg_image', 'Background Image', 'rsa_stats', 'media', '' );
     $stat_defaults = [
         1 => ['10000', '+', 'Happy Customers'],
         2 => ['38',    '+', 'Years of Legacy'],
@@ -160,6 +241,7 @@ function rsa_customizer_register( WP_Customize_Manager $wp_customize ): void {
     ] );
     $add( 'rsa_process_badge', 'Badge Text',    'rsa_process', 'text', 'Our Process' );
     $add( 'rsa_process_title', 'Section Title', 'rsa_process', 'text', 'How We Create Your Silver Masterpiece' );
+    $add( 'rsa_process_bg_image', 'Background Image', 'rsa_process', 'media', '' );
     $steps = [
         1 => ['Consultation',       'Share your vision with our design team. We understand your requirements, budget, and timeline.'],
         2 => ['Design & Approval',  'Our artisans sketch the design and share a preview for your approval before crafting begins.'],
@@ -221,7 +303,28 @@ function rsa_customizer_register( WP_Customize_Manager $wp_customize ): void {
     $wp_customize->add_section( 'rsa_gravity_forms', [
         'title' => 'Inquiry Form (Gravity Forms)', 'panel' => 'rsa_contact', 'priority' => 15,
     ] );
-    $add( 'rsa_gf_inquiry_form_id', 'Inquiry Form ID', 'rsa_gravity_forms', 'text', '', 'Auto-created form: Rudraksh Silver Art — Inquiry. Edit fields under Forms in WP admin.' );
+
+    require_once RSA_DIR . '/inc/gravity-forms/customizer-control.php';
+
+    if ( function_exists( 'rsa_gf_ensure_inquiry_form' ) ) {
+        rsa_gf_ensure_inquiry_form();
+    }
+
+    $default_form_id = function_exists( 'rsa_gf_resolve_inquiry_form_id' )
+        ? rsa_gf_resolve_inquiry_form_id()
+        : 0;
+
+    $wp_customize->add_setting( 'rsa_gf_inquiry_form_id', [
+        'default'           => $default_form_id,
+        'sanitize_callback' => 'absint',
+        'transport'         => 'refresh',
+    ] );
+
+    $wp_customize->add_control( new RSA_Customize_Gravity_Form_Control( $wp_customize, 'rsa_gf_inquiry_form_id', [
+        'label'       => __( 'Inquiry Form', 'rudraksh-silver-art' ),
+        'section'     => 'rsa_gravity_forms',
+        'description' => __( 'Auto-detected from active Gravity Forms. Choose a different form if needed.', 'rudraksh-silver-art' ),
+    ] ) );
 
     $wp_customize->add_section( 'rsa_social_links', [
         'title' => 'Social Media Links', 'panel' => 'rsa_contact', 'priority' => 20,

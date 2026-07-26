@@ -10,6 +10,86 @@ define( 'RSA_GF_INQUIRY_TITLE',  'Rudraksh Silver Art — Inquiry' );
 
 require_once RSA_DIR . '/inc/gravity-forms/setup-form.php';
 
+/** Whether a Gravity Form ID exists and is loadable. */
+function rsa_gf_is_valid_form( int $form_id ): bool {
+    if ( ! $form_id || ! class_exists( 'GFAPI' ) ) {
+        return false;
+    }
+
+    $form = GFAPI::get_form( $form_id );
+
+    return $form && ! is_wp_error( $form );
+}
+
+/**
+ * Resolve the inquiry form ID — theme mod, stored option, theme form title, then first active form.
+ */
+function rsa_gf_resolve_inquiry_form_id(): int {
+    if ( ! class_exists( 'GFAPI' ) ) {
+        return 0;
+    }
+
+    $candidates = [
+        (int) get_theme_mod( 'rsa_gf_inquiry_form_id', 0 ),
+        (int) get_option( RSA_GF_INQUIRY_OPTION, 0 ),
+        rsa_gf_find_form_by_title( RSA_GF_INQUIRY_TITLE ),
+    ];
+
+    foreach ( $candidates as $id ) {
+        if ( rsa_gf_is_valid_form( $id ) ) {
+            update_option( RSA_GF_INQUIRY_OPTION, $id );
+            rsa_gf_sync_customizer_form_id( $id );
+            return $id;
+        }
+    }
+
+    $forms = GFAPI::get_forms( true, false, 'title' );
+    if ( ! empty( $forms ) ) {
+        $id = (int) rgar( $forms[0], 'id' );
+        if ( rsa_gf_is_valid_form( $id ) ) {
+            update_option( RSA_GF_INQUIRY_OPTION, $id );
+            rsa_gf_sync_customizer_form_id( $id );
+            return $id;
+        }
+    }
+
+    return 0;
+}
+
+/**
+ * Active Gravity Forms for select controls.
+ *
+ * @return array<int, string> Form ID => title.
+ */
+function rsa_gf_get_form_choices(): array {
+    if ( ! class_exists( 'GFAPI' ) ) {
+        return [];
+    }
+
+    $forms   = GFAPI::get_forms( true, false, 'title' );
+    $choices = [];
+
+    foreach ( (array) $forms as $form ) {
+        $id = (int) rgar( $form, 'id' );
+        if ( $id ) {
+            $choices[ $id ] = (string) rgar( $form, 'title' );
+        }
+    }
+
+    return $choices;
+}
+
+/** Stored inquiry form ID (Customizer → option fallback). */
+function rsa_gf_inquiry_form_id(): int {
+    $id = (int) rsa_get( 'rsa_gf_inquiry_form_id', 0 );
+
+    if ( rsa_gf_is_valid_form( $id ) ) {
+        return $id;
+    }
+
+    return rsa_gf_resolve_inquiry_form_id();
+}
+
 /** Disable GF bundled theme CSS — theme SCSS handles all output styling. */
 add_filter( 'gform_disable_css', '__return_true' );
 add_filter( 'gform_disable_form_theme_css', '__return_true' );
@@ -132,15 +212,6 @@ function rsa_gf_sync_form_settings(): void {
     if ( $needs_update ) {
         GFAPI::update_form( $form );
     }
-}
-
-/** Stored inquiry form ID (Customizer → option fallback). */
-function rsa_gf_inquiry_form_id(): int {
-    $id = (int) rsa_get( 'rsa_gf_inquiry_form_id', 0 );
-    if ( ! $id ) {
-        $id = (int) get_option( RSA_GF_INQUIRY_OPTION, 0 );
-    }
-    return $id;
 }
 
 /** Whether Gravity Forms inquiry form is available. */

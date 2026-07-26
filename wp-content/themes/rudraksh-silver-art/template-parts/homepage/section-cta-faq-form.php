@@ -12,9 +12,10 @@ $btn1t  = rsa_get( 'rsa_cta_btn1_text', 'Get Free Consultation' );
 $btn1u  = rsa_get( 'rsa_cta_btn1_url',  '#contact' );
 $btn2t  = rsa_get( 'rsa_cta_btn2_text', 'Call Us Now' );
 $phone  = rsa_get( 'rsa_phone', '' );
-$bg_img = rsa_section_image( 'rsa_cta_bg_image', 'cta-bg' );
+$bg_img = rsa_section_image( 'rsa_cta_bg_image' );
 ?>
-<section class="rsa-cta-banner rsa-cta-banner--has-bg" aria-label="<?php esc_attr_e( 'Call to action', 'rudraksh-silver-art' ); ?>">
+<section class="rsa-cta-banner<?php echo $bg_img ? ' rsa-cta-banner--has-bg' : ''; ?>" aria-label="<?php esc_attr_e( 'Call to action', 'rudraksh-silver-art' ); ?>">
+    <?php if ( $bg_img ) : ?>
     <div class="rsa-cta-banner__bg" aria-hidden="true">
         <?php
         rsa_responsive_img( [
@@ -27,6 +28,7 @@ $bg_img = rsa_section_image( 'rsa_cta_bg_image', 'cta-bg' );
         ?>
         <div class="rsa-cta-banner__overlay" aria-hidden="true"></div>
     </div>
+    <?php endif; ?>
     <div class="container">
         <div class="rsa-cta-banner__inner text-center" data-animation="fade-up">
             <?php if ( $badge ) : ?>
@@ -45,7 +47,7 @@ $bg_img = rsa_section_image( 'rsa_cta_bg_image', 'cta-bg' );
                 <?php endif; ?>
                 <a href="<?php echo esc_url( rsa_whatsapp_url() ); ?>" class="rsa-btn rsa-btn--outline-light rsa-btn--lg rsa-btn--wa-link" target="_blank" rel="noopener">
                     <?php echo rsa_social_icon( 'whatsapp' ); ?>
-                    <?php esc_html_e( 'WhatsApp Now', 'rudraksh-silver-art' ); ?>
+                    <?php echo esc_html( rsa_get( 'rsa_cta_wa_btn_text', 'WhatsApp Now' ) ); ?>
                 </a>
             </div>
         </div>
@@ -56,12 +58,22 @@ $bg_img = rsa_section_image( 'rsa_cta_bg_image', 'cta-bg' );
 <?php
 /* ── FAQ Accordion ───────────────────────────────────────────── */
 if ( rsa_section_enabled( 'faq' ) ) :
-$faqs = new WP_Query( [ 'post_type' => 'rsa_faq', 'posts_per_page' => 10, 'post_status' => 'publish' ] );
+$faqs = new WP_Query( [
+    'post_type'      => 'rsa_faq',
+    'posts_per_page' => 10,
+    'post_status'    => 'publish',
+    'meta_key'       => 'rsa_faq_order',
+    'orderby'        => 'meta_value_num',
+    'order'          => 'ASC',
+] );
 if ( $faqs->have_posts() ) :
 ?>
 <section class="rsa-faq">
     <div class="container rsa-container--narrow">
-        <?php rsa_section_header( 'FAQ', 'Frequently Asked Questions' ); ?>
+        <?php rsa_section_header(
+            rsa_get( 'rsa_faq_badge', 'FAQ' ),
+            rsa_get( 'rsa_faq_title', 'Frequently Asked Questions' )
+        ); ?>
         <div class="rsa-faq-accordion" data-animation-group>
             <?php $n = 0; while ( $faqs->have_posts() ) : $faqs->the_post(); ?>
                 <div class="rsa-faq-item <?php echo $n === 0 ? 'rsa-faq-item--open' : ''; ?>" data-animation="fade-up" data-delay="<?php echo $n * 60; ?>">
@@ -85,7 +97,11 @@ if ( rsa_section_enabled( 'inquiry' ) ) :
 ?>
 <section class="rsa-inquiry" id="contact">
     <div class="container">
-        <?php rsa_section_header( 'Get in Touch', 'Send Us an Enquiry', 'Fill the form and our team will reach you within 24 hours.' ); ?>
+        <?php rsa_section_header(
+            rsa_get( 'rsa_inquiry_contact_title', 'Get in Touch' ),
+            rsa_get( 'rsa_inquiry_title', 'Send Us an Enquiry' ),
+            rsa_get( 'rsa_inquiry_subtitle', 'Fill the form and our team will reach you within 24 hours.' )
+        ); ?>
 
         <?php
         $phone    = rsa_get( 'rsa_phone', '' );
@@ -97,7 +113,7 @@ if ( rsa_section_enabled( 'inquiry' ) ) :
         <div class="row g-5 rsa-inquiry__grid align-items-stretch">
             <div class="col-lg-4" data-animation="fade-right">
                 <div class="rsa-contact-info-card rsa-inquiry__contact">
-                    <h3 class="rsa-contact-info-card__title"><?php esc_html_e( 'Contact Details', 'rudraksh-silver-art' ); ?></h3>
+                    <h3 class="rsa-contact-info-card__title"><?php echo esc_html( rsa_get( 'rsa_inquiry_contact_title', 'Contact Details' ) ); ?></h3>
 
                     <?php if ( $phone ) : ?>
                         <div class="rsa-contact-info-card__item">
@@ -142,7 +158,7 @@ if ( rsa_section_enabled( 'inquiry' ) ) :
                     <?php if ( $whatsapp ) : ?>
                         <a href="<?php echo esc_url( rsa_whatsapp_url() ); ?>" target="_blank" rel="noopener" class="rsa-btn rsa-btn--outline rsa-btn--wa-link w-100 mt-2">
                             <?php echo rsa_social_icon( 'whatsapp' ); ?>
-                            <?php esc_html_e( 'Quick WhatsApp Inquiry', 'rudraksh-silver-art' ); ?>
+                            <?php echo esc_html( rsa_get( 'rsa_inquiry_wa_btn_text', 'Quick WhatsApp Inquiry' ) ); ?>
                         </a>
                     <?php endif; ?>
                 </div>
@@ -168,11 +184,11 @@ if ( rsa_section_enabled( 'wa_cta' ) && rsa_get( 'rsa_whatsapp', '' ) ) :
     <div class="container">
         <div class="rsa-whatsapp-strip__inner text-center">
             <p class="rsa-whatsapp-strip__text">
-                <?php esc_html_e( 'Need immediate assistance? Chat with our silver experts on WhatsApp!', 'rudraksh-silver-art' ); ?>
+                <?php echo esc_html( rsa_get( 'rsa_wa_strip_text', 'Need immediate assistance? Chat with our silver experts on WhatsApp!' ) ); ?>
             </p>
             <a href="<?php echo esc_url( rsa_whatsapp_url() ); ?>" class="rsa-btn rsa-btn--white rsa-btn--wa-link" target="_blank" rel="noopener">
                 <?php echo rsa_social_icon( 'whatsapp' ); ?>
-                <?php esc_html_e( 'Chat on WhatsApp', 'rudraksh-silver-art' ); ?>
+                <?php echo esc_html( rsa_get( 'rsa_wa_strip_btn_text', 'Chat on WhatsApp' ) ); ?>
             </a>
         </div>
     </div>

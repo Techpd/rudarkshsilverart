@@ -8,9 +8,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 add_action( 'wp_head', 'rsa_output_global_schema' );
 function rsa_output_global_schema(): void {
 
-    $phone   = rsa_option( 'rsa_phone_number', '' );
-    $email   = rsa_option( 'rsa_email_address', '' );
-    $address = rsa_option( 'rsa_office_address', '' );
+    $phone   = rsa_get( 'rsa_phone', '' );
+    $email   = rsa_get( 'rsa_email', '' );
+    $address = rsa_get( 'rsa_address', '' );
     $city    = rsa_option( 'rsa_city', 'Jaipur' );
     $state   = rsa_option( 'rsa_state', 'Rajasthan' );
     $pin     = rsa_option( 'rsa_pincode', '' );
@@ -109,9 +109,9 @@ function rsa_product_schema(): void {
     if ( ! is_singular( 'rsa_product' ) ) return;
 
     $product_id = get_the_ID();
-    $purity     = get_field( 'rsa_product_purity',    $product_id );
-    $weight     = get_field( 'rsa_product_weight',    $product_id );
-    $short_desc = get_field( 'rsa_product_short_desc', $product_id );
+    $purity     = rsa_field( $product_id, 'rsa_product_purity', '' );
+    $weight     = rsa_field( $product_id, 'rsa_product_weight', '' );
+    $short_desc = rsa_field( $product_id, 'rsa_product_short_desc', '' );
     $thumb_url  = get_the_post_thumbnail_url( $product_id, 'rsa-product' );
 
     rsa_schema( [

@@ -102,7 +102,8 @@ $block_id   = 'inquiry-' . wp_unique_id();
                     <?php endif; ?>
 
                     <a href="<?php echo esc_url( rsa_whatsapp_url() ); ?>" target="_blank" rel="noopener" class="rsa-btn rsa-btn--outline rsa-btn--wa-link w-100 mt-4">
-                        <?php esc_html_e( 'Quick WhatsApp Inquiry', 'rudraksh-silver-art' ); ?>
+                        <?php echo rsa_social_icon( 'whatsapp' ); ?>
+                        <?php echo esc_html( rsa_get( 'rsa_inquiry_wa_btn_text', 'Quick WhatsApp Inquiry' ) ); ?>
                     </a>
                 </div>
             </div>

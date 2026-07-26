@@ -1,4 +1,4 @@
-<?php
+<?php if ( rsa_section_enabled( 'stats' ) ) :
 /**
  * Homepage: Statistics Counter
  */
@@ -12,12 +12,15 @@ for ( $i = 1; $i <= 4; $i++ ) {
         'label'  => rsa_get( "rsa_stat{$i}_label",  '' ),
     ];
 }
+if ( $stats ) :
+$stats_bg = rsa_section_image( 'rsa_stats_bg_image' );
 ?>
-<section class="rsa-statistics rsa-statistics--has-bg" aria-label="Statistics">
+<section class="rsa-statistics<?php echo $stats_bg ? ' rsa-statistics--has-bg' : ''; ?>" aria-label="Statistics">
+    <?php if ( $stats_bg ) : ?>
     <div class="rsa-statistics__bg" aria-hidden="true">
         <?php
         rsa_responsive_img( [
-            'src'     => rsa_section_image( 'rsa_stats_bg_image', 'stats-bg' ),
+            'src'     => $stats_bg,
             'alt'     => '',
             'class'   => 'rsa-statistics__bg-img',
             'loading' => 'lazy',
@@ -26,6 +29,7 @@ for ( $i = 1; $i <= 4; $i++ ) {
         ?>
         <div class="rsa-statistics__overlay"></div>
     </div>
+    <?php endif; ?>
     <div class="container">
         <h2 class="rsa-section-title text-center" data-animation="fade-up">
             <?php echo esc_html( $title ); ?>
@@ -46,8 +50,9 @@ for ( $i = 1; $i <= 4; $i++ ) {
         </div>
     </div>
 </section>
+<?php endif; endif; ?>
 
-<?php
+<?php if ( rsa_section_enabled( 'why' ) ) :
 /**
  * Homepage: Why Choose Us
  */
@@ -76,3 +81,4 @@ for ( $i = 1; $i <= 6; $i++ ) {
         </div>
     </div>
 </section>
+<?php endif; ?>

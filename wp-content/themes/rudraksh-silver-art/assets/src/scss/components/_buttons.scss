@@ -82,10 +82,37 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       background: $color-navy;
       border-color: $color-navy;
       color: #e8d9b0;
+    }
+  }
+
+  &--outline.rsa-btn--wa-link {
+    color: $color-gold-deep;
+    border-color: $color-gold;
+    background: transparent;
+
+    &:hover,
+    &:focus-visible {
+      background: $color-gold-deep;
+      border-color: $color-gold-deep;
+      color: $color-navy;
+    }
+  }
+
+  &--white.rsa-btn--wa-link {
+    color: #e8d9b0;
+    background: transparent;
+    border: 1px solid rgba(232, 217, 176, 0.45);
+
+    &:hover,
+    &:focus-visible {
+      background: $color-gold-deep;
+      border-color: $color-gold-deep;
+      color: $color-navy;
     }
   }
 

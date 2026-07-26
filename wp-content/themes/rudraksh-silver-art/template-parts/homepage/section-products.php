@@ -65,8 +65,8 @@ $products = new WP_Query( [
                 <?php $i = 0; while ( $products->have_posts() ) : $products->the_post();
                     $cats      = wp_get_post_terms( get_the_ID(), 'rsa_product_cat', [ 'fields' => 'slugs' ] );
                     $cat_class = implode( ' ', (array) $cats );
-                    $badge_val = get_post_meta( get_the_ID(), 'rsa_product_badge', true );
-                    $short     = get_post_meta( get_the_ID(), 'rsa_product_short_desc', true ) ?: get_the_excerpt();
+                    $badge_val = rsa_field( get_the_ID(), 'rsa_product_badge', '' );
+                    $short     = rsa_field( get_the_ID(), 'rsa_product_short_desc', '' ) ?: get_the_excerpt();
                     $wa_url    = rsa_whatsapp_url( "Hi! I'm interested in: " . get_the_title() );
                 ?>
                     <div class="col-md-6 col-lg-4 rsa-product-item <?php echo esc_attr( $cat_class ); ?>"

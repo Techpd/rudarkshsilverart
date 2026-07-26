@@ -18,7 +18,7 @@ if ( is_wp_error( $cats ) || empty( $cats ) ) return;
         </div>
         <div class="row g-4 justify-content-center">
             <?php foreach ( $cats as $i => $cat ) :
-                $img = get_term_meta( $cat->term_id, 'rsa_cat_image', true );
+                $img = rsa_resolve_image_url( get_term_meta( $cat->term_id, 'rsa_cat_image', true ), 'medium_large' );
             ?>
             <div class="col-6 col-md-4 col-lg-3" data-animation="fade-up" data-delay="<?php echo $i * 100; ?>">
                 <a href="<?php echo esc_url( get_term_link( $cat ) ); ?>" class="rsa-cat-card">
