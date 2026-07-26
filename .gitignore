@@ -54,3 +54,4 @@ Thumbs.db
 # ===========================
 *.sql
 *.sql.gz
+!database_bak.sql
