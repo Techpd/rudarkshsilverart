@@ -26,7 +26,14 @@ function rsa_handle_inquiry_form(): void {
         wp_send_json_error( [ 'message' => __( 'Please enter a valid email address.', 'rudraksh-silver-art' ) ] );
     }
 
-    $to      = rsa_get( 'rsa_email', get_option( 'admin_email' ) );
+    $to = rsa_get( 'rsa_email', get_option( 'admin_email' ) );
+    if ( function_exists( 'rsa_smtp_option' ) ) {
+        $notify = rsa_smtp_option( 'rsa_admin_notify_email', '' );
+        if ( $notify ) {
+            $to = $notify;
+        }
+    }
+    $to = apply_filters( 'rsa_inquiry_recipient_email', $to );
     $subject = sprintf( __( 'New Inquiry from %s — Rudraksh Silver Art', 'rudraksh-silver-art' ), $name );
     $body    = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nProduct Interest: {$product}\n\nMessage:\n{$message}";
 

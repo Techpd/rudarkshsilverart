@@ -1,0 +1,467 @@
+// ============================================================
+// About Us page — premium wholesaler brand layout
+// ============================================================
+
+.rsa-about-page {
+  background: $color-ivory;
+
+  &__header {
+    max-width: 44rem;
+    margin: 0 auto clamp(2rem, 4vw, 3rem);
+
+    .rsa-section-title {
+      margin-top: $space-3;
+    }
+  }
+
+  &__header-text {
+    margin: $space-4 auto 0;
+    color: $color-text-light;
+    line-height: 1.7;
+    max-width: 40rem;
+  }
+
+  &__intro {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+  }
+
+  &__intro-grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+
+    @media (min-width: 992px) {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+    }
+  }
+
+  &__lead {
+    margin-top: $space-5;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.8;
+    color: $color-charcoal;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-4;
+  }
+
+  &__stat {
+    padding: $space-5 $space-4;
+    background:
+      linear-gradient(160deg, rgba($color-gold, 0.1), transparent 55%),
+      $color-cream;
+    border: 1px solid rgba($color-gold, 0.22);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba($color-navy, 0.08);
+    }
+
+    strong {
+      display: block;
+      font-family: $font-display;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      color: $color-navy;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+
+    span {
+      display: block;
+      font-size: $fs-xs;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: $color-muted;
+    }
+  }
+
+  &__story {
+    padding: 0 0 clamp(3rem, 6vw, 5rem);
+  }
+
+  &__story-card {
+    padding: clamp(2rem, 4vw, 3.25rem);
+    background: $color-white;
+    border: 1px solid rgba($color-gold, 0.18);
+    box-shadow: 0 18px 40px rgba($color-navy, 0.05);
+  }
+
+  &__prose {
+    margin-top: $space-5;
+
+    p {
+      margin: 0 0 $space-4;
+      color: $color-text-light;
+      line-height: 1.8;
+      font-size: 1.05rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__founder {
+    margin-top: $space-6;
+    padding-top: $space-5;
+    border-top: 1px solid rgba($color-gold, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    strong {
+      font-family: $font-heading;
+      font-size: 1.35rem;
+      color: $color-navy;
+    }
+  }
+
+  &__founder-label {
+    font-family: $font-display;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: $color-gold-deep;
+  }
+
+  &__mv {
+    padding: clamp(1rem, 3vw, 2rem) 0 clamp(3rem, 6vw, 5rem);
+  }
+
+  &__mv-grid {
+    display: grid;
+    gap: $space-5;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__mv-card {
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    min-height: 100%;
+    position: relative;
+    overflow: hidden;
+
+    &--mission {
+      background:
+        radial-gradient(circle at 0% 0%, rgba($color-gold, 0.16), transparent 45%),
+        $color-cream;
+      border: 1px solid rgba($color-gold, 0.28);
+      color: $color-charcoal;
+    }
+
+    &--vision {
+      background:
+        radial-gradient(circle at 100% 0%, rgba($color-gold, 0.22), transparent 40%),
+        linear-gradient(145deg, $color-navy 0%, $color-navy-mid 100%);
+      border: 1px solid rgba($color-gold, 0.35);
+      color: rgba($color-white, 0.88);
+
+      .rsa-about-page__mv-title {
+        color: $color-gold-light;
+      }
+    }
+
+    p {
+      margin: $space-4 0 0;
+      line-height: 1.75;
+    }
+  }
+
+  &__mv-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: $space-4;
+    border: 1px solid rgba($color-gold, 0.45);
+    color: $color-gold-deep;
+    font-size: 1.1rem;
+
+    .rsa-about-page__mv-card--vision & {
+      color: $color-gold-light;
+      border-color: rgba($color-gold-light, 0.45);
+    }
+  }
+
+  &__mv-title {
+    font-family: $font-heading;
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    margin: $space-3 0 0;
+    color: $color-navy;
+    line-height: 1.25;
+  }
+
+  &__features,
+  &__partners,
+  &__products,
+  &__why {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+  }
+
+  &__partners {
+    background:
+      linear-gradient(180deg, $color-cream 0%, $color-ivory 100%);
+  }
+
+  &__why {
+    background: $color-cream;
+  }
+
+  &__feature-grid {
+    display: grid;
+    gap: $space-4;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1100px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__feature-card {
+    background: $color-white;
+    border: 1px solid rgba($color-gold, 0.16);
+    padding: $space-6 $space-5;
+    height: 100%;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba($color-gold, 0.4);
+      box-shadow: 0 14px 30px rgba($color-navy, 0.07);
+    }
+
+    h3 {
+      font-family: $font-display;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: $color-navy;
+      margin: 0 0 $space-3;
+    }
+
+    p {
+      margin: 0;
+      color: $color-text-light;
+      line-height: 1.65;
+      font-size: $fs-sm;
+    }
+  }
+
+  &__feature-icon {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $space-4;
+    border: 1px solid rgba($color-gold, 0.4);
+    color: $color-gold-deep;
+    font-size: 0.95rem;
+  }
+
+  &__partner-grid {
+    display: grid;
+    gap: $space-4;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 576px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__partner-card {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    padding: $space-5;
+    background: $color-white;
+    border: 1px solid rgba($color-gold, 0.16);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba($color-gold, 0.4);
+    }
+  }
+
+  &__partner-icon {
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba($color-gold, 0.1);
+    color: $color-gold-deep;
+  }
+
+  &__partner-label {
+    font-family: $font-heading;
+    font-size: 1.1rem;
+    color: $color-navy;
+    line-height: 1.35;
+  }
+
+  &__product-grid {
+    display: grid;
+    gap: $space-3;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 576px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__product-card {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-3;
+    padding: $space-4 $space-5;
+    background: $color-white;
+    border: 1px solid rgba($color-gold, 0.14);
+    min-height: 4.5rem;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      border-color: rgba($color-gold, 0.4);
+      transform: translateY(-2px);
+    }
+
+    span:last-child {
+      font-size: $fs-sm;
+      line-height: 1.5;
+      color: $color-charcoal;
+    }
+  }
+
+  &__product-mark {
+    color: $color-gold-deep;
+    flex: 0 0 auto;
+    margin-top: 0.15rem;
+  }
+
+  &__why-grid {
+    display: grid;
+    gap: $space-4;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 576px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__why-card {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    padding: $space-5;
+    background: $color-white;
+    border: 1px solid rgba($color-gold, 0.16);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba($color-navy, 0.07);
+    }
+
+    h3 {
+      margin: 0;
+      font-family: $font-heading;
+      font-size: 1.05rem;
+      color: $color-navy;
+      line-height: 1.35;
+    }
+  }
+
+  &__why-icon {
+    flex: 0 0 auto;
+    width: 2.4rem;
+    height: 2.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba($color-gold, 0.4);
+    color: $color-gold-deep;
+  }
+
+  &__visit {
+    padding: clamp(3rem, 6vw, 5.5rem) 0;
+  }
+
+  &__visit-card {
+    padding: clamp(2.25rem, 5vw, 4rem);
+    background:
+      radial-gradient(circle at 12% 20%, rgba($color-gold, 0.18), transparent 40%),
+      linear-gradient(145deg, $color-navy 0%, $color-navy-mid 100%);
+    color: rgba($color-white, 0.88);
+    border: 1px solid rgba($color-gold, 0.3);
+  }
+
+  &__visit-title {
+    font-family: $font-heading;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: $color-gold-light;
+    margin: $space-3 0 $space-4;
+  }
+
+  &__visit-address {
+    font-family: $font-display;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba($color-gold-light, 0.95);
+    line-height: 1.7;
+    max-width: 36rem;
+  }
+
+  &__visit-text {
+    margin: $space-5 0 0;
+    max-width: 44rem;
+    line-height: 1.8;
+    color: rgba($color-white, 0.82);
+  }
+
+  &__visit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin-top: $space-6;
+  }
+
+  &__visit-email {
+    margin: $space-5 0 0;
+
+    a {
+      color: $color-gold-light;
+      text-decoration: none;
+      border-bottom: 1px solid rgba($color-gold-light, 0.4);
+
+      &:hover {
+        color: $color-white;
+      }
+    }
+  }
+}

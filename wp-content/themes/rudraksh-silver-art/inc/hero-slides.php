@@ -1,88 +1,129 @@
 <?php
 /**
- * Homepage hero slider — default slides & helpers.
+ * Homepage hero slider — Customizer / Kirki helpers.
+ * No marketing copy fallbacks: empty fields stay empty.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
- * Default hero slides (5 slides — bundled stock imagery).
+ * Empty slide scaffold (used only for Customizer control registration).
  *
  * @return array<int, array<string, string>>
  */
 function rsa_get_default_hero_slides(): array {
-    return [
-        [
-            'eyebrow'    => __( 'Sacred Craftsmanship', 'rudraksh-silver-art' ),
-            'heading'    => __( 'Exquisite Silver Art', 'rudraksh-silver-art' ),
-            'heading_em' => __( 'Crafted for Eternity', 'rudraksh-silver-art' ),
-            'subheading' => __( 'Handcrafted 925 sterling silver idols, murtis, and sacred artifacts — shaped by master artisans with four decades of devotion.', 'rudraksh-silver-art' ),
-            'bg_image'   => '',
-            'product'    => '',
-            'product_alt'=> __( 'Sterling silver jewelry and sacred art', 'rudraksh-silver-art' ),
-        ],
-        [
-            'eyebrow'    => __( 'Artisan Heritage', 'rudraksh-silver-art' ),
-            'heading'    => __( 'Hand-Forged with', 'rudraksh-silver-art' ),
-            'heading_em' => __( 'Devotion & Precision', 'rudraksh-silver-art' ),
-            'subheading' => __( 'Every piece passes through skilled hands in Mathura — from wax carving and casting to final polish — preserving timeless Vedic artistry.', 'rudraksh-silver-art' ),
-            'bg_image'   => '',
-            'product'    => '',
-            'product_alt'=> __( 'Artisan crafting silver artwork', 'rudraksh-silver-art' ),
-        ],
-        [
-            'eyebrow'    => __( 'Pooja & Rituals', 'rudraksh-silver-art' ),
-            'heading'    => __( 'Sacred Silver', 'rudraksh-silver-art' ),
-            'heading_em' => __( 'For Every Ceremony', 'rudraksh-silver-art' ),
-            'subheading' => __( 'Complete pooja thali sets, diyas, kalash, and temple essentials — hallmarked 925 silver for daily worship and festive celebrations.', 'rudraksh-silver-art' ),
-            'bg_image'   => '',
-            'product'    => '',
-            'product_alt'=> __( 'Silver pooja and ritual items', 'rudraksh-silver-art' ),
-        ],
-        [
-            'eyebrow'    => __( '925 Sterling Silver', 'rudraksh-silver-art' ),
-            'heading'    => __( 'Divine Idols', 'rudraksh-silver-art' ),
-            'heading_em' => __( 'Hand-Carved Detail', 'rudraksh-silver-art' ),
-            'subheading' => __( 'Ganesha, Lakshmi, Radha-Krishna, and Shiv Pariwar murtis — each idol meticulously finished with antique patina and gold gilding accents.', 'rudraksh-silver-art' ),
-            'bg_image'   => '',
-            'product'    => '',
-            'product_alt'=> __( 'Silver idol and murti craftsmanship', 'rudraksh-silver-art' ),
-        ],
-        [
-            'eyebrow'    => __( 'Bespoke & Gifting', 'rudraksh-silver-art' ),
-            'heading'    => __( 'Timeless Silver', 'rudraksh-silver-art' ),
-            'heading_em' => __( 'Gifts of Grace', 'rudraksh-silver-art' ),
-            'subheading' => __( 'Custom murtis, corporate gifting, and heirloom silver collections — designed for temples, weddings, and celebrations that last generations.', 'rudraksh-silver-art' ),
-            'bg_image'   => '',
-            'product'    => '',
-            'product_alt'=> __( 'Premium silver gift collection', 'rudraksh-silver-art' ),
-        ],
-    ];
+	$blank = array(
+		'eyebrow'     => '',
+		'heading'     => '',
+		'heading_em'  => '',
+		'subheading'  => '',
+		'bg_image'    => '',
+		'product'     => '',
+		'product_alt' => '',
+		'btn1_text'   => '',
+		'btn1_url'    => '',
+		'btn2_text'   => '',
+		'btn2_url'    => '',
+	);
+
+	return array( $blank, $blank, $blank, $blank, $blank );
 }
 
 /**
- * Hero slides for the homepage swiper (Customizer overrides per slide when set).
+ * Normalize a Kirki image field (URL or attachment ID) to a URL.
+ */
+function rsa_kirki_image_url( $value ): string {
+	if ( is_numeric( $value ) ) {
+		$url = wp_get_attachment_image_url( (int) $value, 'full' );
+		return $url ? $url : '';
+	}
+	if ( is_string( $value ) && $value !== '' ) {
+		return esc_url_raw( $value );
+	}
+	if ( is_array( $value ) ) {
+		if ( ! empty( $value['url'] ) ) {
+			return esc_url_raw( $value['url'] );
+		}
+		if ( ! empty( $value['id'] ) ) {
+			$url = wp_get_attachment_image_url( (int) $value['id'], 'full' );
+			return $url ? $url : '';
+		}
+	}
+	return '';
+}
+
+/**
+ * Whether a slide has any visible content or media.
+ */
+function rsa_hero_slide_has_content( array $slide ): bool {
+	foreach ( array( 'eyebrow', 'heading', 'heading_em', 'subheading', 'bg_image', 'product', 'btn1_text', 'btn2_text' ) as $key ) {
+		if ( ! empty( $slide[ $key ] ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Hero slides for the homepage swiper.
+ * Prefer Kirki repeater when enabled; otherwise legacy per-slide Customizer settings.
+ * Empty fields are not replaced with marketing copy.
  *
  * @return array<int, array<string, string>>
  */
 function rsa_get_hero_slides(): array {
-    $slides = rsa_get_default_hero_slides();
+	$use_kirki = (bool) get_theme_mod( 'rsa_kirki_hero_use_repeater', true );
+	$kirki     = get_theme_mod( 'rsa_kirki_hero_slides', null );
 
-    foreach ( $slides as $i => &$slide ) {
-        $n = $i + 1;
-        $slide['eyebrow']     = rsa_get( "rsa_hero_slide{$n}_eyebrow",     $slide['eyebrow'] );
-        $slide['heading']      = rsa_get( "rsa_hero_slide{$n}_heading",      $slide['heading'] );
-        $slide['heading_em']   = rsa_get( "rsa_hero_slide{$n}_heading_em",   $slide['heading_em'] );
-        $slide['subheading']   = rsa_get( "rsa_hero_slide{$n}_subheading",   $slide['subheading'] );
-        $bg_custom = rsa_get( "rsa_hero_slide{$n}_bg", '' );
-        $slide['bg_image']     = rsa_resolve_image_url( $bg_custom ) ?: '';
-        $prod_custom = rsa_get( "rsa_hero_slide{$n}_product", '' );
-        $slide['product']      = rsa_resolve_image_url( $prod_custom ) ?: '';
-        $slide['product_alt']  = rsa_get( "rsa_hero_slide{$n}_product_alt",  $slide['product_alt'] );
-    }
-    unset( $slide );
+	if ( $use_kirki && is_array( $kirki ) && ! empty( $kirki ) ) {
+		$slides = array();
+		foreach ( $kirki as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$slide = array(
+				'eyebrow'     => trim( (string) ( $row['eyebrow'] ?? '' ) ),
+				'heading'     => trim( (string) ( $row['heading'] ?? '' ) ),
+				'heading_em'  => trim( (string) ( $row['heading_em'] ?? '' ) ),
+				'subheading'  => trim( (string) ( $row['subheading'] ?? '' ) ),
+				'bg_image'    => rsa_kirki_image_url( $row['bg_image'] ?? '' ),
+				'product'     => '',
+				'product_alt' => '',
+				'btn1_text'   => trim( (string) ( $row['btn1_text'] ?? '' ) ),
+				'btn1_url'    => trim( (string) ( $row['btn1_url'] ?? '' ) ),
+				'btn2_text'   => trim( (string) ( $row['btn2_text'] ?? '' ) ),
+				'btn2_url'    => trim( (string) ( $row['btn2_url'] ?? '' ) ),
+			);
+			if ( rsa_hero_slide_has_content( $slide ) ) {
+				$slides[] = $slide;
+			}
+		}
+		return apply_filters( 'rsa_hero_slides', $slides );
+	}
 
-    $slides = array_values( array_filter( $slides, fn( $s ) => ! empty( $s['heading'] ) ) );
+	$slides = array();
+	foreach ( range( 1, 5 ) as $n ) {
+		$bg_custom   = rsa_get( "rsa_hero_slide{$n}_bg", '' );
+		$prod_custom = rsa_get( "rsa_hero_slide{$n}_product", '' );
+		$slide       = array(
+			'eyebrow'     => trim( (string) rsa_get( "rsa_hero_slide{$n}_eyebrow", '' ) ),
+			'heading'     => trim( (string) rsa_get( "rsa_hero_slide{$n}_heading", '' ) ),
+			'heading_em'  => trim( (string) rsa_get( "rsa_hero_slide{$n}_heading_em", '' ) ),
+			'subheading'  => trim( (string) rsa_get( "rsa_hero_slide{$n}_subheading", '' ) ),
+			'bg_image'    => rsa_resolve_image_url( $bg_custom ) ?: '',
+			'product'     => rsa_resolve_image_url( $prod_custom ) ?: '',
+			'product_alt' => trim( (string) rsa_get( "rsa_hero_slide{$n}_product_alt", '' ) ),
+			'btn1_text'   => '',
+			'btn1_url'    => '',
+			'btn2_text'   => '',
+			'btn2_url'    => '',
+		);
+		if ( rsa_hero_slide_has_content( $slide ) ) {
+			$slides[] = $slide;
+		}
+	}
 
-    return apply_filters( 'rsa_hero_slides', $slides );
+	return apply_filters( 'rsa_hero_slides', $slides );
 }

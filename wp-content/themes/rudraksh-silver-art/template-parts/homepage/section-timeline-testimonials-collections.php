@@ -5,8 +5,8 @@
 
 /* ── Process Timeline ────────────────────────────────────────── */
 if ( rsa_section_enabled( 'process' ) ) :
-$badge = rsa_get( 'rsa_process_badge', 'Our Process' );
-$title = rsa_get( 'rsa_process_title', 'How We Create Your Silver Masterpiece' );
+$badge = rsa_get( 'rsa_process_badge', '' );
+$title = rsa_get( 'rsa_process_title', '' );
 $steps = [];
 for ( $i = 1; $i <= 5; $i++ ) {
     $t = rsa_get( "rsa_step{$i}_title", '' );
@@ -59,8 +59,8 @@ if ( $testimonials->have_posts() ) :
 <section class="rsa-testimonials">
     <div class="container">
         <?php rsa_section_header(
-            rsa_get( 'rsa_testimonials_badge', 'Happy Customers' ),
-            rsa_get( 'rsa_testimonials_title', 'What Our Families Say' ),
+            rsa_get( 'rsa_testimonials_badge', '' ),
+            rsa_get( 'rsa_testimonials_title', '' ),
             '',
             'center'
         ); ?>
@@ -122,9 +122,9 @@ if ( $collections->have_posts() ) :
 <section class="rsa-collections">
     <div class="container">
         <?php rsa_section_header(
-            rsa_get( 'rsa_collections_badge', 'Collections' ),
-            rsa_get( 'rsa_collections_title', 'Explore Our Collections' ),
-            rsa_get( 'rsa_collections_subtitle', 'Curated silver collections for every occasion.' )
+            rsa_get( 'rsa_collections_badge', '' ),
+            rsa_get( 'rsa_collections_title', '' ),
+            rsa_get( 'rsa_collections_subtitle', '' )
         ); ?>
         <div class="row g-4">
             <?php $i = 0; while ( $collections->have_posts() ) : $collections->the_post();

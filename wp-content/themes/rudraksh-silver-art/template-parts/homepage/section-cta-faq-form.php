@@ -5,12 +5,12 @@
 
 /* ── CTA Banner ──────────────────────────────────────────────── */
 if ( rsa_section_enabled( 'cta' ) ) :
-$badge  = rsa_get( 'rsa_cta_badge',     'Limited Slots' );
-$head   = rsa_get( 'rsa_cta_heading',   'Commission Your Silver Masterpiece Today' );
-$sub    = rsa_get( 'rsa_cta_subheading','Join 10,000+ families who trust Rudraksh Silver Art.' );
-$btn1t  = rsa_get( 'rsa_cta_btn1_text', 'Get Free Consultation' );
-$btn1u  = rsa_get( 'rsa_cta_btn1_url',  '#contact' );
-$btn2t  = rsa_get( 'rsa_cta_btn2_text', 'Call Us Now' );
+$badge  = rsa_get( 'rsa_cta_badge', '' );
+$head   = rsa_get( 'rsa_cta_heading', '' );
+$sub    = rsa_get( 'rsa_cta_subheading', '' );
+$btn1t  = rsa_get( 'rsa_cta_btn1_text', '' );
+$btn1u  = rsa_get( 'rsa_cta_btn1_url', '' );
+$btn2t  = rsa_get( 'rsa_cta_btn2_text', '' );
 $phone  = rsa_get( 'rsa_phone', '' );
 $bg_img = rsa_section_image( 'rsa_cta_bg_image' );
 ?>
@@ -34,7 +34,9 @@ $bg_img = rsa_section_image( 'rsa_cta_bg_image' );
             <?php if ( $badge ) : ?>
                 <span class="rsa-section-badge rsa-section-badge--light"><?php echo esc_html( $badge ); ?></span>
             <?php endif; ?>
-            <h2 class="rsa-cta-banner__heading"><?php echo esc_html( $head ); ?></h2>
+            <?php if ( $head ) : ?>
+                <h2 class="rsa-cta-banner__heading"><?php echo esc_html( $head ); ?></h2>
+            <?php endif; ?>
             <?php if ( $sub ) : ?>
                 <p class="rsa-cta-banner__subheading"><?php echo esc_html( $sub ); ?></p>
             <?php endif; ?>
@@ -45,10 +47,15 @@ $bg_img = rsa_section_image( 'rsa_cta_bg_image' );
                 <?php if ( $btn2t && $phone ) : ?>
                     <a href="<?php echo esc_url( rsa_phone_url() ); ?>" class="rsa-btn rsa-btn--outline-light rsa-btn--lg"><?php echo esc_html( $btn2t ); ?></a>
                 <?php endif; ?>
+                <?php
+                $cta_wa = trim( (string) rsa_get( 'rsa_cta_wa_btn_text', '' ) );
+                if ( $cta_wa !== '' && rsa_get( 'rsa_whatsapp', '' ) ) :
+					?>
                 <a href="<?php echo esc_url( rsa_whatsapp_url() ); ?>" class="rsa-btn rsa-btn--outline-light rsa-btn--lg rsa-btn--wa-link" target="_blank" rel="noopener">
                     <?php echo rsa_social_icon( 'whatsapp' ); ?>
-                    <?php echo esc_html( rsa_get( 'rsa_cta_wa_btn_text', 'WhatsApp Now' ) ); ?>
+                    <?php echo esc_html( $cta_wa ); ?>
                 </a>
+                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -71,8 +78,8 @@ if ( $faqs->have_posts() ) :
 <section class="rsa-faq">
     <div class="container rsa-container--narrow">
         <?php rsa_section_header(
-            rsa_get( 'rsa_faq_badge', 'FAQ' ),
-            rsa_get( 'rsa_faq_title', 'Frequently Asked Questions' )
+            rsa_get( 'rsa_faq_badge', '' ),
+            rsa_get( 'rsa_faq_title', '' )
         ); ?>
         <div class="rsa-faq-accordion" data-animation-group>
             <?php $n = 0; while ( $faqs->have_posts() ) : $faqs->the_post(); ?>
@@ -98,22 +105,22 @@ if ( rsa_section_enabled( 'inquiry' ) ) :
 <section class="rsa-inquiry" id="contact">
     <div class="container">
         <?php rsa_section_header(
-            rsa_get( 'rsa_inquiry_contact_title', 'Get in Touch' ),
-            rsa_get( 'rsa_inquiry_title', 'Send Us an Enquiry' ),
-            rsa_get( 'rsa_inquiry_subtitle', 'Fill the form and our team will reach you within 24 hours.' )
+            rsa_get( 'rsa_inquiry_contact_title', '' ),
+            rsa_get( 'rsa_inquiry_title', '' ),
+            rsa_get( 'rsa_inquiry_subtitle', '' )
         ); ?>
 
         <?php
         $phone    = rsa_get( 'rsa_phone', '' );
         $whatsapp = rsa_get( 'rsa_whatsapp', '' );
-        $email    = rsa_get( 'rsa_email', 'info@rudrakshsilverart.com' );
+        $email    = rsa_get( 'rsa_email', '' );
         $address  = rsa_get( 'rsa_address', '' );
         ?>
 
         <div class="row g-5 rsa-inquiry__grid align-items-stretch">
             <div class="col-lg-4" data-animation="fade-right">
                 <div class="rsa-contact-info-card rsa-inquiry__contact">
-                    <h3 class="rsa-contact-info-card__title"><?php echo esc_html( rsa_get( 'rsa_inquiry_contact_title', 'Contact Details' ) ); ?></h3>
+                    <h3 class="rsa-contact-info-card__title"><?php echo esc_html( rsa_get( 'rsa_inquiry_contact_title', '' ) ); ?></h3>
 
                     <?php if ( $phone ) : ?>
                         <div class="rsa-contact-info-card__item">
@@ -158,7 +165,7 @@ if ( rsa_section_enabled( 'inquiry' ) ) :
                     <?php if ( $whatsapp ) : ?>
                         <a href="<?php echo esc_url( rsa_whatsapp_url() ); ?>" target="_blank" rel="noopener" class="rsa-btn rsa-btn--outline rsa-btn--wa-link w-100 mt-2">
                             <?php echo rsa_social_icon( 'whatsapp' ); ?>
-                            <?php echo esc_html( rsa_get( 'rsa_inquiry_wa_btn_text', 'Quick WhatsApp Inquiry' ) ); ?>
+                            <?php echo esc_html( rsa_get( 'rsa_inquiry_wa_btn_text', '' ) ); ?>
                         </a>
                     <?php endif; ?>
                 </div>
@@ -184,11 +191,11 @@ if ( rsa_section_enabled( 'wa_cta' ) && rsa_get( 'rsa_whatsapp', '' ) ) :
     <div class="container">
         <div class="rsa-whatsapp-strip__inner text-center">
             <p class="rsa-whatsapp-strip__text">
-                <?php echo esc_html( rsa_get( 'rsa_wa_strip_text', 'Need immediate assistance? Chat with our silver experts on WhatsApp!' ) ); ?>
+                <?php echo esc_html( rsa_get( 'rsa_wa_strip_text', '' ) ); ?>
             </p>
             <a href="<?php echo esc_url( rsa_whatsapp_url() ); ?>" class="rsa-btn rsa-btn--white rsa-btn--wa-link" target="_blank" rel="noopener">
                 <?php echo rsa_social_icon( 'whatsapp' ); ?>
-                <?php echo esc_html( rsa_get( 'rsa_wa_strip_btn_text', 'Chat on WhatsApp' ) ); ?>
+                <?php echo esc_html( rsa_get( 'rsa_wa_strip_btn_text', '' ) ); ?>
             </a>
         </div>
     </div>

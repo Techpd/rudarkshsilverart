@@ -2,16 +2,16 @@
 /**
  * Homepage: About Section
  */
-$badge  = rsa_get( 'rsa_about_badge',       'Our Legacy' );
-$title  = rsa_get( 'rsa_about_heading',     '38 Years of Silver Mastery' );
+$badge  = rsa_get( 'rsa_about_badge', '' );
+$title  = rsa_get( 'rsa_about_heading', '' );
 $desc   = rsa_get( 'rsa_about_description', '' );
 $about_images = rsa_get_about_images();
 $img1   = $about_images['primary'];
 $img2   = $about_images['secondary'];
-$btn1t  = rsa_get( 'rsa_about_btn1_text',   'Meet Our Artisans' );
-$btn1u  = rsa_get( 'rsa_about_btn1_url',    '/about/' );
-$btn2t  = rsa_get( 'rsa_about_btn2_text',   'View All Products' );
-$btn2u  = rsa_get( 'rsa_about_btn2_url',    '/products/' );
+$btn1t  = rsa_get( 'rsa_about_btn1_text', '' );
+$btn1u  = rsa_get( 'rsa_about_btn1_url', '' );
+$btn2t  = rsa_get( 'rsa_about_btn2_text', '' );
+$btn2u  = rsa_get( 'rsa_about_btn2_url', '' );
 $feats  = [];
 for ( $i = 1; $i <= 5; $i++ ) {
     $f = rsa_get( "rsa_about_feature{$i}", '' );
@@ -51,8 +51,16 @@ for ( $i = 1; $i <= 5; $i++ ) {
                         </div>
                     <?php endif; ?>
                     <div class="rsa-about__experience-badge">
-                        <span class="rsa-about__exp-number"><?php echo esc_html( rsa_get( 'rsa_about_years', '38' ) ); ?></span>
-                        <span class="rsa-about__exp-text"><?php echo esc_html( rsa_get( 'rsa_about_years_label', 'Years of Mastery' ) ); ?></span>
+                        <?php
+                        $years       = trim( (string) rsa_get( 'rsa_about_years', '' ) );
+                        $years_label = trim( (string) rsa_get( 'rsa_about_years_label', '' ) );
+                        ?>
+                        <?php if ( $years !== '' ) : ?>
+                            <span class="rsa-about__exp-number"><?php echo esc_html( $years ); ?></span>
+                        <?php endif; ?>
+                        <?php if ( $years_label !== '' ) : ?>
+                            <span class="rsa-about__exp-text"><?php echo esc_html( $years_label ); ?></span>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -62,9 +70,22 @@ for ( $i = 1; $i <= 5; $i++ ) {
                 <?php if ( $badge ) : ?>
                     <span class="rsa-section-badge"><?php echo esc_html( $badge ); ?></span>
                 <?php endif; ?>
-                <h2 class="rsa-section-title mt-2"><?php echo esc_html( $title ); ?></h2>
+                <?php if ( $title ) : ?>
+                    <h2 class="rsa-section-title mt-2"><?php echo esc_html( $title ); ?></h2>
+                <?php endif; ?>
                 <?php if ( $desc ) : ?>
-                    <p class="rsa-about__description"><?php echo nl2br( esc_html( $desc ) ); ?></p>
+                    <div class="rsa-about__description">
+                        <?php
+                        $paragraphs = preg_split( '/\n\s*\n/', (string) $desc );
+                        foreach ( $paragraphs as $paragraph ) :
+                            $paragraph = trim( $paragraph );
+                            if ( $paragraph === '' ) {
+                                continue;
+                            }
+                            ?>
+                            <p><?php echo nl2br( esc_html( $paragraph ) ); ?></p>
+                        <?php endforeach; ?>
+                    </div>
                 <?php endif; ?>
 
                 <?php if ( ! empty( $feats ) ) : ?>
@@ -78,6 +99,7 @@ for ( $i = 1; $i <= 5; $i++ ) {
                     </ul>
                 <?php endif; ?>
 
+                <?php if ( $btn1t || $btn2t ) : ?>
                 <div class="rsa-about__actions">
                     <?php if ( $btn1t ) : ?>
                         <a href="<?php echo esc_url( rsa_page_url( $btn1u ) ); ?>" class="rsa-btn rsa-btn--primary"><?php echo esc_html( $btn1t ); ?></a>
@@ -86,6 +108,7 @@ for ( $i = 1; $i <= 5; $i++ ) {
                         <a href="<?php echo esc_url( rsa_page_url( $btn2u ) ); ?>" class="rsa-btn rsa-btn--outline"><?php echo esc_html( $btn2t ); ?></a>
                     <?php endif; ?>
                 </div>
+                <?php endif; ?>
             </div>
 
         </div>

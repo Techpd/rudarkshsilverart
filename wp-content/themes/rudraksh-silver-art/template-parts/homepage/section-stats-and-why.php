@@ -2,7 +2,7 @@
 /**
  * Homepage: Statistics Counter
  */
-$title = rsa_get( 'rsa_stats_title', 'Our Achievements in Numbers' );
+$title = rsa_get( 'rsa_stats_title', '' );
 $stats = [];
 for ( $i = 1; $i <= 4; $i++ ) {
     $n = rsa_get( "rsa_stat{$i}_number", '' );
@@ -56,8 +56,8 @@ $stats_bg = rsa_section_image( 'rsa_stats_bg_image' );
 /**
  * Homepage: Why Choose Us
  */
-$badge = rsa_get( 'rsa_why_badge', 'Why Choose Us' );
-$title = rsa_get( 'rsa_why_title', 'Why Families Choose Rudraksh Silver Art' );
+$badge = rsa_get( 'rsa_why_badge', '' );
+$title = rsa_get( 'rsa_why_title', '' );
 $cards = [];
 $icons = ['🏆','👨‍🎨','✨','🚚','💎','💰'];
 for ( $i = 1; $i <= 6; $i++ ) {

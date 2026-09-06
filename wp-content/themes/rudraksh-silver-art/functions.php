@@ -23,6 +23,7 @@ require_once RSA_DIR . '/inc/theme-helpers.php';
 require_once RSA_DIR . '/inc/cpt-fields.php';
 require_once RSA_DIR . '/inc/stock-images.php';
 require_once RSA_DIR . '/inc/hero-slides.php';
+require_once RSA_DIR . '/inc/kirki-config.php';
 require_once RSA_DIR . '/inc/gravity-forms.php';
 require_once RSA_DIR . '/inc/custom-post-types.php';
 require_once RSA_DIR . '/inc/cpt-meta-boxes.php';

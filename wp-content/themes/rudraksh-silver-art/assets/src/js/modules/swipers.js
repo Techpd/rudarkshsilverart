@@ -1,21 +1,22 @@
 /**
- * Initialise Swiper sliders — hero, testimonials, data-swiper configs.
+ * Initialise Swiper sliders — hero, shop coverflow, testimonials, data-swiper configs.
  * Swiper CSS is enqueued via PHP (theme-assets.php); do not dynamic-import CSS here
  * (Vite resolves those paths to site root and breaks preload on WordPress).
  */
 import Swiper from 'swiper';
-import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
+import { Navigation, Pagination, Autoplay, EffectFade, EffectCoverflow } from 'swiper/modules';
 
-Swiper.use( [ Navigation, Pagination, Autoplay, EffectFade ] );
+Swiper.use( [ Navigation, Pagination, Autoplay, EffectFade, EffectCoverflow ] );
 
 const pad = n => String( n ).padStart( 2, '0' );
 
 export function initSwipers() {
   const hasHero         = document.querySelectorAll( '.rsa-hero-swiper' ).length;
+  const hasShop         = document.querySelectorAll( '.rsa-shop-coverflow__swiper' ).length;
   const hasDataSwipers  = document.querySelectorAll( '[data-swiper]' ).length;
   const hasTestimonials = document.querySelectorAll( '.rsa-testimonial-slider' ).length;
 
-  if ( ! hasHero && ! hasDataSwipers && ! hasTestimonials ) return;
+  if ( ! hasHero && ! hasShop && ! hasDataSwipers && ! hasTestimonials ) return;
 
   document.querySelectorAll( '.rsa-hero-swiper' ).forEach( el => {
     const wrap       = el.closest( '.rsa-hero-swiper-wrap' );
@@ -55,6 +56,48 @@ export function initSwipers() {
           if ( fraction ) {
             fraction.textContent = pad( swiper.realIndex + 1 );
           }
+        },
+      },
+    } );
+  } );
+
+  document.querySelectorAll( '.rsa-shop-coverflow' ).forEach( wrap => {
+    const el = wrap.querySelector( '.rsa-shop-coverflow__swiper' );
+    if ( ! el ) return;
+    const slideCount = el.querySelectorAll( '.swiper-slide' ).length;
+
+    new Swiper( el, {
+      effect: 'coverflow',
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: 'auto',
+      loop: slideCount > 3,
+      speed: 650,
+      coverflowEffect: {
+        rotate: 0,
+        stretch: -28,
+        depth: 140,
+        modifier: 1.15,
+        slideShadows: false,
+      },
+      autoplay: slideCount > 2 ? {
+        delay: 3800,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      } : false,
+      navigation: {
+        nextEl: wrap.querySelector( '.rsa-shop-coverflow__nav--next' ),
+        prevEl: wrap.querySelector( '.rsa-shop-coverflow__nav--prev' ),
+      },
+      breakpoints: {
+        0: {
+          coverflowEffect: { stretch: -18, depth: 110, modifier: 1 },
+        },
+        768: {
+          coverflowEffect: { stretch: -24, depth: 130, modifier: 1.1 },
+        },
+        1200: {
+          coverflowEffect: { stretch: -32, depth: 150, modifier: 1.2 },
         },
       },
     } );

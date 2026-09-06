@@ -555,7 +555,19 @@ textarea.rsa-form-control { resize: vertical; min-height: 140px; }
   &__years { font-family: $font-heading; font-size: 2rem; font-weight: $fw-bold; line-height: 1; sup { font-size: 60%; } }
   &__years-label { font-size: 10px; letter-spacing: $ls-widest; text-transform: uppercase; line-height: 1.3; }
   &__heading { font-family: $font-heading; font-size: clamp($fs-3xl, 4vw, $fs-5xl); color: $color-navy; margin-bottom: $space-5; }
-  &__description { color: $color-text-light; line-height: $lh-relaxed; margin-bottom: $space-6; }
+  &__description {
+    color: $color-text-light;
+    line-height: $lh-relaxed;
+    margin-bottom: $space-6;
+
+    p {
+      margin: 0 0 $space-4;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
   &__features { list-style: none; padding: 0; margin-bottom: $space-6; }
   &__feature-item { display: flex; align-items: flex-start; gap: $space-3; padding: $space-2 0; border-bottom: 1px solid $border-color; font-size: $fs-md; }
   &__feature-icon { color: $color-gold; font-size: 10px; flex-shrink: 0; margin-top: 5px; }

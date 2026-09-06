@@ -631,3 +631,165 @@ body.admin-bar.rsa-has-hero-swiper {
     &__product { max-height: 560px; }
   }
 }
+
+// ============================================================
+// LIFESTYLE HERO — right-aligned copy over full-bleed image
+// ============================================================
+
+.rsa-hero-swiper-wrap--lifestyle {
+  .rsa-hero-swiper {
+    min-height: min(92vh, 860px);
+  }
+
+  .rsa-hero-swiper .swiper-slide {
+    min-height: min(92vh, 860px);
+  }
+
+  .rsa-hero-slide {
+    &__bg img,
+    &__bg .rsa-hero-slide__bg-img {
+      filter: saturate(0.95) brightness(0.78);
+    }
+
+    &__overlay {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(20, 16, 12, 0.15) 0%,
+          rgba(20, 16, 12, 0.25) 40%,
+          rgba(20, 16, 12, 0.55) 72%,
+          rgba(20, 16, 12, 0.72) 100%
+        );
+    }
+
+    &__container {
+      min-height: min(92vh, 860px);
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: clamp(100px, 14vh, 140px);
+      padding-bottom: clamp(72px, 10vh, 100px);
+    }
+
+    &__grid--right {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      grid-template-columns: none;
+    }
+
+    &__content {
+      max-width: min(560px, 100%);
+      text-align: right;
+      margin-left: auto;
+    }
+
+    &__eyebrow {
+      display: block;
+      font-family: $font-display;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: $color-gold-light;
+      margin: 0 0 $space-4;
+      opacity: 0.95;
+    }
+
+    &__heading {
+      font-family: $font-display;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: #fff;
+      margin: 0 0 0.35em;
+
+      .rsa-hero-slide__heading-line {
+        display: block;
+        font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+      }
+    }
+
+    &__heading-em {
+      display: block;
+      font-family: $font-heading;
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-size: clamp(2rem, 4.2vw, 3.4rem);
+      color: #fff;
+      margin-top: 0.12em;
+    }
+
+    &__subheading {
+      margin: 0 0 1.75rem auto;
+      max-width: 28rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      line-height: 1.55;
+      letter-spacing: 0.02em;
+    }
+
+    &__divider {
+      display: none;
+    }
+  }
+
+  .rsa-hero__actions--lifestyle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+
+  .rsa-hero__text-link {
+    color: #fff;
+    font-family: $font-display;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 1px;
+    opacity: 0.95;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 1;
+      color: #fff;
+    }
+  }
+
+  .rsa-hero-swiper__footer {
+    justify-content: center;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  @include respond-below(md) {
+    .rsa-hero-slide {
+      &__overlay {
+        background: linear-gradient(
+          180deg,
+          rgba(20, 16, 12, 0.2) 0%,
+          rgba(20, 16, 12, 0.55) 45%,
+          rgba(20, 16, 12, 0.82) 100%
+        );
+      }
+
+      &__content {
+        text-align: center;
+        margin: 0 auto;
+      }
+
+      &__subheading {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .rsa-hero__actions--lifestyle {
+      align-items: center;
+    }
+  }
+}
